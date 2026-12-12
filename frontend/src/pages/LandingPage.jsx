@@ -33,11 +33,8 @@ const fadeUpItem = {
 export default function LandingPage() {
   return (
     <div className="bg-micro-grid relative min-h-screen text-slate-900 dark:text-slate-100">
-      {/* Top Glowing Scroll Progress Bar */}
+      {/* Top Scroll Progress Bar */}
       <ScrollProgressBar />
-
-      {/* Subtle Tactile SVG Grain Overlay (2-3% opacity) */}
-      <div aria-hidden="true" className="bg-noise-overlay fixed inset-0 z-10" />
 
       <Navbar />
 
@@ -53,19 +50,9 @@ export default function LandingPage() {
                 animate="show"
                 className="lg:col-span-6"
               >
-                <motion.div
-                  variants={fadeUpItem}
-                  className="inline-flex items-center gap-2.5 rounded-full border border-slate-300/90 bg-white/90 px-4 py-1.5 shadow-sm backdrop-blur-md dark:border-amber-400/25 dark:bg-[#111827]/85"
-                >
-                  <AsikLogo size="xs" showText={false} />
-                  <span className="type-label text-amber-700 dark:text-amber-300">
-                    Ruang Santun • Telkom University
-                  </span>
-                </motion.div>
-
                 <motion.h1
                   variants={fadeUpItem}
-                  className="type-display mt-6 text-slate-950 dark:text-white"
+                  className="type-display text-slate-950 dark:text-white"
                 >
                   Beda Budaya,{' '}
                   <span className="italic text-amber-600 dark:text-amber-300">Tetap Asik.</span>
@@ -76,14 +63,14 @@ export default function LandingPage() {
                   className="prose-measure mt-5 text-base leading-relaxed text-slate-700 dark:text-slate-300"
                 >
                   <span className="font-semibold text-slate-950 dark:text-white">
-                    ASIK! — Arena Simulasi Interaksi &amp; Komunikasi.
+                    ASIK! — Arena Simulasi Interaksi &amp; Komunikasi
                   </span>{' '}
-                  Platform gamifikasi dan detektor kesantunan berbasis{' '}
+                  oleh Ruang Santun, Ilmu Komunikasi Telkom University. Platform gamifikasi dan
+                  detektor kesantunan berbasis{' '}
                   <span className="font-semibold text-slate-950 dark:text-white">
                     IndoBERTweet &amp; Paralinguistik
                   </span>{' '}
-                  untuk melatih kepekaan pragmatik digital, lengkap dengan klasifikasi 11 kategori
-                  resmi siap uji Chi-Square &amp; SPSS.
+                  dengan klasifikasi 11 kategori resmi siap uji Chi-Square &amp; SPSS.
                 </motion.p>
 
                 {/* Primary CTAs */}
@@ -226,7 +213,7 @@ export default function LandingPage() {
                 href="https://github.com/Ekorifki"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100/80 px-3 py-1 font-mono text-xs font-medium text-slate-700 transition hover:border-sky-400/60 hover:bg-sky-50 hover:text-sky-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-[#00F0FF]/40 dark:hover:bg-[#00F0FF]/10 dark:hover:text-[#00F0FF]"
+                className="group inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100/80 px-3 py-1 font-mono text-xs font-medium text-slate-700 transition hover:border-amber-500/60 hover:bg-amber-50 hover:text-amber-800 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:border-amber-400/50 dark:hover:bg-amber-500/10 dark:hover:text-amber-300"
               >
                 <span>@Ekorifki</span>
                 <ArrowUpRight className="h-3 w-3 opacity-60 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
@@ -238,7 +225,7 @@ export default function LandingPage() {
                 href="https://github.com/SatriaBaktiWijaya"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100/80 px-3 py-1 font-mono text-xs font-medium text-slate-700 transition hover:border-violet-400/60 hover:bg-violet-50 hover:text-violet-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-violet-400/50 dark:hover:bg-violet-500/15 dark:hover:text-violet-300"
+                className="group inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100/80 px-3 py-1 font-mono text-xs font-medium text-slate-700 transition hover:border-amber-500/60 hover:bg-amber-50 hover:text-amber-800 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:border-amber-400/50 dark:hover:bg-amber-500/10 dark:hover:text-amber-300"
               >
                 <span>@SatriaBaktiWijaya</span>
                 <ArrowUpRight className="h-3 w-3 opacity-60 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />

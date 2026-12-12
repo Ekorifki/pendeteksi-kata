@@ -22,13 +22,17 @@
 
 @layer base {
   html {
+    color-scheme: dark;
     background-color: #090d16;
     color: #eef2f6;
     font-family: var(--font-sans);
     font-kerning: normal;
     font-feature-settings: "kern" 1;
     font-optical-sizing: auto;
+    caret-color: #e59a24;
     scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
     transition: background-color 240ms ease, color 240ms ease;
   }
 
@@ -42,6 +46,11 @@
 
   p {
     text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1.5px;
   }
 
   /* Tabular numerals for every numeric / KPI / code readout */
@@ -58,8 +67,10 @@
   }
 
   html.light {
+    color-scheme: light;
     background-color: #faf9f6;
     color: #111827;
+    scrollbar-color: rgba(15, 23, 42, 0.28) transparent;
   }
 
   html.light body {
@@ -87,76 +98,49 @@
   text-wrap: balance;
 }
 
-.type-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.3;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-weight: 600;
-}
-
 .prose-measure {
   max-width: 65ch;
   text-wrap: pretty;
 }
 
-/* Subtle Architectural Surface Backdrop (no neon purple/cyan blobs) */
+/* Clean Atmospheric Surface Backdrop (no decorative dot-grid or noise) */
 .bg-micro-grid {
   background-color: #090d16;
-  background-image:
-    radial-gradient(ellipse 68% 42% at 22% 8%, rgba(229, 154, 36, 0.08), transparent 60%),
-    radial-gradient(ellipse 55% 40% at 84% 16%, rgba(45, 212, 191, 0.05), transparent 58%),
-    radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 28px 28px;
+  background-image: radial-gradient(
+    ellipse 68% 40% at 24% 6%,
+    rgba(229, 154, 36, 0.07),
+    transparent 62%
+  );
 }
 
 html.light .bg-micro-grid {
   background-color: #faf9f6;
   color: #111827;
-  background-image:
-    radial-gradient(ellipse 68% 42% at 22% 8%, rgba(217, 119, 6, 0.07), transparent 60%),
-    radial-gradient(ellipse 55% 40% at 84% 16%, rgba(15, 118, 110, 0.05), transparent 58%),
-    radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 28px 28px;
+  background-image: radial-gradient(
+    ellipse 68% 40% at 24% 6%,
+    rgba(217, 119, 6, 0.06),
+    transparent 62%
+  );
 }
 
-/* Refined Architectural Card Surface (tinted shadows, crisp 1px edge refraction) */
+/* Crisp Single-Elevation Architectural Surface (border-first, restrained shadow) */
 .glass-panel {
-  background-color: rgba(15, 23, 42, 0.78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 18px 42px -12px rgba(3, 7, 18, 0.65);
+  background-color: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 8px 24px -12px rgba(3, 7, 18, 0.55);
 }
 
 html.light .glass-panel {
-  background-color: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(15, 23, 42, 0.09);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    0 14px 32px -12px rgba(15, 23, 42, 0.08),
-    0 1px 2px rgba(15, 23, 42, 0.04);
+  background-color: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.08);
 }
 
-/* Subtle tactile SVG noise grain overlay */
-.bg-noise-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  opacity: 0.025;
-  pointer-events: none;
-}
-
-html.light .bg-noise-overlay {
-  opacity: 0.02;
-}
-
-/* Light mode clean surface & text harmony */
+/* Light mode clean surface & text harmony for remaining dark-first dashboard subcomponents */
 html.light header,
 html.light footer,
 html.light aside {
-  background-color: rgba(255, 255, 255, 0.88) !important;
+  background-color: rgba(255, 255, 255, 0.92) !important;
   border-color: rgba(15, 23, 42, 0.1) !important;
 }
 
@@ -177,6 +161,14 @@ html.light .text-slate-400 {
   color: #475569 !important;
 }
 
+html.light .text-rose-200 {
+  color: #9f1239 !important;
+}
+
+html.light .text-purple-200 {
+  color: #6b21a8 !important;
+}
+
 html.light .bg-\[\#030712\]\/80,
 html.light .bg-\[\#030712\]\/75,
 html.light .bg-\[\#030712\]\/70,
@@ -185,7 +177,7 @@ html.light .bg-\[\#030712\]\/60,
 html.light .bg-\[\#030712\],
 html.light .bg-\[\#090D16\]\/80,
 html.light .bg-\[\#090D16\] {
-  background-color: rgba(244, 243, 239, 0.92) !important;
+  background-color: #f4f3ef !important;
   border-color: rgba(15, 23, 42, 0.12);
 }
 
@@ -194,7 +186,7 @@ html.light .bg-\[\#0B1120\]\/80,
 html.light .bg-\[\#0B1120\]\/75,
 html.light .bg-\[\#0B1120\]\/70,
 html.light .bg-\[\#0B1120\]\/60 {
-  background-color: rgba(244, 243, 239, 0.94) !important;
+  background-color: #f4f3ef !important;
 }
 
 html.light .bg-slate-900,
@@ -229,18 +221,21 @@ html.light .text-violet-300 {
 }
 
 .glass-panel-hover {
-  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
 }
 
 .glass-panel-hover:hover {
-  border-color: rgba(229, 154, 36, 0.36);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 20px 44px -14px rgba(229, 154, 36, 0.14);
+  border-color: rgba(229, 154, 36, 0.42);
+  box-shadow: 0 12px 26px -10px rgba(9, 13, 22, 0.5);
   transform: translateY(-2px);
 }
 
-/* Editorial Warm Highlight Text (replaces loud AI cyan-purple rainbow text) */
+html.light .glass-panel-hover:hover {
+  border-color: rgba(180, 83, 9, 0.35);
+  box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.12);
+}
+
+/* Editorial Warm Highlight Text */
 .text-gradient-cyber {
   color: #f5b942;
 }
@@ -256,8 +251,8 @@ html.light .text-gradient-cyber {
   background-color: #e59a24;
   color: #090d16 !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 10px 24px -8px rgba(229, 154, 36, 0.45);
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 8px 20px -8px rgba(9, 13, 22, 0.55);
   transition:
     background-color 180ms ease,
     transform 160ms ease,
@@ -267,8 +262,8 @@ html.light .text-gradient-cyber {
 .btn-gradient-cyber:hover {
   background-color: #f2ae3d;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 14px 30px -8px rgba(229, 154, 36, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 10px 24px -8px rgba(9, 13, 22, 0.65);
   transform: translateY(-1px);
 }
 
@@ -314,12 +309,14 @@ html.light .text-gradient-cyber {
   animation-play-state: paused;
 }
 
-/* Restrained ambient sheen (no flashy neon sweep) */
 .card-slow-sheen {
   display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .marquee-track {
     animation: none !important;
   }

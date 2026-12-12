@@ -53,6 +53,16 @@ export default function InputCard({
 
   const handleFileSelected = async (file) => {
     if (!file) return
+    const validExt = /\.(csv|xlsx|xls)$/i.test(file.name)
+    if (!validExt) {
+      setUploadError('Format file tidak didukung. Gunakan file .csv, .xlsx, atau .xls.')
+      return
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setUploadError('Ukuran file melebihi batas 5 MB. Perkecil dataset terlebih dahulu.')
+      return
+    }
+
     setSelectedFile(file)
     setPreviewData(null)
     setSelectedColumn('')
@@ -91,7 +101,7 @@ export default function InputCard({
       setSelectedColumn(preferred || cols[0] || '')
     } catch (err) {
       if (err instanceof TypeError) {
-        setUploadError('Tidak dapat terhubung ke backend FastAPI di http://localhost:8000.')
+        setUploadError('Tidak dapat terhubung ke server analisis. Pastikan backend aktif lalu coba lagi.')
       } else {
         setUploadError(err.message || 'Gagal memuat pratinjau file.')
       }
@@ -121,11 +131,7 @@ export default function InputCard({
 
     setBatchLoading(true)
     setUploadError(null)
-    setBatchProgress(18)
-
-    const progressTimer = setInterval(() => {
-      setBatchProgress((prev) => (prev < 86 ? prev + Math.floor(Math.random() * 10 + 4) : prev))
-    }, 350)
+    setBatchProgress(1)
 
     try {
       const formData = new FormData()
@@ -159,13 +165,12 @@ export default function InputCard({
       onBatchComplete(data)
     } catch (err) {
       if (err instanceof TypeError) {
-        setUploadError('Tidak dapat terhubung ke backend FastAPI di http://localhost:8000.')
+        setUploadError('Tidak dapat terhubung ke server analisis. Pastikan backend aktif lalu coba lagi.')
       } else {
         setUploadError(err.message || 'Terjadi kesalahan saat menganalisis file.')
       }
       setBatchProgress(0)
     } finally {
-      clearInterval(progressTimer)
       setBatchLoading(false)
     }
   }
@@ -173,15 +178,21 @@ export default function InputCard({
   return (
     <section className="glass-panel rounded-2xl p-5 sm:p-6">
       {/* Tabs Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#00F0FF]/15 pb-4">
-        <div className="inline-flex rounded-xl border border-[#00F0FF]/15 bg-[#030712]/80 p-1">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
+        <div
+          role="tablist"
+          aria-label="Mode input analisis"
+          className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-[#090D16]"
+        >
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'live'}
             onClick={() => setActiveTab('live')}
             className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:text-base ${
               activeTab === 'live'
-                ? 'bg-[#00F0FF]/15 text-[#00F0FF] shadow-[inset_0_0_0_1px_rgba(0,240,255,0.35)]'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-white text-amber-800 shadow-sm dark:bg-amber-500/15 dark:text-amber-300'
+                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
             }`}
           >
             <FileText className="h-4 w-4" />
@@ -190,11 +201,13 @@ export default function InputCard({
 
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'upload'}
             onClick={() => setActiveTab('upload')}
             className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition sm:text-base ${
               activeTab === 'upload'
-                ? 'bg-[#7C3AED]/20 text-violet-200 shadow-[inset_0_0_0_1px_rgba(124,58,237,0.45)]'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-white text-amber-800 shadow-sm dark:bg-amber-500/15 dark:text-amber-300'
+                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
             }`}
           >
             <FileSpreadsheet className="h-4 w-4" />
@@ -202,19 +215,23 @@ export default function InputCard({
           </button>
         </div>
 
-        <div className="font-mono text-xs text-slate-400">
+        <div className="font-mono text-xs tabular-nums text-slate-600 dark:text-slate-400">
           {activeTab === 'live' ? (
             <>
-              Terdeteksi: <span className="font-semibold text-[#00F0FF]">{lineCount}</span> baris
-              teks
+              Terdeteksi:{' '}
+              <span className="font-semibold text-amber-700 dark:text-amber-300">{lineCount}</span>{' '}
+              baris teks
             </>
           ) : previewData ? (
             <>
-              Dataset: <span className="font-semibold text-[#00FFA3]">{previewData.total_rows}</span>{' '}
+              Dataset:{' '}
+              <span className="font-semibold text-teal-700 dark:text-teal-300">
+                {previewData.total_rows}
+              </span>{' '}
               baris
             </>
           ) : (
-            <span>Format: .csv / .xlsx</span>
+            <span>Format: .csv / .xlsx (maks. 5 MB)</span>
           )}
         </div>
       </div>
@@ -230,53 +247,36 @@ export default function InputCard({
             rows={4}
             value={inputText}
             onChange={(e) => onInputChange(e.target.value)}
-            placeholder="Tempel 1 kalimat atau banyak komentar sekaligus (pisahkan tiap komentar dengan Enter)..."
-            className="w-full resize-y rounded-xl border border-[#00F0FF]/15 bg-[#030712]/80 p-4 text-base leading-relaxed text-slate-100 placeholder:text-slate-500 focus:border-[#00F0FF]/50 focus:ring-1 focus:ring-[#00F0FF]/30 focus:outline-none"
+            onKeyDown={(e) => {
+              if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && lineCount > 0 && !loading) {
+                e.preventDefault()
+                onAnalyzeLive()
+              }
+            }}
+            placeholder="Tempel 1 kalimat atau banyak komentar sekaligus (pisahkan tiap komentar dengan Enter • Ctrl+Enter untuk analisis)..."
+            className="w-full resize-y rounded-xl border border-slate-300 bg-white p-4 text-base leading-relaxed text-slate-900 placeholder:text-slate-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/25 focus:outline-none dark:border-slate-700 dark:bg-[#090D16] dark:text-slate-100"
           />
 
           {/* Quick Sample Row */}
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="font-mono text-xs text-slate-400">Quick Sample:</span>
+            <span className="font-mono text-xs text-slate-500 dark:text-slate-400">Contoh Cepat:</span>
 
-            <button
-              type="button"
-              onClick={() => applySample(QUICK_SAMPLES.kesopananPositif)}
-              className="rounded-lg border border-[#00FFA3]/30 bg-[#00FFA3]/10 px-2.5 py-1 font-mono text-xs font-medium text-[#00FFA3] transition hover:bg-[#00FFA3]/20"
-            >
-              Kesopanan Positif
-            </button>
-
-            <button
-              type="button"
-              onClick={() => applySample(QUICK_SAMPLES.kesopananNegatif)}
-              className="rounded-lg border border-[#00F0FF]/30 bg-[#00F0FF]/10 px-2.5 py-1 font-mono text-xs font-medium text-[#00F0FF] transition hover:bg-[#00F0FF]/20"
-            >
-              Kesopanan Negatif
-            </button>
-
-            <button
-              type="button"
-              onClick={() => applySample(QUICK_SAMPLES.sarkastik)}
-              className="rounded-lg border border-[#FFB800]/30 bg-[#FFB800]/10 px-2.5 py-1 font-mono text-xs font-medium text-[#FFB800] transition hover:bg-[#FFB800]/20"
-            >
-              Sarkastik
-            </button>
-
-            <button
-              type="button"
-              onClick={() => applySample(QUICK_SAMPLES.keluhanEmosional)}
-              className="rounded-lg border border-[#A855F7]/35 bg-[#A855F7]/12 px-2.5 py-1 font-mono text-xs font-medium text-purple-200 transition hover:bg-[#A855F7]/22"
-            >
-              Keluhan/Emosional
-            </button>
-
-            <button
-              type="button"
-              onClick={() => applySample(QUICK_SAMPLES.fiveRandom)}
-              className="rounded-lg border border-[#7C3AED]/40 bg-[#7C3AED]/15 px-2.5 py-1 font-mono text-xs font-medium text-violet-200 transition hover:bg-[#7C3AED]/25"
-            >
-              5 Sampel Acak
-            </button>
+            {[
+              { label: 'Kesopanan Positif', sample: QUICK_SAMPLES.kesopananPositif },
+              { label: 'Kesopanan Negatif', sample: QUICK_SAMPLES.kesopananNegatif },
+              { label: 'Sarkastik', sample: QUICK_SAMPLES.sarkastik },
+              { label: 'Keluhan/Emosional', sample: QUICK_SAMPLES.keluhanEmosional },
+              { label: '5 Sampel Acak', sample: QUICK_SAMPLES.fiveRandom },
+            ].map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => applySample(item.sample)}
+                className="rounded-lg border border-slate-300 bg-slate-100 px-3 py-1.5 font-mono text-xs font-medium text-slate-700 transition hover:border-amber-500/50 hover:text-amber-700 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-amber-400/50 dark:hover:text-amber-300"
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
 
           {loading && (
@@ -286,35 +286,38 @@ export default function InputCard({
           )}
 
           {error && (
-            <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[#FF2A6D]/35 bg-[#FF2A6D]/10 px-4 py-3 text-xs text-rose-200">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FF2A6D]" />
+            <div
+              role="alert"
+              className="mt-4 flex items-start gap-2.5 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-800 dark:border-rose-500/40 dark:bg-rose-500/12 dark:text-rose-200"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
               <span>{error}</span>
             </div>
           )}
 
           {/* Action Bar */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[#00F0FF]/10 pt-4">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-4 dark:border-slate-800">
             <label className="inline-flex cursor-pointer items-center gap-2.5 select-none">
               <button
                 type="button"
                 role="switch"
                 aria-checked={appendMode}
                 onClick={onToggleAppend}
-                className={`relative inline-flex h-5 w-9 items-center rounded-full border transition ${
+                className={`relative inline-flex h-6 w-11 items-center rounded-full border transition ${
                   appendMode
-                    ? 'border-[#00F0FF]/60 bg-[#00F0FF]/25'
-                    : 'border-slate-700 bg-slate-900'
+                    ? 'border-amber-500/60 bg-amber-500/25'
+                    : 'border-slate-300 bg-slate-200 dark:border-slate-700 dark:bg-slate-900'
                 }`}
               >
                 <span
-                  className={`inline-block h-3.5 w-3.5 transform rounded-full transition ${
+                  className={`inline-block h-4 w-4 transform rounded-full transition ${
                     appendMode
-                      ? 'translate-x-4 bg-[#00F0FF] shadow-[0_0_8px_#00F0FF]'
-                      : 'translate-x-0.5 bg-slate-500'
+                      ? 'translate-x-5 bg-amber-600 dark:bg-amber-400'
+                      : 'translate-x-1 bg-slate-500'
                   }`}
                 />
               </button>
-              <span className="text-xs font-medium text-slate-300">
+              <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
                 Gabungkan dengan hasil sebelumnya
               </span>
             </label>
@@ -324,17 +327,17 @@ export default function InputCard({
                 type="button"
                 onClick={onReset}
                 disabled={loading}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#030712]/70 px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:border-slate-500 hover:text-white disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:border-slate-400 hover:text-slate-900 active:scale-[0.98] disabled:opacity-50 dark:border-slate-700 dark:bg-[#090D16] dark:text-slate-300 dark:hover:border-slate-500 dark:hover:text-white"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                Reset
+                Bersihkan
               </button>
 
               <button
                 type="button"
                 onClick={onAnalyzeLive}
                 disabled={loading || lineCount === 0}
-                className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50 sm:text-base"
+                className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50 sm:text-base"
               >
                 {loading ? (
                   <>
@@ -362,9 +365,10 @@ export default function InputCard({
             onChange={(e) => handleFileSelected(e.target.files?.[0])}
           />
 
-          {/* Drag-and-Drop Zone */}
+          {/* Keyboard-accessible Drag-and-Drop Zone */}
           {!selectedFile ? (
-            <div
+            <button
+              type="button"
               onDragOver={(e) => {
                 e.preventDefault()
                 setDragActive(true)
@@ -372,32 +376,34 @@ export default function InputCard({
               onDragLeave={() => setDragActive(false)}
               onDrop={handleDrop}
               onClick={() => fileInputRef.current?.click()}
-              className={`cursor-pointer rounded-2xl border-2 border-dashed p-8 text-center transition ${
+              className={`w-full cursor-pointer rounded-2xl border-2 border-dashed p-8 text-center transition ${
                 dragActive
-                  ? 'border-[#00F0FF] bg-[#00F0FF]/10'
-                  : 'border-[#00F0FF]/25 bg-[#030712]/65 hover:border-[#00F0FF]/50'
+                  ? 'border-amber-500 bg-amber-50/70 dark:bg-amber-500/10'
+                  : 'border-slate-300 bg-slate-50 hover:border-amber-500/60 dark:border-slate-700 dark:bg-[#090D16] dark:hover:border-amber-400/60'
               }`}
             >
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#00F0FF]/30 bg-[#00F0FF]/10 text-[#00F0FF]">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-50 text-amber-700 dark:border-amber-400/30 dark:bg-amber-500/10 dark:text-amber-300">
                 <UploadCloud className="h-6 w-6" />
               </div>
-              <p className="mt-3 text-base font-semibold text-white">
-                Drag &amp; Drop file CSV atau Excel di sini
+              <p className="mt-3 text-base font-semibold text-slate-900 dark:text-white">
+                Seret &amp; lepas file CSV atau Excel di sini
               </p>
-              <p className="mt-1 text-xs text-slate-400">
-                atau klik untuk memilih file dari komputer (.csv, .xlsx)
+              <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                atau klik / tekan Enter untuk memilih file (.csv, .xlsx, maks. 5 MB)
               </p>
-            </div>
+            </button>
           ) : (
-            <div className="rounded-2xl border border-[#00F0FF]/25 bg-[#030712]/75 p-4">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-[#090D16]">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#00FFA3]/35 bg-[#00FFA3]/12 text-[#00FFA3]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-teal-300 bg-teal-50 text-teal-700 dark:border-teal-500/35 dark:bg-teal-500/12 dark:text-teal-300">
                     <FileSpreadsheet className="h-5 w-5" />
                   </div>
                   <div>
-                    <div className="text-base font-semibold text-white">{selectedFile.name}</div>
-                    <div className="font-mono text-xs text-slate-400">
+                    <div className="text-base font-semibold text-slate-900 dark:text-white">
+                      {selectedFile.name}
+                    </div>
+                    <div className="font-mono text-xs tabular-nums text-slate-600 dark:text-slate-400">
                       {(selectedFile.size / 1024).toFixed(1)} KB
                       {previewData ? ` • ${previewData.total_rows} baris terdeteksi` : ''}
                     </div>
@@ -408,7 +414,7 @@ export default function InputCard({
                   type="button"
                   onClick={handleClearFile}
                   disabled={batchLoading}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300 hover:border-slate-500 hover:text-white"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-400 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-500 dark:hover:text-white"
                 >
                   <X className="h-3.5 w-3.5" />
                   Ganti File
@@ -416,7 +422,7 @@ export default function InputCard({
               </div>
 
               {previewLoading && (
-                <div className="mt-4 flex items-center gap-2 font-mono text-xs text-[#00F0FF]">
+                <div className="mt-4 flex items-center gap-2 font-mono text-xs text-amber-700 dark:text-amber-300">
                   <Loader2 className="h-4 w-4 animate-spin" />
                   Membaca struktur kolom &amp; 5 baris sampel...
                 </div>
@@ -429,7 +435,7 @@ export default function InputCard({
                     <div className="min-w-[220px] flex-1">
                       <label
                         htmlFor="csv-column-select"
-                        className="mb-1.5 block font-mono text-xs font-semibold text-slate-300 uppercase"
+                        className="mb-1.5 block font-mono text-xs font-semibold text-slate-700 uppercase dark:text-slate-300"
                       >
                         Pilih Kolom Teks Komentar
                       </label>
@@ -437,7 +443,7 @@ export default function InputCard({
                         id="csv-column-select"
                         value={selectedColumn}
                         onChange={(e) => setSelectedColumn(e.target.value)}
-                        className="w-full rounded-xl border border-[#00F0FF]/30 bg-[#0B1120] px-3 py-2 text-xs text-slate-100 focus:border-[#00F0FF] focus:outline-none"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-amber-500 focus:outline-none dark:border-slate-700 dark:bg-[#0F172A] dark:text-slate-100"
                       >
                         {previewData.columns.map((col) => (
                           <option key={col} value={col}>
@@ -451,7 +457,7 @@ export default function InputCard({
                       type="button"
                       onClick={handleAnalyzeBatch}
                       disabled={batchLoading || !selectedColumn}
-                      className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold text-slate-950 disabled:opacity-50 sm:text-base"
+                      className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold disabled:opacity-50 sm:text-base"
                     >
                       {batchLoading ? (
                         <>
@@ -467,44 +473,41 @@ export default function InputCard({
                     </button>
                   </div>
 
-                  {/* Animated Progress Bar */}
-                  {(batchLoading || batchProgress > 0) && (
-                    <div>
-                      <div className="mb-1 flex items-center justify-between font-mono text-xs">
-                        <span className="text-[#00F0FF]">
-                          {batchProgress === 100
-                            ? 'Batch selesai dianalisis & disimpan!'
-                            : 'Menjalankan Hybrid Engine (Dataset-First → IndoBERTweet ML)...'}
-                        </span>
-                        <span className="font-bold text-white">{batchProgress}%</span>
-                      </div>
-                      <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
-                        <div
-                          className="h-full rounded-full transition-all duration-300"
-                          style={{
-                            width: `${batchProgress}%`,
-                            backgroundImage: 'linear-gradient(90deg, #00F0FF, #7C3AED, #00FFA3)',
-                          }}
-                        />
-                      </div>
+                  {/* Honest Indeterminate / Done Batch Status */}
+                  {batchLoading && (
+                    <div
+                      role="status"
+                      className="flex items-center gap-2.5 rounded-xl border border-amber-500/35 bg-amber-50 px-4 py-3 font-mono text-xs text-amber-800 dark:border-amber-400/30 dark:bg-amber-500/10 dark:text-amber-300"
+                    >
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Mengunggah &amp; menganalisis seluruh baris dengan IndoBERTweet...</span>
+                    </div>
+                  )}
+                  {!batchLoading && batchProgress === 100 && (
+                    <div
+                      role="status"
+                      className="flex items-center gap-2 rounded-xl border border-teal-300 bg-teal-50 px-4 py-2.5 font-mono text-xs font-semibold text-teal-800 dark:border-teal-500/35 dark:bg-teal-500/12 dark:text-teal-300"
+                    >
+                      <CheckCircle2 className="h-4 w-4" />
+                      <span>Batch selesai dianalisis dan disimpan.</span>
                     </div>
                   )}
 
                   {/* 5 Sample Rows Preview Table */}
                   <div>
-                    <div className="mb-2 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#00FFA3]" />
-                      Preview 5 Baris Sampel
+                    <div className="mb-2 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-slate-600 uppercase dark:text-slate-400">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+                      Pratinjau 5 Baris Sampel
                     </div>
-                    <div className="overflow-x-auto rounded-xl border border-[#00F0FF]/15">
+                    <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
                       <table className="w-full text-left text-xs">
-                        <thead className="border-b border-[#00F0FF]/15 bg-[#0B1120] font-mono text-xs text-slate-300">
+                        <thead className="border-b border-slate-200 bg-slate-100 font-mono text-xs text-slate-700 dark:border-slate-800 dark:bg-[#0F172A] dark:text-slate-300">
                           <tr>
                             {previewData.columns.map((col) => (
                               <th
                                 key={col}
                                 className={`px-3 py-2 whitespace-nowrap ${
-                                  col === selectedColumn ? 'text-[#00F0FF]' : ''
+                                  col === selectedColumn ? 'text-amber-700 dark:text-amber-300' : ''
                                 }`}
                               >
                                 {col}
@@ -513,14 +516,14 @@ export default function InputCard({
                             ))}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800/80 bg-[#030712]/70 text-slate-300">
+                        <tbody className="divide-y divide-slate-200 bg-white text-slate-700 dark:divide-slate-800 dark:bg-[#090D16] dark:text-slate-300">
                           {previewData.sample_rows.map((row, rIdx) => (
                             <tr key={rIdx}>
                               {previewData.columns.map((col) => (
                                 <td
                                   key={col}
                                   className={`max-w-[260px] truncate px-3 py-2 ${
-                                    col === selectedColumn ? 'font-medium text-white' : ''
+                                    col === selectedColumn ? 'font-medium text-slate-900 dark:text-white' : ''
                                   }`}
                                 >
                                   {row[col] || '—'}
@@ -538,8 +541,11 @@ export default function InputCard({
           )}
 
           {uploadError && (
-            <div className="flex items-start gap-2.5 rounded-xl border border-[#FF2A6D]/35 bg-[#FF2A6D]/10 px-4 py-3 text-xs text-rose-200">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FF2A6D]" />
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-800 dark:border-rose-500/40 dark:bg-rose-500/12 dark:text-rose-200"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
               <span>{uploadError}</span>
             </div>
           )}

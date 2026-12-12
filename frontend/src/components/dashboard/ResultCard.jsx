@@ -5,7 +5,8 @@ import {
   MessageSquareText,
   Pencil,
 } from 'lucide-react'
-import { getCategoryMeta } from '../../data/samples.js'
+import { useTheme } from '../../context/ThemeContext.jsx'
+import { getCategoryMeta, getThemeCategoryColor } from '../../data/samples.js'
 
 function escapeRegExp(string) {
   return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -38,9 +39,9 @@ function HighlightedText({ text, phrases, accentColor }) {
             key={index}
             className="rounded px-1.5 py-0.5 font-semibold"
             style={{
-              backgroundColor: `${accentColor}24`,
+              backgroundColor: `${accentColor}1F`,
               color: accentColor,
-              boxShadow: `inset 0 -1px 0 ${accentColor}80`,
+              boxShadow: `inset 0 -1px 0 ${accentColor}75`,
             }}
           >
             {part}
@@ -52,21 +53,18 @@ function HighlightedText({ text, phrases, accentColor }) {
 }
 
 export default function ResultCard({ item, index, onEdit }) {
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
   const meta = getCategoryMeta(item.category_code)
-  const accentColor = meta.color
+  const accentColor = getThemeCategoryColor(meta, isDark)
   const isDataset = item.detection_source === 'dataset'
 
   return (
     <article className="glass-panel glass-panel-hover relative overflow-hidden rounded-2xl p-5">
-      <div
-        className="absolute inset-y-0 left-0 w-1"
-        style={{ backgroundColor: accentColor }}
-      />
-
-      {/* Top Row: Category 1-11 + Source Badge + Confidence + Edit */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pl-2">
+      {/* Top Row: Category 1-11 + Metadata + Confidence + Edit */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-xs text-slate-500">#{index + 1}</span>
+          <span className="font-mono text-xs tabular-nums text-slate-500">#{index + 1}</span>
 
           {/* Category 1-11 Badge */}
           <span
@@ -79,53 +77,59 @@ export default function ResultCard({ item, index, onEdit }) {
           >
             <span
               className="h-1.5 w-1.5 rounded-full"
-              style={{
-                backgroundColor: accentColor,
-                boxShadow: `0 0 8px ${accentColor}`,
-              }}
+              style={{ backgroundColor: accentColor }}
             />
             [{item.category_code}] {item.category_name}
           </span>
 
-          {/* Main Category Pill */}
-          <span className="rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 font-mono text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+          {/* Main Category & Source Metadata (demoted to quiet readable pills) */}
+          <span className="font-mono text-xs text-slate-600 dark:text-slate-400">
             {item.main_category}
           </span>
 
-          {/* Detection Source Badge: Dataset (Cyan) vs AI Learned (Violet) */}
+          <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">•</span>
+
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-xs font-semibold ${
+            title={
               isDataset
-                ? 'border-sky-300 bg-sky-50 text-sky-700 dark:border-[#00F0FF]/45 dark:bg-[#00F0FF]/12 dark:text-[#00F0FF]'
-                : 'border-violet-300 bg-violet-50 text-violet-700 dark:border-[#7C3AED]/55 dark:bg-[#7C3AED]/20 dark:text-violet-200'
+                ? 'Cocok persis dengan entri yang diverifikasi peneliti di Knowledge Base'
+                : 'Diklasifikasikan oleh model lokal IndoBERTweet'
+            }
+            className={`inline-flex items-center gap-1 font-mono text-xs font-semibold ${
+              isDataset
+                ? 'text-teal-700 dark:text-teal-300'
+                : 'text-amber-700 dark:text-amber-300'
             }`}
           >
             {isDataset ? (
               <>
-                <Database className="h-3 w-3" />
+                <Database className="h-3.5 w-3.5" />
                 Kamus Terverifikasi
               </>
             ) : (
               <>
-                <Cpu className="h-3 w-3 text-violet-600 dark:text-[#00F0FF]" />
+                <Cpu className="h-3.5 w-3.5" />
                 IndoBERTweet ML
               </>
             )}
           </span>
 
           {item.is_manually_edited && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-700 dark:border-[#00FFA3]/40 dark:bg-[#00FFA3]/12 dark:text-[#00FFA3]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-teal-300 bg-teal-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-teal-800 dark:border-teal-500/40 dark:bg-teal-500/12 dark:text-teal-300">
               <CheckCircle2 className="h-3 w-3" />
-              Verified Peneliti
+              Diverifikasi Peneliti
             </span>
           )}
         </div>
 
         {/* Confidence + Edit Button */}
         <div className="flex items-center gap-2.5">
-          <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
-            <span className="text-slate-500 dark:text-slate-400">Conf</span>
-            <span className="font-bold text-sky-700 dark:text-[#00F0FF]">
+          <div
+            title="Tingkat keyakinan probabilitas model terhadap kategori terpilih"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1 font-mono text-xs tabular-nums text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+          >
+            <span className="text-slate-500 dark:text-slate-400">Keyakinan</span>
+            <span className="font-bold text-amber-700 dark:text-amber-300">
               {item.confidence_score}%
             </span>
           </div>
@@ -133,7 +137,7 @@ export default function ResultCard({ item, index, onEdit }) {
           <button
             type="button"
             onClick={() => onEdit(item)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 transition hover:border-sky-500 hover:text-sky-700 dark:border-[#00F0FF]/25 dark:bg-[#030712]/70 dark:text-slate-200 dark:hover:border-[#00F0FF]/55 dark:hover:text-[#00F0FF]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 transition hover:border-amber-500/60 hover:text-amber-700 active:scale-[0.98] dark:border-slate-700 dark:bg-[#090D16] dark:text-slate-200 dark:hover:border-amber-400/60 dark:hover:text-amber-300"
           >
             <Pencil className="h-3.5 w-3.5" />
             Edit Label
@@ -142,8 +146,8 @@ export default function ResultCard({ item, index, onEdit }) {
       </div>
 
       {/* Original Text with Highlighted Phrases */}
-      <div className="mt-4 pl-2">
-        <p className="text-base leading-relaxed font-medium text-slate-900 dark:text-slate-100 sm:text-base">
+      <div className="mt-4">
+        <p className="text-base leading-relaxed font-medium text-slate-900 dark:text-slate-100">
           &ldquo;
           <HighlightedText
             text={item.original_text}
@@ -158,12 +162,12 @@ export default function ResultCard({ item, index, onEdit }) {
         {(item.detected_keywords || []).length > 0 && (
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
             <span className="font-mono text-xs tracking-wider text-slate-500 uppercase">
-              Keyword:
+              Kata Kunci:
             </span>
             {item.detected_keywords.map((kw, idx) => (
               <span
                 key={`${kw}-${idx}`}
-                className="rounded-md border border-sky-200 bg-sky-50 px-2 py-0.5 font-mono text-xs text-sky-800 dark:border-[#00F0FF]/20 dark:bg-[#00F0FF]/8 dark:text-cyan-200"
+                className="rounded-md border border-slate-300 bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-800 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200"
               >
                 {kw}
               </span>
@@ -172,18 +176,18 @@ export default function ResultCard({ item, index, onEdit }) {
         )}
       </div>
 
-      {/* Explainable AI Reasoning Box */}
-      <div className="mt-4 ml-2 rounded-xl border border-slate-200 bg-slate-100 p-3.5 dark:border-slate-700/50 dark:bg-slate-900/70">
-        <div className="mb-1 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-sky-700 uppercase dark:text-[#00F0FF]">
+      {/* Reasoning Box */}
+      <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-[#090D16]/80">
+        <div className="mb-1 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-amber-700 uppercase dark:text-amber-300">
           <Cpu className="h-3.5 w-3.5" />
-          Explainable AI Reasoning
+          Alasan Analisis
         </div>
-        <p className="text-xs leading-relaxed text-slate-800 dark:text-slate-200">
+        <p className="prose-measure text-xs leading-relaxed text-slate-700 dark:text-slate-300">
           {item.reasoning}
         </p>
 
         {item.researcher_note && (
-          <div className="mt-2.5 flex items-start gap-1.5 border-t border-slate-200 pt-2 text-xs text-emerald-700 dark:border-slate-800 dark:text-[#00FFA3]">
+          <div className="mt-2.5 flex items-start gap-1.5 border-t border-slate-200 pt-2 text-xs text-teal-700 dark:border-slate-800 dark:text-teal-300">
             <MessageSquareText className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             <span>
               <strong>Catatan Peneliti:</strong> {item.researcher_note}

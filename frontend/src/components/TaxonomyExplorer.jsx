@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { BookOpen, Layers } from 'lucide-react'
+import { BookOpen } from 'lucide-react'
+import { useTheme } from '../context/ThemeContext.jsx'
+import { getCategoryMeta, getThemeCategoryColor } from '../data/samples.js'
 
 const EXPLORER_ITEMS = [
   {
@@ -142,6 +144,8 @@ function HighlightTrigger({ text, trigger, color }) {
 }
 
 export default function TaxonomyExplorer() {
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
   const [filter, setFilter] = useState('all') // 'all' | 'Kesopanan' | 'Ketidaksopanan'
   const [activeCode, setActiveCode] = useState(3)
 
@@ -151,24 +155,29 @@ export default function TaxonomyExplorer() {
 
   const activeItem =
     visibleItems.find((i) => i.code === activeCode) ?? visibleItems[0] ?? EXPLORER_ITEMS[0]
+  const activeColor = getThemeCategoryColor(getCategoryMeta(activeItem.code), isDark)
 
   return (
     <section id="taksonomi" className="scroll-mt-24 pb-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="glass-panel rounded-3xl p-6 sm:p-8">
+        <div className="glass-panel rounded-2xl p-6 sm:p-8">
           {/* Header + Filter Tabs */}
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-5 dark:border-white/10">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-5 dark:border-slate-800">
             <div>
-              <span className="type-label inline-flex items-center gap-1.5 text-amber-700 dark:text-amber-300">
-                <Layers className="h-3.5 w-3.5" />
-                Ilmu Komunikasi Telkom University
-              </span>
-              <h2 className="type-heading mt-2 text-slate-950 dark:text-white">
+              <h2 className="type-heading text-slate-950 dark:text-white">
                 Taksonomi 11 Kategori Resmi
               </h2>
+              <p className="prose-measure mt-1.5 text-base text-slate-600 dark:text-slate-300">
+                Rujukan resmi Ilmu Komunikasi Telkom University untuk mengklasifikasikan kesopanan
+                dan ketidaksopanan di media sosial.
+              </p>
             </div>
 
-            <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-white/10 dark:bg-[#030712]/80">
+            <div
+              role="tablist"
+              aria-label="Filter kategori taksonomi"
+              className="flex max-w-full flex-wrap rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-[#090D16]"
+            >
               {[
                 { id: 'all', label: 'Semua (11)' },
                 { id: 'Kesopanan', label: 'Kesopanan (1–2)' },
@@ -179,6 +188,8 @@ export default function TaxonomyExplorer() {
                   <button
                     key={tab.id}
                     type="button"
+                    role="tab"
+                    aria-selected={isSelected}
                     onClick={() => {
                       setFilter(tab.id)
                       const nextList = EXPLORER_ITEMS.filter((i) =>
@@ -188,9 +199,9 @@ export default function TaxonomyExplorer() {
                         setActiveCode(nextList[0].code)
                       }
                     }}
-                    className={`rounded-lg px-3 py-1.5 font-mono text-xs font-semibold transition ${
+                    className={`rounded-lg px-3 py-2 font-mono text-xs font-semibold transition ${
                       isSelected
-                        ? 'bg-white text-sky-700 shadow-sm dark:bg-[#00F0FF]/15 dark:text-[#00F0FF]'
+                        ? 'bg-white text-amber-800 shadow-sm dark:bg-amber-500/15 dark:text-amber-300'
                         : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                     }`}
                   >
@@ -207,24 +218,25 @@ export default function TaxonomyExplorer() {
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-7">
               {visibleItems.map((cat) => {
                 const isActive = cat.code === activeItem.code
+                const itemColor = getThemeCategoryColor(getCategoryMeta(cat.code), isDark)
                 return (
                   <button
                     key={cat.code}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => setActiveCode(cat.code)}
-                    onMouseEnter={() => setActiveCode(cat.code)}
                     className={`flex items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition ${
                       isActive
-                        ? 'border-sky-400 bg-sky-50/90 shadow-sm dark:border-[#00F0FF]/55 dark:bg-[#00F0FF]/12'
-                        : 'border-slate-200 bg-slate-50/70 hover:border-slate-300 dark:border-white/10 dark:bg-[#030712]/65 dark:hover:border-white/20'
+                        ? 'border-amber-500/60 bg-amber-50/70 dark:border-amber-400/55 dark:bg-amber-500/10'
+                        : 'border-slate-200 bg-slate-50/70 hover:border-slate-300 dark:border-slate-800 dark:bg-[#090D16]/70 dark:hover:border-slate-700'
                     }`}
                   >
                     <span
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold tabular-nums"
                       style={{
-                        backgroundColor: `${cat.color}1C`,
-                        color: cat.color,
-                        border: `1px solid ${cat.color}45`,
+                        backgroundColor: `${itemColor}1A`,
+                        color: itemColor,
+                        border: `1px solid ${itemColor}45`,
                       }}
                     >
                       {String(cat.code).padStart(2, '0')}
@@ -247,20 +259,20 @@ export default function TaxonomyExplorer() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeItem.code}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.22 }}
-                  className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-100/90 p-6 dark:border-white/10 dark:bg-[#030712]/80"
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2 }}
+                  className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-[#090D16]"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className="inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-xs font-bold"
+                        className="inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-xs font-bold tabular-nums"
                         style={{
-                          backgroundColor: `${activeItem.color}1C`,
-                          color: activeItem.color,
-                          border: `1px solid ${activeItem.color}55`,
+                          backgroundColor: `${activeColor}1A`,
+                          color: activeColor,
+                          border: `1px solid ${activeColor}50`,
                         }}
                       >
                         KODE {String(activeItem.code).padStart(2, '0')}
@@ -276,14 +288,14 @@ export default function TaxonomyExplorer() {
                     </h3>
 
                     <div className="mt-3 flex items-start gap-2 text-base leading-relaxed text-slate-700 dark:text-slate-300">
-                      <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-[#00F0FF]" />
+                      <BookOpen className="mt-1 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
                       <p>{activeItem.description}</p>
                     </div>
                   </div>
 
                   {/* Highlighted Real Example */}
-                  <div className="mt-6 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700/60 dark:bg-slate-900/75">
-                    <div className="mb-1.5 font-mono text-xs font-semibold tracking-wider text-sky-700 uppercase dark:text-[#00F0FF]">
+                  <div className="mt-6 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0F172A]">
+                    <div className="mb-1.5 font-mono text-xs font-semibold tracking-wider text-amber-700 uppercase dark:text-amber-300">
                       Contoh Kalimat Nyata
                     </div>
                     <p className="text-base leading-relaxed font-medium text-slate-900 dark:text-slate-100">
@@ -291,7 +303,7 @@ export default function TaxonomyExplorer() {
                       <HighlightTrigger
                         text={activeItem.example}
                         trigger={activeItem.trigger}
-                        color={activeItem.color}
+                        color={activeColor}
                       />
                       &rdquo;
                     </p>

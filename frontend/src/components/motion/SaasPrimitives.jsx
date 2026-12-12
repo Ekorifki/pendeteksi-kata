@@ -12,7 +12,7 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX, transformOrigin: '0% 50%' }}
-      className="fixed inset-x-0 top-0 z-[60] h-[2.5px] bg-gradient-to-r from-[#00F0FF] via-[#7C3AED] to-[#00FFA3] shadow-[0_0_12px_rgba(0,240,255,0.65)]"
+      className="fixed inset-x-0 top-0 z-[60] h-[2px] bg-amber-500"
     />
   )
 }
@@ -20,8 +20,8 @@ export function ScrollProgressBar() {
 export function SpotlightCard({
   children,
   className = '',
-  spotlightColor = 'rgba(0, 240, 255, 0.14)',
-  lightSpotlightColor = 'rgba(2, 132, 199, 0.10)',
+  spotlightColor = 'rgba(229, 154, 36, 0.10)',
+  lightSpotlightColor = 'rgba(180, 83, 9, 0.06)',
 }) {
   const mouseX = useMotionValue(-300)
   const mouseY = useMotionValue(-300)
@@ -44,20 +44,20 @@ export function SpotlightCard({
     <motion.div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      whileHover={{ y: -3 }}
-      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-      className={`glass-panel group relative overflow-hidden rounded-3xl transition-colors hover:border-sky-400/50 dark:hover:border-[#00F0FF]/35 ${className}`}
+      whileHover={{ y: -2 }}
+      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      className={`glass-panel group relative overflow-hidden rounded-2xl transition-colors hover:border-amber-500/40 dark:hover:border-amber-400/35 ${className}`}
     >
       {/* Dark mode spotlight */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px hidden rounded-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:block"
+        className="pointer-events-none absolute -inset-px hidden rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:block"
         style={{ background: darkGlow }}
       />
       {/* Light mode spotlight */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px block rounded-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:hidden"
+        className="pointer-events-none absolute -inset-px block rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:hidden"
         style={{ background: lightGlow }}
       />
       <div className="relative z-10 h-full">{children}</div>

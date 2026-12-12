@@ -23,6 +23,15 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    if (!mobileOpen) return undefined
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setMobileOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [mobileOpen])
+
   return (
     <div
       className={`sticky top-0 z-50 transition-all duration-300 ${
@@ -62,8 +71,8 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* Desktop Nav */}
-          <nav aria-label="Navigasi utama" className="hidden items-center gap-7 lg:flex">
+          {/* Desktop & Tablet Nav */}
+          <nav aria-label="Navigasi utama" className="hidden items-center gap-4 md:flex lg:gap-7">
             {navItems.map((item) =>
               item.to ? (
                 <Link
@@ -123,9 +132,9 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label="Buka menu navigasi"
+              aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
               aria-expanded={mobileOpen}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300 bg-white/90 text-slate-800 transition active:scale-[0.96] dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white/90 text-slate-800 transition active:scale-[0.96] dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
