@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext.jsx'
 import { getCategoryMeta, getThemeCategoryColor } from '../../data/samples.js'
+import GeoSquadAvatar from '../GeoSquadAvatar.jsx'
 
 function escapeRegExp(string) {
   return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -146,35 +147,43 @@ export default function ResultCard({ item, index, onEdit }) {
         </div>
       </div>
 
-      {/* Original Text with Highlighted Phrases */}
-      <div className="mt-4">
-        <p className="text-base leading-relaxed font-medium text-[#1A2347] dark:text-[#F7FCFF]">
-          &ldquo;
-          <HighlightedText
-            text={item.original_text}
-            phrases={
-              item.highlighted_phrases?.length ? item.highlighted_phrases : item.detected_keywords
-            }
-            accentColor={accentColor}
-          />
-          &rdquo;
-        </p>
+      {/* Original Text with Geo-Squad Reaction & Highlighted Phrases */}
+      <div className="mt-4 flex items-start gap-3.5">
+        <GeoSquadAvatar
+          categoryCode={item.category_code}
+          size="sm"
+          isDark={isDark}
+          className="mt-0.5"
+        />
+        <div className="min-w-0 flex-1">
+          <p className="text-base leading-relaxed font-medium text-[#1A2347] dark:text-[#F7FCFF]">
+            &ldquo;
+            <HighlightedText
+              text={item.original_text}
+              phrases={
+                item.highlighted_phrases?.length ? item.highlighted_phrases : item.detected_keywords
+              }
+              accentColor={accentColor}
+            />
+            &rdquo;
+          </p>
 
-        {(item.detected_keywords || []).length > 0 && (
-          <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-semibold text-[#4B587C] dark:text-[#B8C5E6]">
-              Kata Kunci:
-            </span>
-            {item.detected_keywords.map((kw, idx) => (
-              <span
-                key={`${kw}-${idx}`}
-                className="rounded-md border border-[#D6E5F2] bg-[#EEF6FB] px-2 py-0.5 text-xs font-semibold text-[#1A2347] dark:border-white/12 dark:bg-[#141B38] dark:text-[#B8C5E6]"
-              >
-                {kw}
+          {(item.detected_keywords || []).length > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-1.5">
+              <span className="text-xs font-semibold text-[#4B587C] dark:text-[#B8C5E6]">
+                Kata Kunci:
               </span>
-            ))}
-          </div>
-        )}
+              {item.detected_keywords.map((kw, idx) => (
+                <span
+                  key={`${kw}-${idx}`}
+                  className="rounded-md border border-[#D6E5F2] bg-[#EEF6FB] px-2 py-0.5 text-xs font-semibold text-[#1A2347] dark:border-white/12 dark:bg-[#141B38] dark:text-[#B8C5E6]"
+                >
+                  {kw}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Reasoning Box */}

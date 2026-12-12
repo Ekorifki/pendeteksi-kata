@@ -1,11 +1,19 @@
-import { ArrowUp, Cpu, Radar } from 'lucide-react'
+import { ArrowUp, Cpu } from 'lucide-react'
+import { useTheme } from '../../context/ThemeContext.jsx'
+import GeoSquadAvatar from '../GeoSquadAvatar.jsx'
 
 export default function EmptyState({ onLoadFiveSamples, onFocusInput }) {
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
+
   return (
     <section className="glass-panel relative overflow-hidden rounded-2xl px-6 py-14 text-center sm:px-10 sm:py-16">
       <div className="relative mx-auto max-w-lg">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3B5BFF] text-white dark:bg-[#1CE3C8] dark:text-[#141B38]">
-          <Radar className="h-7 w-7" />
+        {/* Geo-Squad Welcoming Trio */}
+        <div className="flex items-end justify-center gap-3">
+          <GeoSquadAvatar character="sapa" mood="happy" size="md" isDark={isDark} />
+          <GeoSquadAvatar character="rama" mood="calm" size="lg" isDark={isDark} />
+          <GeoSquadAvatar character="sindir" mood="sarcastic" size="md" isDark={isDark} />
         </div>
 
         <h2 className="mt-5 text-2xl font-bold tracking-tight text-[#1A2347] dark:text-[#F7FCFF]">
@@ -16,7 +24,7 @@ export default function EmptyState({ onLoadFiveSamples, onFocusInput }) {
           Masukkan komentar Bahasa Indonesia pada panel{' '}
           <span className="font-semibold text-[#1A2347] dark:text-[#F7FCFF]">Live Text / Paste</span>{' '}
           di atas, atau muat 5 sampel komentar acak untuk melihat pemetaan 11 kategori resmi,
-          frekuensi keyword, dan uji Chi-Square secara real-time.
+          reaksi Geo-Squad, frekuensi keyword, dan uji Chi-Square secara real-time.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">

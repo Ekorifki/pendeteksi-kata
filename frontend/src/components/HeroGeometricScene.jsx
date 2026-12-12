@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { CheckCircle2, MessageSquare, Sparkles } from 'lucide-react'
+import GeoSquadAvatar from './GeoSquadAvatar.jsx'
 
 /**
  * Bauhaus Geometric Tile & Live Politeness Preview (replaces heavy Three.js dark Hero3DScene)
@@ -64,14 +65,15 @@ const SHOWCASE_SAMPLES = [
 export default function HeroGeometricScene() {
   const prefersReduced = useReducedMotion()
   const [activeIdx, setActiveIdx] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
 
   useEffect(() => {
-    if (prefersReduced) return undefined
+    if (prefersReduced || isPaused) return undefined
     const timer = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % SHOWCASE_SAMPLES.length)
     }, 4500)
     return () => clearInterval(timer)
-  }, [prefersReduced])
+  }, [prefersReduced, isPaused])
 
   const active = SHOWCASE_SAMPLES[activeIdx]
 
@@ -101,7 +103,11 @@ export default function HeroGeometricScene() {
         </div>
 
         {/* Floating Deep Navy Live Politeness Card (mirrors Remedy phone card contrast) */}
-        <div className="relative z-10 -mt-28 sm:-mt-36">
+        <div
+          className="relative z-10 -mt-28 sm:-mt-36"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
           <div className="rounded-2xl border border-white/15 bg-[#1A2347] p-5 text-[#F7FCFF] shadow-[0_20px_40px_-12px_rgba(20,27,56,0.65)] sm:p-6">
             {/* Top Bar: Model Status + Sample Switcher Dots */}
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -142,14 +148,23 @@ export default function HeroGeometricScene() {
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 className="mt-4"
               >
-                <div className="inline-flex items-center gap-1.5 text-xs text-[#B8C5E6]">
-                  <MessageSquare className="h-3.5 w-3.5 text-[#F3A8F2]" />
-                  <span>{active.channel}</span>
-                </div>
+                <div className="flex items-center gap-3.5">
+                  <GeoSquadAvatar
+                    categoryCode={Number(active.code)}
+                    size="md"
+                    isDark
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="inline-flex items-center gap-1.5 text-xs text-[#B8C5E6]">
+                      <MessageSquare className="h-3.5 w-3.5 text-[#F3A8F2]" />
+                      <span>{active.channel}</span>
+                    </div>
 
-                <p className="mt-2 rounded-xl border border-white/10 bg-[#141B38] p-3.5 text-base leading-relaxed font-medium text-[#F7FCFF]">
-                  &ldquo;{active.utterance}&rdquo;
-                </p>
+                    <p className="mt-1.5 rounded-xl border border-white/10 bg-[#141B38] p-3 text-base leading-relaxed font-medium text-[#F7FCFF]">
+                      &ldquo;{active.utterance}&rdquo;
+                    </p>
+                  </div>
+                </div>
 
                 {/* Result Metadata Strip */}
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5">

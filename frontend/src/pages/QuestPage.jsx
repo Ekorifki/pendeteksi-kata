@@ -27,7 +27,15 @@ import {
   UserCheck,
 } from 'lucide-react'
 import AsikLogo from '../components/AsikLogo.tsx'
+import GeoSquadAvatar, {
+  GEO_SQUAD_MAP,
+  GEO_SQUAD_MEMBERS,
+  MOOD_LABELS,
+  getGeoReactionForCode,
+  inferLiveTypingMood,
+} from '../components/GeoSquadAvatar.jsx'
 import Navbar from '../components/Navbar.jsx'
+import { useTheme } from '../context/ThemeContext.jsx'
 import { API_BASE_URL, getCategoryMeta } from '../data/samples.js'
 import {
   BATCH_PRESETS,
@@ -49,6 +57,28 @@ const STEPS_META = [
 
 export default function QuestPage() {
   const prefersReducedMotion = useReducedMotion()
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
+
+  const [selectedAvatarId, setSelectedAvatarId] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem('asik-quest-avatar')
+      return saved && GEO_SQUAD_MAP[saved] ? saved : 'sapa'
+    } catch {
+      return 'sapa'
+    }
+  })
+
+  const handleSelectAvatar = (id) => {
+    setSelectedAvatarId(id)
+    try {
+      window.localStorage.setItem('asik-quest-avatar', id)
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  const activeAvatar = GEO_SQUAD_MAP[selectedAvatarId] || GEO_SQUAD_MAP.sapa
 
   const [step, setStep] = useState(1) // 1 | 2 | 3 | 4 | 5
   const [selectedArena, setSelectedArena] = useState(null) // 'controlled' | 'emoji' | 'capslock'
@@ -76,6 +106,8 @@ export default function QuestPage() {
   const [answerChanges, setAnswerChanges] = useState(0)
   const [roundFeedback, setRoundFeedback] = useState(null)
   const [evaluatingRound, setEvaluatingRound] = useState(false)
+  const [hoveredAvatarId, setHoveredAvatarId] = useState(null)
+  const [hoveredChoice, setHoveredChoice] = useState(null)
 
   const roundStartRef = useRef(0)
 
@@ -429,6 +461,22 @@ export default function QuestPage() {
     : 0
   const totalAnswerChanges = sessionTelemetry.reduce((s, t) => s + (t.answer_changes || 0), 0)
 
+  // Dynamic live mood for the player's chosen Geo-Squad companion during Step 2
+  const previewChoice = hoveredChoice || selectedPerception
+  const currentRoundMood = evaluatingRound
+    ? 'thinking'
+    : roundFeedback
+      ? getGeoReactionForCode(roundFeedback.categoryMeta.code).mood
+      : inputMode === 'free_text' && freeTextReply.trim().length > 0
+        ? inferLiveTypingMood(freeTextReply)
+        : previewChoice === 'Sopan'
+          ? 'happy'
+          : previewChoice === 'Tidak Sopan'
+            ? 'surprised'
+            : 'calm'
+
+  const previewAvatar = GEO_SQUAD_MAP[hoveredAvatarId] || activeAvatar
+
   return (
     <div className="bg-micro-grid flex min-h-screen flex-col text-[#1A2347] dark:text-[#F7FCFF]">
       <Navbar />
@@ -485,6 +533,76 @@ export default function QuestPage() {
         {/* STEP 1: SETUP SESI RISET & PILIH ARENA */}
         {step === 1 && (
           <section className="mt-8 space-y-7">
+            {/* Geo-Squad Avatar Selector (Playful Companion Picker) */}
+            <div className="glass-panel rounded-2xl p-6 text-center sm:p-7">
+              <h2 className="text-2xl font-bold text-[#1A2347] dark:text-[#F7FCFF]">
+                Pilih Karakter Pendampingmu
+              </h2>
+              <p className="mt-1 text-xs font-medium text-[#4B587C] sm:text-base dark:text-[#B8C5E6]">
+                11 maskot untuk 11 kategori kesantunan. Karakter pilihanmu ikut bereaksi di tiap ronde.
+              </p>
+
+              <div
+                role="radiogroup"
+                aria-label="Pilih karakter Geo-Squad"
+                className="mx-auto mt-6 grid max-w-3xl grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6"
+              >
+                {GEO_SQUAD_MEMBERS.map((member) => {
+                  const isSelected = selectedAvatarId === member.id
+                  return (
+                    <motion.button
+                      key={member.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={isSelected}
+                      whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+                      whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
+                      onMouseEnter={() => setHoveredAvatarId(member.id)}
+                      onMouseLeave={() => setHoveredAvatarId(null)}
+                      onFocus={() => setHoveredAvatarId(member.id)}
+                      onBlur={() => setHoveredAvatarId(null)}
+                      onClick={() => handleSelectAvatar(member.id)}
+                      className={`flex flex-col items-center rounded-2xl border px-2 py-3 transition ${
+                        isSelected
+                          ? 'border-[#3B5BFF] bg-[#3B5BFF]/8 shadow-sm dark:border-[#1CE3C8] dark:bg-[#1CE3C8]/12'
+                          : 'border-transparent bg-transparent hover:border-[#D6E5F2] hover:bg-[#EEF6FB]/70 dark:hover:border-white/15 dark:hover:bg-[#141B38]/60'
+                      }`}
+                    >
+                      <GeoSquadAvatar
+                        character={member.id}
+                        mood={member.defaultMood}
+                        size="md"
+                        isDark={isDark}
+                        selected={isSelected}
+                        interactive
+                        clickable={false}
+                      />
+                      <span
+                        className={`mt-2 text-base font-bold ${
+                          isSelected
+                            ? 'text-[#3B5BFF] dark:text-[#1CE3C8]'
+                            : 'text-[#1A2347] dark:text-[#F7FCFF]'
+                        }`}
+                      >
+                        {member.name}
+                      </span>
+                      <span className="mt-0.5 text-xs font-medium text-[#4B587C] dark:text-[#B8C5E6]">
+                        {member.tagline}
+                      </span>
+                    </motion.button>
+                  )
+                })}
+              </div>
+
+              {/* Live Personality Greeting Line */}
+              <div className="mx-auto mt-4 inline-flex items-center gap-2 rounded-full border border-[#D6E5F2] bg-[#EEF6FB] px-4 py-1.5 text-xs font-semibold text-[#1A2347] dark:border-white/12 dark:bg-[#141B38] dark:text-[#F7FCFF]">
+                <span className="font-bold text-[#3B5BFF] dark:text-[#1CE3C8]">
+                  {previewAvatar.name}:
+                </span>
+                <span>&ldquo;{previewAvatar.greetings[0]}&rdquo;</span>
+              </div>
+            </div>
+
             {/* Session Mode & Respondent Profile Panel */}
             <div className="glass-panel rounded-2xl p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#D6E5F2] pb-4 dark:border-white/10">
@@ -844,7 +962,7 @@ export default function QuestPage() {
                     </p>
                   )}
 
-                  {/* Stimulus Bubble */}
+                  {/* Stimulus Bubble with Reactive Geo-Squad Companion */}
                   <div className="mt-4 rounded-2xl border border-[#D6E5F2] bg-white p-5 dark:border-white/12 dark:bg-[#1C254A]">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-bold text-[#4B587C] dark:text-[#B8C5E6]">
@@ -856,9 +974,22 @@ export default function QuestPage() {
                           activeQuestion.variant_condition}
                       </span>
                     </div>
-                    <p className="mt-3 text-base leading-relaxed font-semibold text-[#1A2347] sm:text-2xl dark:text-[#F7FCFF]">
-                      &ldquo;{activeQuestion.question_text}&rdquo;
-                    </p>
+                    <div className="mt-3 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                      <div className="flex items-center gap-2.5 sm:flex-col sm:gap-1 sm:text-center">
+                        <GeoSquadAvatar
+                          character={activeAvatar.id}
+                          mood={currentRoundMood}
+                          size="md"
+                          isDark={isDark}
+                        />
+                        <span className="text-xs font-semibold text-[#4B587C] dark:text-[#B8C5E6]">
+                          {activeAvatar.name} • {MOOD_LABELS[currentRoundMood]?.short}
+                        </span>
+                      </div>
+                      <p className="flex-1 text-base leading-relaxed font-semibold text-[#1A2347] sm:text-2xl dark:text-[#F7FCFF]">
+                        &ldquo;{activeQuestion.question_text}&rdquo;
+                      </p>
+                    </div>
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -907,6 +1038,10 @@ export default function QuestPage() {
                           type="button"
                           whileHover={prefersReducedMotion ? undefined : { scale: 1.015 }}
                           whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
+                          onMouseEnter={() => setHoveredChoice('Sopan')}
+                          onMouseLeave={() => setHoveredChoice(null)}
+                          onFocus={() => setHoveredChoice('Sopan')}
+                          onBlur={() => setHoveredChoice(null)}
                           onClick={() => handleSelectPerception('Sopan')}
                           className={`flex items-center justify-center gap-2.5 rounded-2xl border px-5 py-4 text-base font-bold transition ${
                             selectedPerception === 'Sopan'
@@ -922,6 +1057,10 @@ export default function QuestPage() {
                           type="button"
                           whileHover={prefersReducedMotion ? undefined : { scale: 1.015 }}
                           whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
+                          onMouseEnter={() => setHoveredChoice('Tidak Sopan')}
+                          onMouseLeave={() => setHoveredChoice(null)}
+                          onFocus={() => setHoveredChoice('Tidak Sopan')}
+                          onBlur={() => setHoveredChoice(null)}
                           onClick={() => handleSelectPerception('Tidak Sopan')}
                           className={`flex items-center justify-center gap-2.5 rounded-2xl border px-5 py-4 text-base font-bold transition ${
                             selectedPerception === 'Tidak Sopan'
@@ -1060,9 +1199,17 @@ export default function QuestPage() {
                     </div>
                   </div>
 
-                  <p className="mt-3 text-base leading-relaxed text-[#1A2347] dark:text-[#F7FCFF]">
-                    {roundFeedback.insight}
-                  </p>
+                  <div className="mt-3 flex items-start gap-3.5">
+                    <GeoSquadAvatar
+                      character={activeAvatar.id}
+                      mood={getGeoReactionForCode(roundFeedback.categoryMeta.code).mood}
+                      size="md"
+                      isDark={isDark}
+                    />
+                    <p className="flex-1 text-base leading-relaxed text-[#1A2347] dark:text-[#F7FCFF]">
+                      {roundFeedback.insight}
+                    </p>
+                  </div>
 
                   {roundFeedback.record.rationale_note && (
                     <div className="mt-3 rounded-xl border border-[#D6E5F2] bg-white px-3.5 py-2 text-xs text-[#4B587C] dark:border-white/10 dark:bg-[#1C254A] dark:text-[#B8C5E6]">
@@ -1111,6 +1258,14 @@ export default function QuestPage() {
         {step === 3 && submitResult && (
           <section className="mt-8 space-y-6">
             <div className="glass-panel rounded-2xl p-6 text-center sm:p-8">
+              <div className="mb-3 flex justify-center">
+                <GeoSquadAvatar
+                  character={activeAvatar.id}
+                  mood={submitResult.alignment_rate_percent >= 60 ? 'happy' : 'calm'}
+                  size="xl"
+                  isDark={isDark}
+                />
+              </div>
               <div className="text-xs font-bold text-[#0B7A6C] dark:text-[#1CE3C8]">
                 {submitResult.isControlledSummary
                   ? 'Skor Kesantunan Sesi'
@@ -1221,9 +1376,16 @@ export default function QuestPage() {
                       </div>
                     </div>
 
-                    <p className="mt-3 text-base font-semibold text-[#1A2347] dark:text-[#F7FCFF]">
-                      &ldquo;{comp.question_text}&rdquo;
-                    </p>
+                    <div className="mt-3 flex items-center gap-3">
+                      <GeoSquadAvatar
+                        categoryCode={tel?.detected_category_code ?? (comp.user_choice === 'Sopan' ? 1 : 3)}
+                        size="sm"
+                        isDark={isDark}
+                      />
+                      <p className="flex-1 text-base font-semibold text-[#1A2347] dark:text-[#F7FCFF]">
+                        &ldquo;{comp.question_text}&rdquo;
+                      </p>
+                    </div>
 
                     {tel?.rationale_note && (
                       <p className="mt-2 text-xs italic text-[#4B587C] dark:text-[#B8C5E6]">
@@ -1382,8 +1544,13 @@ export default function QuestPage() {
         {step === 5 && (
           <section className="mx-auto mt-10 max-w-xl">
             <div className="glass-panel rounded-2xl p-8 text-center sm:p-10">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1CE3C8] text-[#141B38]">
-                <CheckCircle2 className="h-8 w-8" />
+              <div className="mx-auto flex justify-center">
+                <GeoSquadAvatar
+                  character={activeAvatar.id}
+                  mood="happy"
+                  size="xl"
+                  isDark={isDark}
+                />
               </div>
 
               <h2 className="mt-6 text-2xl font-bold text-[#1A2347] sm:text-4xl dark:text-[#F7FCFF]">

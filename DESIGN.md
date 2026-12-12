@@ -59,3 +59,25 @@ Dokumen ini menjadi rujukan resmi arah visual, tipografi, palet warna, komponen,
 - **Motif Bauhaus:** Grid ubin segitiga siku-siku & kapsul datar (seperti pada `HeroGeometricScene.jsx` dan `AsikLogo.tsx`) dengan warna datar tanpa bayangan neon.
 - **Elevasi & Radius:** Kartu menggunakan `rounded-2xl` (`16px` maksimal) atau `rounded-xl` (`12px`), batas `1px` bersih dengan bayangan terarah halus (tanpa `rounded-3xl`, tanpa *side-stripe bar*, tanpa *zero-offset glow halo*, tanpa `feTurbulence` noise, tanpa *dot-grid* dekoratif).
 - **Aksesibilitas & Gerakan:** Kontras teks minimal WCAG AA (`>= 4.5:1`), target sentuh minimal `40–44px`, `:focus-visible` ring Cobalt `#3B5BFF`, tautan *skip-to-content*, navigasi tablet aman (`hidden md:flex`), serta semua animasi memakai transform GPU (`transform`/`opacity`) dan mematuhi `prefers-reduced-motion`.
+
+---
+
+## 5. Sistem Karakter Reaktif **Geo-Squad** (`GeoSquadAvatar.jsx`)
+
+ASIK! menggunakan **11 maskot unik, satu untuk setiap kategori resmi** (`frontend/src/components/GeoSquadAvatar.jsx`): *flat-vector* Bauhaus tanpa gradasi/outline berat, mata & mulut tinta Deep Navy (`#1A2347`), serta partikel emosi mikro yang mematuhi `prefers-reduced-motion`:
+
+| Kode | Maskot | Siluet & Warna | Ekspresi Khas |
+| :---: | :--- | :--- | :--- |
+| 01 | **Sapa** | Kapsul — Mint `#1CE3C8` | `happy`: senyum lebar |
+| 02 | **Rama** | Awan — Sky `#7DD3FC` | `calm`: senyum gigi kelinci |
+| 03 | **Sindir** | Segitiga — Cobalt `#3B5BFF` | `sarcastic`: mata setengah terpejam |
+| 04 | **Cemooh** | Berlian — Rose `#F43F5E` | `sneer`: seringai bertaring |
+| 05 | **Ironi** | Slab miring — Periwinkle `#6F6EFF` | `eyeroll`: bola mata berputar ke atas |
+| 06 | **Bentak** | Bintang-blob — Merah `#EF4444` | `shout`: mulut terbuka lebar |
+| 07 | **Tegur** | Blok persegi — Amber `#FBBF24` | `stern`: alis lurus tegas |
+| 08 | **Cerca** | Trapesium — Magenta `#C026D3` | `harsh`: mata menyipit, mulut bergelombang |
+| 09 | **Provo** | Api — Oranye `#F97316` | `taunt`: menjulurkan lidah |
+| 10 | **Keluh** | Tetesan — Violet `#A855F7` | `sad`: air mata jatuh |
+| 11 | **Ulang** | Blob tiga bukit — Pink `#EC4899` | `dizzy`: mata spiral berputar |
+
+- **Dua Mode Penggunaan:** Otomatis mengikuti `categoryCode` 1–11 (`HeroGeometricScene`, `LiveDemoWidget`, `TaxonomyExplorer`, `ResultCard`) atau mengunci maskot pilihan pemain di `QuestPage` Step 1 sementara ekspresi wajahnya berubah dinamis sepanjang 5 ronde.

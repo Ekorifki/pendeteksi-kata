@@ -126,6 +126,7 @@ frontend/
     │   └── DashboardPage.jsx       # Workspace peneliti: analisis live/batch, grafik, Chi-Square, kurasi KB, Rekap & Telemetri Quest
     └── components/
         ├── AsikLogo.tsx            # Logo flat-geometric ASIK! (Cobalt, Mint, Lilac Pink, Deep Navy) + public/favicon.svg
+        ├── GeoSquadAvatar.jsx      # 11 maskot SVG animasi Bauhaus (1 per kategori 1–11: Sapa, Rama, Sindir, Cemooh, Ironi, Bentak, Tegur, Cerca, Provo, Keluh, Ulang) & pemilih avatar Quest
         ├── Navbar.jsx              # Navigasi global dengan <AsikLogo />, skip-link, tablet-safe & toggle tema
         ├── HeroGeometricScene.jsx  # Komposisi ubin segitiga Bauhaus + kartu simulasi chat interaktif
         ├── LiveDemoWidget.jsx      # 1 Input Bar publik yang langsung memanggil /api/demo/analyze (IndoBERTweet)

@@ -3,6 +3,11 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { BookOpen } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext.jsx'
 import { getCategoryMeta, getThemeCategoryColor } from '../data/samples.js'
+import GeoSquadAvatar, {
+  GEO_SQUAD_MAP,
+  MOOD_LABELS,
+  getGeoReactionForCode,
+} from './GeoSquadAvatar.jsx'
 
 const EXPLORER_ITEMS = [
   {
@@ -220,18 +225,22 @@ export default function TaxonomyExplorer() {
                         : 'border-[#D6E5F2] bg-[#F7FCFF] hover:border-[#3B5BFF]/50 dark:border-white/12 dark:bg-[#141B38] dark:hover:border-white/25'
                     }`}
                   >
-                    <span
-                      className="allo-tnum flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold"
-                      style={{
-                        backgroundColor: `${itemColor}1F`,
-                        color: itemColor,
-                        border: `1px solid ${itemColor}45`,
-                      }}
-                    >
-                      {String(cat.code).padStart(2, '0')}
-                    </span>
+                    <GeoSquadAvatar
+                      categoryCode={cat.code}
+                      size="xs"
+                      isDark={isDark}
+                      selected={isActive}
+                      interactive={false}
+                      clickable={false}
+                    />
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-base font-semibold text-[#1A2347] dark:text-[#F7FCFF]">
+                        <span
+                          className="allo-tnum mr-1.5 text-xs font-bold"
+                          style={{ color: itemColor }}
+                        >
+                          {String(cat.code).padStart(2, '0')}
+                        </span>
                         {cat.name}
                       </div>
                       <div className="text-xs font-medium text-[#4B587C] dark:text-[#B8C5E6]">
@@ -272,9 +281,22 @@ export default function TaxonomyExplorer() {
                       </span>
                     </div>
 
-                    <h3 className="mt-4 text-2xl font-bold text-[#1A2347] dark:text-[#F7FCFF]">
-                      {activeItem.name}
-                    </h3>
+                    <div className="mt-5 flex items-center gap-4">
+                      <GeoSquadAvatar
+                        categoryCode={activeItem.code}
+                        size="lg"
+                        isDark={isDark}
+                      />
+                      <div>
+                        <h3 className="text-2xl font-bold text-[#1A2347] dark:text-[#F7FCFF]">
+                          {activeItem.name}
+                        </h3>
+                        <p className="mt-0.5 text-xs font-semibold text-[#4B587C] dark:text-[#B8C5E6]">
+                          Reaksi {GEO_SQUAD_MAP[getGeoReactionForCode(activeItem.code).characterId]?.name} •{' '}
+                          {MOOD_LABELS[getGeoReactionForCode(activeItem.code).mood]?.label}
+                        </p>
+                      </div>
+                    </div>
 
                     <div className="mt-3 flex items-start gap-2 text-base leading-relaxed text-[#4B587C] dark:text-[#B8C5E6]">
                       <BookOpen className="mt-1 h-4 w-4 shrink-0 text-[#3B5BFF] dark:text-[#1CE3C8]" />

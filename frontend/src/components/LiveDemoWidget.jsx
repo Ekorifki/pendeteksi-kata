@@ -12,6 +12,13 @@ import {
 import { useTheme } from '../context/ThemeContext.jsx'
 import { API_BASE_URL, getCategoryMeta, getThemeCategoryColor } from '../data/samples.js'
 import { AiScanningOverlay, AnimatedCounter } from './motion/MotionPrimitives.jsx'
+import GeoSquadAvatar, {
+  GEO_SQUAD_MAP,
+  MOOD_LABELS,
+  getGeoReactionForCode,
+  getCharacterForMood,
+  inferLiveTypingMood,
+} from './GeoSquadAvatar.jsx'
 
 const DEMO_PRESETS = [
   {
@@ -127,6 +134,17 @@ export default function LiveDemoWidget() {
 
   const meta = result ? getCategoryMeta(result.category_code) : null
   const activeColor = meta ? getThemeCategoryColor(meta, isDark) : null
+  const resultReaction = result ? getGeoReactionForCode(result.category_code) : null
+  const resultMember = resultReaction ? GEO_SQUAD_MAP[resultReaction.characterId] : null
+  const typingMood = inferLiveTypingMood(text)
+  const liveHeaderMood = loading
+    ? 'thinking'
+    : resultReaction
+      ? resultReaction.mood
+      : typingMood
+  const liveHeaderChar = resultReaction
+    ? resultReaction.characterId
+    : getCharacterForMood(typingMood)
 
   return (
     <section id="live-demo" className="scroll-mt-20 py-14 sm:py-20">
@@ -138,17 +156,25 @@ export default function LiveDemoWidget() {
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="glass-panel relative overflow-hidden rounded-2xl p-6 sm:p-8"
         >
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 className="type-heading text-[#1A2347] dark:text-[#F7FCFF]">
-                Uji Kalimat Secara Langsung
-              </h2>
-              <p className="prose-measure mt-2 text-base text-[#4B587C] dark:text-[#B8C5E6]">
-                Ketik satu kalimat atau pilih preset untuk mengecek 11 kategori kesantunan dengan
-                model lokal{' '}
-                <span className="font-bold text-[#1A2347] dark:text-[#F7FCFF]">IndoBERTweet</span>{' '}
-                dan detektor paralinguistik.
-              </p>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <GeoSquadAvatar
+                character={liveHeaderChar}
+                mood={liveHeaderMood}
+                size="md"
+                isDark={isDark}
+              />
+              <div>
+                <h2 className="type-heading text-[#1A2347] dark:text-[#F7FCFF]">
+                  Uji Kalimat Secara Langsung
+                </h2>
+                <p className="prose-measure mt-1.5 text-base text-[#4B587C] dark:text-[#B8C5E6]">
+                  Ketik satu kalimat atau pilih preset untuk melihat reaksi{' '}
+                  <span className="font-bold text-[#1A2347] dark:text-[#F7FCFF]">Geo-Squad</span>{' '}
+                  dan 11 kategori kesantunan{' '}
+                  <span className="font-bold text-[#1A2347] dark:text-[#F7FCFF]">IndoBERTweet</span>.
+                </p>
+              </div>
             </div>
 
             <div className="allo-tnum flex items-center gap-2 text-xs font-semibold text-[#4B587C] dark:text-[#B8C5E6]">
@@ -172,7 +198,10 @@ export default function LiveDemoWidget() {
                   type="text"
                   maxLength={280}
                   value={text}
-                  onChange={(e) => setText(e.target.value)}
+                  onChange={(e) => {
+                    setText(e.target.value)
+                    if (result) setResult(null)
+                  }}
                   placeholder="Ketik satu kalimat komentar Bahasa Indonesia untuk diuji..."
                   className="w-full rounded-xl border border-[#D6E5F2] bg-[#F7FCFF] py-3.5 pr-10 pl-4 text-base text-[#1A2347] placeholder:text-[#4B587C]/70 focus:border-[#3B5BFF] focus:ring-2 focus:ring-[#3B5BFF]/20 focus:outline-none dark:border-white/15 dark:bg-[#141B38] dark:text-[#F7FCFF] dark:placeholder:text-[#B8C5E6]/60 dark:focus:border-[#1CE3C8] dark:focus:ring-[#1CE3C8]/20"
                 />
@@ -311,20 +340,40 @@ export default function LiveDemoWidget() {
                     </div>
                   </div>
 
-                  {/* Highlighted Original Text */}
-                  <p className="mt-4 text-base leading-relaxed font-semibold text-[#1A2347] dark:text-[#F7FCFF]">
-                    &ldquo;
-                    <HighlightedPreview
-                      text={result.original_text}
-                      phrases={
-                        result.highlighted_phrases?.length
-                          ? result.highlighted_phrases
-                          : result.detected_keywords
-                      }
-                      color={activeColor}
-                    />
-                    &rdquo;
-                  </p>
+                  {/* Geo-Squad Reaction + Highlighted Original Text */}
+                  <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
+                    <div className="flex items-center gap-3 sm:flex-col sm:gap-1.5 sm:text-center">
+                      <GeoSquadAvatar
+                        categoryCode={result.category_code}
+                        size="lg"
+                        isDark={isDark}
+                      />
+                      {resultMember && resultReaction && (
+                        <div>
+                          <div className="text-xs font-bold text-[#1A2347] dark:text-[#F7FCFF]">
+                            {resultMember.name}
+                          </div>
+                          <div className="text-xs font-medium text-[#4B587C] dark:text-[#B8C5E6]">
+                            {MOOD_LABELS[resultReaction.mood]?.short}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    <p className="flex-1 text-base leading-relaxed font-semibold text-[#1A2347] dark:text-[#F7FCFF]">
+                      &ldquo;
+                      <HighlightedPreview
+                        text={result.original_text}
+                        phrases={
+                          result.highlighted_phrases?.length
+                            ? result.highlighted_phrases
+                            : result.detected_keywords
+                        }
+                        color={activeColor}
+                      />
+                      &rdquo;
+                    </p>
+                  </div>
 
                   {/* 1-Sentence Reasoning */}
                   <div className="mt-4 rounded-xl border border-[#D6E5F2] bg-white p-4 dark:border-white/15 dark:bg-[#1C254A]">
