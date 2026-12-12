@@ -448,9 +448,9 @@ export default function DashboardPage() {
 
   if (authLoading) {
     return (
-      <div className="bg-micro-grid flex min-h-screen items-center justify-center text-slate-300">
-        <div className="glass-panel flex items-center gap-3 rounded-2xl px-6 py-4 font-mono text-xs">
-          <Loader2 className="h-4 w-4 animate-spin text-[#00F0FF]" />
+      <div className="bg-micro-grid flex min-h-screen items-center justify-center text-[#4B587C] dark:text-[#B8C5E6]">
+        <div className="glass-panel flex items-center gap-3 rounded-2xl px-6 py-4 text-xs font-semibold">
+          <Loader2 className="h-4 w-4 animate-spin text-[#3B5BFF] dark:text-[#1CE3C8]" />
           Memverifikasi sesi keamanan...
         </div>
       </div>
@@ -464,7 +464,7 @@ export default function DashboardPage() {
   return (
     <>
       {/* Main Screen Dashboard (hidden when printing PDF) */}
-      <div className="bg-micro-grid flex min-h-screen text-slate-100 print:hidden">
+      <div className="bg-micro-grid flex min-h-screen text-[#1A2347] dark:text-[#F7FCFF] print:hidden">
         <DashboardSidebar
           user={user}
           onLogout={handleLogout}
@@ -497,12 +497,14 @@ export default function DashboardPage() {
 
           <main className="mx-auto w-full max-w-[1440px] flex-1 space-y-6 px-4 py-6 sm:px-6">
             {isGuest && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#00F0FF]/30 bg-[#00F0FF]/10 px-4 py-3 text-xs text-cyan-100">
-                <span className="inline-flex items-center gap-2 font-mono">
-                  <Eye className="h-4 w-4 text-[#00F0FF]" />
-                  <strong>Mode Demo / Tamu (Read-Only):</strong> Anda dapat mencoba analisis teks
-                  langsung &amp; melihat statistik, namun aksi modifikasi data, moderasi, dan export
-                  terbatas untuk Peneliti/Admin.
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#3B5BFF]/30 bg-[#3B5BFF]/10 px-4 py-3 text-xs text-[#1A2347] dark:border-[#7DD3FC]/35 dark:bg-[#7DD3FC]/12 dark:text-[#F7FCFF]">
+                <span className="inline-flex items-center gap-2 font-medium">
+                  <Eye className="h-4 w-4 shrink-0 text-[#3B5BFF] dark:text-[#7DD3FC]" />
+                  <span>
+                    <strong>Mode Demo / Tamu (Read-Only):</strong> Anda dapat mencoba analisis teks
+                    langsung &amp; melihat statistik, namun aksi modifikasi data, moderasi, dan export
+                    terbatas untuk Peneliti/Admin.
+                  </span>
                 </span>
               </div>
             )}
@@ -577,10 +579,10 @@ export default function DashboardPage() {
                     <section className="space-y-4 pb-10">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <h2 className="text-base font-bold text-white sm:text-base">
-                            Daftar Hasil Analisis (Kode 1–11)
+                          <h2 className="text-base font-bold text-[#1A2347] dark:text-[#F7FCFF]">
+                            Hasil Analisis Kode 1–11
                           </h2>
-                          <p className="font-mono text-xs text-slate-400">
+                          <p className="allo-tnum text-xs text-[#4B587C] dark:text-[#B8C5E6]">
                             Menampilkan {filteredResults.length} dari {results.length} data
                             {selectedCategoryCode !== null
                               ? ` • Filter: [${selectedCategoryCode}] ${getCategoryMeta(selectedCategoryCode).category_name}`
@@ -592,7 +594,7 @@ export default function DashboardPage() {
                           <button
                             type="button"
                             onClick={() => setSelectedCategoryCode(null)}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#00F0FF]/35 bg-[#00F0FF]/12 px-3 py-1.5 font-mono text-xs font-semibold text-[#00F0FF] transition hover:bg-[#00F0FF]/20"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#3B5BFF]/35 bg-[#3B5BFF]/10 px-3 py-1.5 text-xs font-semibold text-[#3B5BFF] transition hover:bg-[#3B5BFF]/18 dark:border-[#1CE3C8]/35 dark:bg-[#1CE3C8]/12 dark:text-[#1CE3C8] dark:hover:bg-[#1CE3C8]/20"
                           >
                             <RotateCcw className="h-3.5 w-3.5" />
                             Tampilkan Semua
@@ -602,14 +604,14 @@ export default function DashboardPage() {
 
                       {filteredResults.length === 0 ? (
                         <div className="glass-panel rounded-2xl p-8 text-center">
-                          <Filter className="mx-auto h-6 w-6 text-slate-400" />
-                          <p className="mt-3 text-base font-medium text-slate-200">
+                          <Filter className="mx-auto h-6 w-6 text-[#4B587C] dark:text-[#B8C5E6]" />
+                          <p className="mt-3 text-base font-medium text-[#1A2347] dark:text-[#F7FCFF]">
                             Tidak ada teks pada kategori kode [{selectedCategoryCode}].
                           </p>
                           <button
                             type="button"
                             onClick={() => setSelectedCategoryCode(null)}
-                            className="mt-3 rounded-lg border border-[#00F0FF]/30 bg-[#00F0FF]/10 px-4 py-1.5 font-mono text-xs font-semibold text-[#00F0FF] hover:bg-[#00F0FF]/20"
+                            className="mt-3 rounded-lg border border-[#3B5BFF]/30 bg-[#3B5BFF]/10 px-4 py-1.5 text-xs font-semibold text-[#3B5BFF] hover:bg-[#3B5BFF]/18 dark:border-[#1CE3C8]/30 dark:bg-[#1CE3C8]/12 dark:text-[#1CE3C8] dark:hover:bg-[#1CE3C8]/20"
                           >
                             Tampilkan Semua Hasil
                           </button>

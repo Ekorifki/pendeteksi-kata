@@ -12,7 +12,7 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX, transformOrigin: '0% 50%' }}
-      className="fixed inset-x-0 top-0 z-[60] h-[2px] bg-amber-500"
+      className="fixed inset-x-0 top-0 z-[60] h-[3px] bg-[#3B5BFF] dark:bg-[#1CE3C8]"
     />
   )
 }
@@ -20,8 +20,8 @@ export function ScrollProgressBar() {
 export function SpotlightCard({
   children,
   className = '',
-  spotlightColor = 'rgba(229, 154, 36, 0.10)',
-  lightSpotlightColor = 'rgba(180, 83, 9, 0.06)',
+  spotlightColor = 'rgba(28, 227, 200, 0.09)',
+  lightSpotlightColor = 'rgba(59, 91, 255, 0.06)',
 }) {
   const mouseX = useMotionValue(-300)
   const mouseY = useMotionValue(-300)
@@ -45,16 +45,14 @@ export function SpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       whileHover={{ y: -2 }}
-      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className={`glass-panel group relative overflow-hidden rounded-2xl transition-colors hover:border-amber-500/40 dark:hover:border-amber-400/35 ${className}`}
+      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+      className={`glass-panel group relative overflow-hidden rounded-2xl transition-colors hover:border-[#3B5BFF]/45 dark:hover:border-[#1CE3C8]/45 ${className}`}
     >
-      {/* Dark mode spotlight */}
       <motion.div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-px hidden rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:block"
         style={{ background: darkGlow }}
       />
-      {/* Light mode spotlight */}
       <motion.div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-px block rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:hidden"

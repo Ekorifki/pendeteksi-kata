@@ -10,14 +10,14 @@ export function PageTransition({ children }) {
       initial={prefersReduced ? false : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
-      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
   )
 }
 
-export function AnimatedCounter({ value, suffix = '', duration = 650 }) {
+export function AnimatedCounter({ value, suffix = '', duration = 600 }) {
   const target = Number(value) || 0
   const prefersReduced = useReducedMotion()
   const [display, setDisplay] = useState(target)
@@ -46,7 +46,7 @@ export function AnimatedCounter({ value, suffix = '', duration = 650 }) {
   }, [target, duration, prefersReduced])
 
   return (
-    <span className="tabular-nums">
+    <span className="allo-tnum">
       {display}
       {suffix}
     </span>
@@ -55,6 +55,7 @@ export function AnimatedCounter({ value, suffix = '', duration = 650 }) {
 
 export function AiScanningOverlay({ label = 'Mesin Analisis ASIK! sedang memindai tuturan...' }) {
   const prefersReduced = useReducedMotion()
+  const barColors = ['#3B5BFF', '#6F6EFF', '#1CE3C8', '#7DD3FC', '#F3A8F2', '#3B5BFF', '#1CE3C8']
 
   return (
     <motion.div
@@ -63,15 +64,15 @@ export function AiScanningOverlay({ label = 'Mesin Analisis ASIK! sedang meminda
       exit={{ opacity: 0, y: -6 }}
       role="status"
       aria-live="polite"
-      className="relative overflow-hidden rounded-2xl border border-amber-500/35 bg-amber-50/70 p-5 dark:border-amber-400/30 dark:bg-[#0F172A]"
+      className="relative overflow-hidden rounded-2xl border border-[#3B5BFF]/25 bg-[#EEF6FB] p-5 dark:border-[#1CE3C8]/30 dark:bg-[#232E59]"
     >
       <div className="relative flex flex-col items-center justify-center gap-3 py-3 text-center">
-        {/* GPU-composited scaleY signal bars (zero layout thrashing) */}
         <div className="flex h-8 items-end gap-1.5" aria-hidden="true">
           {[0.45, 0.85, 0.6, 1, 0.7, 0.9, 0.5].map((peak, idx) => (
             <motion.span
               key={idx}
-              className="h-8 w-1.5 origin-bottom rounded-full bg-amber-500 dark:bg-amber-400"
+              className="h-8 w-2 origin-bottom rounded-full"
+              style={{ backgroundColor: barColors[idx % barColors.length] }}
               initial={{ scaleY: 0.3 }}
               animate={prefersReduced ? { scaleY: peak } : { scaleY: [0.25, peak, 0.35] }}
               transition={
@@ -88,12 +89,12 @@ export function AiScanningOverlay({ label = 'Mesin Analisis ASIK! sedang meminda
           ))}
         </div>
 
-        <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-amber-800 dark:text-amber-300">
+        <div className="inline-flex items-center gap-2 text-xs font-bold text-[#3B5BFF] dark:text-[#1CE3C8]">
           <Cpu className={`h-4 w-4 ${prefersReduced ? '' : 'animate-pulse'}`} />
           <span>{label}</span>
         </div>
 
-        <div className="font-mono text-xs tracking-wide text-slate-600 dark:text-slate-400">
+        <div className="text-xs font-medium text-[#4B587C] dark:text-[#B8C5E6]">
           Kamus Terverifikasi → Inferensi Lokal IndoBERTweet
         </div>
       </div>
@@ -111,10 +112,10 @@ export function ThemeToggleButton({ className = '' }) {
       whileTap={{ scale: 0.94 }}
       onClick={toggleTheme}
       aria-label={isDark ? 'Aktifkan Light Mode' : 'Aktifkan Dark Mode'}
-      title={isDark ? 'Ganti ke Light Mode' : 'Ganti ke Dark Mode'}
-      className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-700 transition hover:border-amber-500/50 hover:text-amber-700 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:border-amber-400/50 dark:hover:text-amber-300 ${className}`}
+      title={isDark ? 'Ganti ke Light Mode' : 'Ganti ke Deep Navy Dark Mode'}
+      className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D6E5F2] bg-white text-[#1A2347] transition hover:border-[#3B5BFF] hover:text-[#3B5BFF] dark:border-white/15 dark:bg-[#1C254A] dark:text-[#F7FCFF] dark:hover:border-[#1CE3C8] dark:hover:text-[#1CE3C8] ${className}`}
     >
-      {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-slate-700" />}
+      {isDark ? <Sun className="h-4 w-4 text-[#1CE3C8]" /> : <Moon className="h-4 w-4 text-[#3B5BFF]" />}
     </motion.button>
   )
 }

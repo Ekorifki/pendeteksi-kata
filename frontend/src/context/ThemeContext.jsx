@@ -5,23 +5,23 @@ const ThemeContext = createContext(null)
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('asik-theme') || 'dark'
+      return localStorage.getItem('asik-theme-v2') || 'light'
     } catch {
-      return 'dark'
+      return 'light'
     }
   })
 
   useEffect(() => {
     const root = document.documentElement
-    if (theme === 'light') {
-      root.classList.remove('dark')
-      root.classList.add('light')
-    } else {
+    if (theme === 'dark') {
       root.classList.remove('light')
       root.classList.add('dark')
+    } else {
+      root.classList.remove('dark')
+      root.classList.add('light')
     }
     try {
-      localStorage.setItem('asik-theme', theme)
+      localStorage.setItem('asik-theme-v2', theme)
     } catch {
       // ignore storage errors
     }

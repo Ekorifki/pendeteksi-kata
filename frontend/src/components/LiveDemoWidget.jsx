@@ -16,22 +16,18 @@ import { AiScanningOverlay, AnimatedCounter } from './motion/MotionPrimitives.js
 const DEMO_PRESETS = [
   {
     label: 'Kesopanan Positif',
-    color: '#00FFA3',
     text: 'Terima kasih banyak atas arahannya, sangat membantu tim kami!',
   },
   {
     label: 'Sarkastik',
-    color: '#FFB800',
     text: 'Wah hebat banget ya, baru datang pas semua kerjaan udah beres.',
   },
   {
     label: 'Keluhan/Emosional',
-    color: '#A855F7',
     text: 'Capek banget nunggu sistem error dari pagi gak kelar-kelar anjir.',
   },
   {
-    label: 'Slang Baru (Uji AI)',
-    color: '#00F0FF',
+    label: 'Slang Baru (Uji ML)',
     text: 'Argumennya beneran brainrot dan delulu banget sih.',
   },
 ]
@@ -59,9 +55,9 @@ function HighlightedPreview({ text, phrases, color }) {
             key={idx}
             className="rounded px-1.5 py-0.5 font-semibold"
             style={{
-              backgroundColor: `${color}24`,
+              backgroundColor: `${color}20`,
               color,
-              boxShadow: `inset 0 -1px 0 ${color}80`,
+              boxShadow: `inset 0 -1px 0 ${color}75`,
             }}
           >
             {part}
@@ -115,7 +111,7 @@ export default function LiveDemoWidget() {
       setResult(data)
     } catch (err) {
       if (err instanceof TypeError) {
-        setError('Server backend belum dapat dihubungi. Pastikan layanan API sedang aktif.')
+        setError('Tidak dapat terhubung ke server analisis. Pastikan backend aktif lalu coba lagi.')
       } else {
         setError(err.message || 'Gagal menjalankan analisis demo.')
       }
@@ -136,29 +132,29 @@ export default function LiveDemoWidget() {
     <section id="live-demo" className="scroll-mt-20 py-14 sm:py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="glass-panel relative overflow-hidden rounded-2xl p-6 sm:p-8"
         >
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="type-heading text-slate-950 dark:text-white">
+              <h2 className="type-heading text-[#1A2347] dark:text-[#F7FCFF]">
                 Uji Kalimat Secara Langsung
               </h2>
-              <p className="prose-measure mt-2 text-base text-slate-600 dark:text-slate-300">
+              <p className="prose-measure mt-2 text-base text-[#4B587C] dark:text-[#B8C5E6]">
                 Ketik satu kalimat atau pilih preset untuk mengecek 11 kategori kesantunan dengan
                 model lokal{' '}
-                <span className="font-semibold text-slate-950 dark:text-white">IndoBERTweet</span>{' '}
+                <span className="font-bold text-[#1A2347] dark:text-[#F7FCFF]">IndoBERTweet</span>{' '}
                 dan detektor paralinguistik.
               </p>
             </div>
 
-            <div className="flex items-center gap-2 font-mono text-xs tabular-nums text-slate-600 dark:text-slate-400">
+            <div className="allo-tnum flex items-center gap-2 text-xs font-semibold text-[#4B587C] dark:text-[#B8C5E6]">
               <span>Tanpa Login</span>
               <span aria-hidden="true">•</span>
-              <span className="rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1 text-slate-700 dark:border-slate-700 dark:bg-[#090D16]/80 dark:text-slate-300">
+              <span className="rounded-lg border border-[#D6E5F2] bg-[#EEF6FB] px-2.5 py-1 text-[#1A2347] dark:border-white/15 dark:bg-[#232E59] dark:text-[#F7FCFF]">
                 {text.length}/280 karakter
               </span>
             </div>
@@ -178,7 +174,7 @@ export default function LiveDemoWidget() {
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   placeholder="Ketik satu kalimat komentar Bahasa Indonesia untuk diuji..."
-                  className="w-full rounded-xl border border-slate-300 bg-white py-3.5 pr-10 pl-4 text-base text-slate-900 placeholder:text-slate-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/25 focus:outline-none dark:border-slate-700 dark:bg-[#090D16]/80 dark:text-slate-100"
+                  className="w-full rounded-xl border border-[#D6E5F2] bg-[#F7FCFF] py-3.5 pr-10 pl-4 text-base text-[#1A2347] placeholder:text-[#4B587C]/70 focus:border-[#3B5BFF] focus:ring-2 focus:ring-[#3B5BFF]/20 focus:outline-none dark:border-white/15 dark:bg-[#141B38] dark:text-[#F7FCFF] dark:placeholder:text-[#B8C5E6]/60 dark:focus:border-[#1CE3C8] dark:focus:ring-[#1CE3C8]/20"
                 />
                 {text.length > 0 && (
                   <button
@@ -188,7 +184,7 @@ export default function LiveDemoWidget() {
                       setError(null)
                     }}
                     aria-label="Hapus teks"
-                    className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-200 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+                    className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-[#4B587C] transition hover:bg-[#EEF6FB] hover:text-[#1A2347] dark:text-[#B8C5E6] dark:hover:bg-[#232E59] dark:hover:text-[#F7FCFF]"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -200,7 +196,7 @@ export default function LiveDemoWidget() {
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
                 disabled={loading || text.trim().length < 2}
-                className="btn-gradient-cyber inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+                className="btn-gradient-cyber inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base font-bold disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Send className="h-4 w-4" />
                 Uji Kalimat
@@ -209,7 +205,7 @@ export default function LiveDemoWidget() {
 
             {/* 4 Quick Presets */}
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs text-slate-500 dark:text-slate-400">Contoh cepat:</span>
+              <span className="text-xs font-semibold text-[#4B587C] dark:text-[#B8C5E6]">Contoh cepat:</span>
               {DEMO_PRESETS.map((preset) => (
                 <motion.button
                   key={preset.label}
@@ -221,7 +217,7 @@ export default function LiveDemoWidget() {
                     setText(preset.text)
                     runDemoAnalyze(preset.text)
                   }}
-                  className="rounded-lg border border-slate-300 bg-slate-100/80 px-3 py-1.5 font-mono text-xs font-medium text-slate-700 transition hover:border-amber-500/50 hover:text-amber-700 dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-amber-400/50 dark:hover:text-amber-300"
+                  className="rounded-lg border border-[#D6E5F2] bg-[#EEF6FB] px-3 py-1.5 text-xs font-semibold text-[#1A2347] transition hover:border-[#3B5BFF] hover:text-[#3B5BFF] dark:border-white/15 dark:bg-[#232E59] dark:text-[#F7FCFF] dark:hover:border-[#1CE3C8] dark:hover:text-[#1CE3C8]"
                 >
                   {preset.label}
                 </motion.button>
@@ -233,17 +229,17 @@ export default function LiveDemoWidget() {
           {error && (
             <div
               role="alert"
-              className="mt-4 flex items-start justify-between gap-3 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-800 dark:border-rose-500/40 dark:bg-rose-500/12 dark:text-rose-200"
+              className="mt-4 flex items-start justify-between gap-3 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800 dark:border-rose-400/40 dark:bg-rose-500/15 dark:text-rose-200"
             >
               <div className="flex items-start gap-2">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-300" />
                 <span>{error}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setError(null)}
                 aria-label="Tutup pesan kesalahan"
-                className="shrink-0 rounded-md p-0.5 text-rose-700 hover:bg-rose-200/70 dark:text-rose-300 dark:hover:bg-rose-500/20"
+                className="shrink-0 rounded-md p-0.5 text-rose-700 hover:bg-rose-200/70 dark:text-rose-200 dark:hover:bg-rose-500/25"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -263,18 +259,18 @@ export default function LiveDemoWidget() {
               {!loading && result && meta && activeColor && (
                 <motion.div
                   key={result.id}
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                  className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-[#090D16]/85"
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="rounded-2xl border border-[#D6E5F2] bg-[#EEF6FB] p-5 dark:border-white/15 dark:bg-[#141B38]"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-mono text-xs font-bold"
+                        className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold"
                         style={{
-                          backgroundColor: `${activeColor}1A`,
+                          backgroundColor: `${activeColor}1F`,
                           color: activeColor,
                           border: `1px solid ${activeColor}50`,
                         }}
@@ -282,15 +278,15 @@ export default function LiveDemoWidget() {
                         [{result.category_code}] {result.category_name}
                       </span>
 
-                      <span className="rounded-full border border-slate-300 bg-white px-3 py-1 font-mono text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                      <span className="rounded-full border border-[#D6E5F2] bg-white px-3 py-1 text-xs font-semibold text-[#1A2347] dark:border-white/15 dark:bg-[#232E59] dark:text-[#F7FCFF]">
                         {result.main_category}
                       </span>
 
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-semibold ${
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
                           result.detection_source === 'dataset'
-                            ? 'border-teal-300 bg-teal-50 text-teal-800 dark:border-teal-400/40 dark:bg-teal-500/12 dark:text-teal-300'
-                            : 'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-400/40 dark:bg-amber-500/12 dark:text-amber-300'
+                            ? 'border-[#1CE3C8]/50 bg-[#1CE3C8]/15 text-[#0B7A6C] dark:text-[#1CE3C8]'
+                            : 'border-[#3B5BFF]/30 bg-[#3B5BFF]/10 text-[#3B5BFF] dark:border-[#7DD3FC]/35 dark:bg-[#7DD3FC]/12 dark:text-[#7DD3FC]'
                         }`}
                       >
                         {result.detection_source === 'dataset' ? (
@@ -307,16 +303,16 @@ export default function LiveDemoWidget() {
                       </span>
                     </div>
 
-                    <div className="rounded-lg border border-slate-300 bg-white px-3 py-1 font-mono text-xs tabular-nums text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                    <div className="allo-tnum rounded-lg border border-[#D6E5F2] bg-white px-3 py-1 text-xs font-semibold text-[#1A2347] dark:border-white/15 dark:bg-[#232E59] dark:text-[#F7FCFF]">
                       Keyakinan:{' '}
-                      <span className="font-bold text-amber-700 dark:text-amber-300">
+                      <span className="font-bold text-[#3B5BFF] dark:text-[#1CE3C8]">
                         <AnimatedCounter value={result.confidence_score} suffix="%" />
                       </span>
                     </div>
                   </div>
 
                   {/* Highlighted Original Text */}
-                  <p className="mt-4 text-base leading-relaxed font-medium text-slate-900 dark:text-white">
+                  <p className="mt-4 text-base leading-relaxed font-semibold text-[#1A2347] dark:text-[#F7FCFF]">
                     &ldquo;
                     <HighlightedPreview
                       text={result.original_text}
@@ -331,21 +327,21 @@ export default function LiveDemoWidget() {
                   </p>
 
                   {/* 1-Sentence Reasoning */}
-                  <div className="mt-4 rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#0F172A]">
-                    <div className="mb-1 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-amber-700 uppercase dark:text-amber-300">
+                  <div className="mt-4 rounded-xl border border-[#D6E5F2] bg-white p-4 dark:border-white/15 dark:bg-[#1C254A]">
+                    <div className="mb-1 flex items-center gap-1.5 text-xs font-bold tracking-wide text-[#3B5BFF] uppercase dark:text-[#1CE3C8]">
                       <Cpu className="h-3.5 w-3.5" />
                       Analisis Model &amp; Paralinguistik
                     </div>
-                    <p className="prose-measure text-base leading-relaxed text-slate-800 dark:text-slate-200">
+                    <p className="prose-measure text-base leading-relaxed text-[#4B587C] dark:text-[#B8C5E6]">
                       {result.reasoning}
                     </p>
                   </div>
 
                   {/* Bottom CTA to Dashboard */}
-                  <div className="mt-4 flex justify-end pl-2">
+                  <div className="mt-4 flex justify-end">
                     <Link
                       to="/dashboard"
-                      className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-amber-700 transition hover:text-amber-600 dark:text-amber-300 dark:hover:text-amber-200"
+                      className="inline-flex items-center gap-2 text-xs font-bold text-[#3B5BFF] transition hover:text-[#2F4CE6] dark:text-[#1CE3C8] dark:hover:text-[#7DD3FC]"
                     >
                       Buka Analisis Batch &amp; Uji Chi-Square di Dashboard
                       <ArrowRight className="h-4 w-4" />

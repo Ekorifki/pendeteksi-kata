@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Check, Loader2, X } from 'lucide-react'
 import { TAXONOMY_11 } from '../../data/samples.js'
 
@@ -6,6 +6,14 @@ export default function EditLabelModal({ item, onClose, onSave, saving }) {
   const [categoryCode, setCategoryCode] = useState(item.category_code)
   const [researcherNote, setResearcherNote] = useState(item.researcher_note || '')
   const [reasoning, setReasoning] = useState(item.reasoning || '')
+
+  useEffect(() => {
+    const handleKey = (e) => {
+      if (e.key === 'Escape' && !saving) onClose()
+    }
+    window.addEventListener('keydown', handleKey)
+    return () => window.removeEventListener('keydown', handleKey)
+  }, [onClose, saving])
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -20,19 +28,19 @@ export default function EditLabelModal({ item, onClose, onSave, saving }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="fixed inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
+      <div className="fixed inset-0 bg-[#141B38]/65 backdrop-blur-sm" onClick={onClose} />
 
       <form
         onSubmit={handleSubmit}
         className="glass-panel relative z-10 max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl p-6 shadow-2xl"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#00F0FF]/15 pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#D6E5F2] pb-4 dark:border-white/10">
           <div>
-            <span className="font-mono text-xs font-semibold tracking-widest text-[#00F0FF] uppercase">
+            <span className="text-xs font-bold text-[#3B5BFF] dark:text-[#1CE3C8]">
               Human-in-the-Loop Validation
             </span>
-            <h2 className="mt-1 text-base font-bold text-white">
-              Koreksi Label Kategori (Kode 1–11)
+            <h2 className="mt-1 text-base font-bold text-[#1A2347] dark:text-[#F7FCFF]">
+              Koreksi Label Kategori 1–11
             </h2>
           </div>
 
@@ -40,14 +48,14 @@ export default function EditLabelModal({ item, onClose, onSave, saving }) {
             type="button"
             onClick={onClose}
             aria-label="Tutup modal"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+            className="rounded-lg p-1.5 text-[#4B587C] hover:bg-[#EEF6FB] hover:text-[#1A2347] dark:text-[#B8C5E6] dark:hover:bg-[#141B38] dark:hover:text-[#F7FCFF]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Original text preview */}
-        <div className="mt-4 rounded-xl border border-slate-800 bg-[#030712]/80 p-3.5 text-xs leading-relaxed text-slate-200 italic">
+        <div className="mt-4 rounded-xl border border-[#D6E5F2] bg-[#EEF6FB]/75 p-3.5 text-xs leading-relaxed text-[#1A2347] italic dark:border-white/10 dark:bg-[#141B38] dark:text-[#F7FCFF]">
           &ldquo;{item.original_text}&rdquo;
         </div>
 
@@ -55,7 +63,7 @@ export default function EditLabelModal({ item, onClose, onSave, saving }) {
         <div className="mt-5">
           <label
             htmlFor="edit-category-code"
-            className="mb-1.5 block font-mono text-xs font-semibold text-slate-300 uppercase"
+            className="mb-1.5 block text-xs font-semibold text-[#1A2347] dark:text-[#F7FCFF]"
           >
             Pilih Kategori Resmi Telkom University (1–11)
           </label>
@@ -63,7 +71,7 @@ export default function EditLabelModal({ item, onClose, onSave, saving }) {
             id="edit-category-code"
             value={categoryCode}
             onChange={(e) => setCategoryCode(Number(e.target.value))}
-            className="w-full rounded-xl border border-[#00F0FF]/25 bg-[#030712] px-3 py-2.5 text-xs text-slate-100 focus:border-[#00F0FF] focus:outline-none"
+            className="w-full rounded-xl border border-[#D6E5F2] bg-white px-3 py-2.5 text-xs font-medium text-[#1A2347] focus:border-[#3B5BFF] focus:outline-none dark:border-white/15 dark:bg-[#141B38] dark:text-[#F7FCFF] dark:focus:border-[#1CE3C8]"
           >
             <optgroup label="Kesopanan (Kode 1–2)">
               {TAXONOMY_11.filter((c) => c.code <= 2).map((cat) => (
@@ -86,7 +94,7 @@ export default function EditLabelModal({ item, onClose, onSave, saving }) {
         <div className="mt-4">
           <label
             htmlFor="edit-researcher-note"
-            className="mb-1.5 block font-mono text-xs font-semibold text-slate-300 uppercase"
+            className="mb-1.5 block text-xs font-semibold text-[#1A2347] dark:text-[#F7FCFF]"
           >
             Catatan Validasi Peneliti (Opsional)
           </label>
@@ -96,7 +104,7 @@ export default function EditLabelModal({ item, onClose, onSave, saving }) {
             value={researcherNote}
             onChange={(e) => setResearcherNote(e.target.value)}
             placeholder="Contoh: Divalidasi coder 1 sebagai kritik sarkastik"
-            className="w-full rounded-xl border border-[#00F0FF]/20 bg-[#030712] px-3 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:border-[#00F0FF] focus:outline-none"
+            className="w-full rounded-xl border border-[#D6E5F2] bg-white px-3 py-2 text-xs text-[#1A2347] placeholder:text-[#4B587C]/65 focus:border-[#3B5BFF] focus:outline-none dark:border-white/15 dark:bg-[#141B38] dark:text-[#F7FCFF] dark:focus:border-[#1CE3C8]"
           />
         </div>
 
@@ -104,7 +112,7 @@ export default function EditLabelModal({ item, onClose, onSave, saving }) {
         <div className="mt-4">
           <label
             htmlFor="edit-reasoning"
-            className="mb-1.5 block font-mono text-xs font-semibold text-slate-300 uppercase"
+            className="mb-1.5 block text-xs font-semibold text-[#1A2347] dark:text-[#F7FCFF]"
           >
             Penalaran / Reasoning
           </label>
@@ -113,23 +121,23 @@ export default function EditLabelModal({ item, onClose, onSave, saving }) {
             rows={3}
             value={reasoning}
             onChange={(e) => setReasoning(e.target.value)}
-            className="w-full rounded-xl border border-[#00F0FF]/20 bg-[#030712] p-3 text-xs leading-relaxed text-slate-100 focus:border-[#00F0FF] focus:outline-none"
+            className="w-full rounded-xl border border-[#D6E5F2] bg-white p-3 text-xs leading-relaxed text-[#1A2347] focus:border-[#3B5BFF] focus:outline-none dark:border-white/15 dark:bg-[#141B38] dark:text-[#F7FCFF] dark:focus:border-[#1CE3C8]"
           />
         </div>
 
-        <div className="mt-6 flex items-center justify-end gap-2.5 border-t border-[#00F0FF]/15 pt-4">
+        <div className="mt-6 flex items-center justify-end gap-2.5 border-t border-[#D6E5F2] pt-4 dark:border-white/10">
           <button
             type="button"
             onClick={onClose}
             disabled={saving}
-            className="rounded-xl border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white"
+            className="rounded-xl border border-[#D6E5F2] bg-white px-4 py-2 text-xs font-semibold text-[#4B587C] hover:border-[#3B5BFF] hover:text-[#3B5BFF] dark:border-white/15 dark:bg-[#141B38] dark:text-[#B8C5E6] dark:hover:border-[#1CE3C8] dark:hover:text-[#1CE3C8]"
           >
             Batal
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="btn-gradient-cyber inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-slate-950 disabled:opacity-50"
+            className="btn-gradient-cyber inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold disabled:opacity-50"
           >
             {saving ? (
               <>

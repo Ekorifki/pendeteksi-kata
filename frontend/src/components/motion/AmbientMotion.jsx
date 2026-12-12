@@ -2,7 +2,6 @@ import { useTheme } from '../../context/ThemeContext.jsx'
 import { TAXONOMY_11, getThemeCategoryColor } from '../../data/samples.js'
 
 export function AmbientAuroraBackground() {
-  // Removed decorative blur-3xl neon orbs per Impeccable performance & craft-floor guidelines
   return null
 }
 
@@ -24,19 +23,19 @@ export function TaxonomyMarqueeStrip() {
               return (
                 <div
                   key={`${cat.code}-${idx}`}
-                  className="flex shrink-0 items-center gap-2 rounded-xl border border-slate-300/80 bg-white px-3.5 py-2 transition hover:border-amber-500/50 dark:border-slate-800 dark:bg-[#0F172A] dark:hover:border-amber-400/45"
+                  className="flex shrink-0 items-center gap-2 rounded-xl border border-[#D6E5F2] bg-white px-3.5 py-2 transition hover:border-[#3B5BFF] dark:border-white/15 dark:bg-[#1C254A] dark:hover:border-[#1CE3C8]"
                 >
                   <span
-                    className="h-2 w-2 rounded-full"
+                    className="h-2.5 w-2.5 rounded-full"
                     style={{ backgroundColor: dotColor }}
                   />
-                  <span className="font-mono text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400">
+                  <span className="allo-tnum text-xs font-bold text-[#4B587C] dark:text-[#B8C5E6]">
                     {String(cat.code).padStart(2, '0')}
                   </span>
-                  <span className="text-xs font-semibold whitespace-nowrap text-slate-800 dark:text-slate-100">
+                  <span className="text-xs font-semibold whitespace-nowrap text-[#1A2347] dark:text-[#F7FCFF]">
                     {cat.category_name}
                   </span>
-                  <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                  <span className="rounded-md bg-[#EEF6FB] px-1.5 py-0.5 text-xs font-medium text-[#4B587C] dark:bg-[#232E59] dark:text-[#B8C5E6]">
                     {cat.main_category}
                   </span>
                 </div>

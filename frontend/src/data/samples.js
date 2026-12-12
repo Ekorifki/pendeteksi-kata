@@ -3,17 +3,17 @@ const rawApiUrl = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, ''
 export const API_BASE_URL = rawApiUrl
 
 export const TAXONOMY_11 = [
-  { code: 1, main_category: 'Kesopanan', category_name: 'Kesopanan positif', color: '#2DD4BF', lightColor: '#0F766E' },
-  { code: 2, main_category: 'Kesopanan', category_name: 'Kesopanan negatif', color: '#38BDF8', lightColor: '#0369A1' },
-  { code: 3, main_category: 'Ketidaksopanan', category_name: 'Sarkastik', color: '#F59E0B', lightColor: '#B45309' },
+  { code: 1, main_category: 'Kesopanan', category_name: 'Kesopanan positif', color: '#1CE3C8', lightColor: '#0B7A6C' },
+  { code: 2, main_category: 'Kesopanan', category_name: 'Kesopanan negatif', color: '#7DD3FC', lightColor: '#0369A1' },
+  { code: 3, main_category: 'Ketidaksopanan', category_name: 'Sarkastik', color: '#FBBF24', lightColor: '#B45309' },
   { code: 4, main_category: 'Ketidaksopanan', category_name: 'Menghina', color: '#FB7185', lightColor: '#BE123C' },
   { code: 5, main_category: 'Ketidaksopanan', category_name: 'Ironi', color: '#FB923C', lightColor: '#C2410C' },
   { code: 6, main_category: 'Ketidaksopanan', category_name: 'Memarahi', color: '#F87171', lightColor: '#B91C1C' },
   { code: 7, main_category: 'Ketidaksopanan', category_name: 'Teguran', color: '#FACC15', lightColor: '#A16207' },
-  { code: 8, main_category: 'Ketidaksopanan', category_name: 'Kritik berlebihan', color: '#F472B6', lightColor: '#BE185D' },
+  { code: 8, main_category: 'Ketidaksopanan', category_name: 'Kritik berlebihan', color: '#F3A8F2', lightColor: '#A21CAF' },
   { code: 9, main_category: 'Ketidaksopanan', category_name: 'Provokatif', color: '#F43F5E', lightColor: '#9F1239' },
-  { code: 10, main_category: 'Ketidaksopanan', category_name: 'Keluhan/emosional', color: '#C084FC', lightColor: '#7E22CE' },
-  { code: 11, main_category: 'Ketidaksopanan', category_name: 'Bahasa berulang', color: '#E879F9', lightColor: '#A21CAF' },
+  { code: 10, main_category: 'Ketidaksopanan', category_name: 'Keluhan/emosional', color: '#93A5FF', lightColor: '#3B5BFF' },
+  { code: 11, main_category: 'Ketidaksopanan', category_name: 'Bahasa berulang', color: '#E879F9', lightColor: '#86198F' },
 ]
 
 export const TAXONOMY_BY_CODE = Object.fromEntries(
@@ -57,12 +57,12 @@ export function getThemeCategoryColor(meta, isDark) {
 
 export function getIntensityLevel(percent) {
   if (percent >= 25) {
-    return { label: 'Tinggi', color: '#F43F5E' }
+    return { label: 'Tinggi', color: '#E11D48' }
   }
   if (percent >= 10) {
-    return { label: 'Sedang', color: '#E59A24' }
+    return { label: 'Sedang', color: '#D97706' }
   }
-  return { label: 'Rendah', color: '#2DD4BF' }
+  return { label: 'Rendah', color: '#0B7A6C' }
 }
 
 export function computeKeywordFrequencies(results) {

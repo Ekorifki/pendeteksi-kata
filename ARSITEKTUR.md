@@ -104,40 +104,34 @@ Detail lengkap skrip `01`–`08`, ekspor ONNX Int8 untuk browser, dan panduan pe
 
 ## 4. Arsitektur Frontend (`frontend/`)
 
-Frontend dibangun dengan **React 19 + Vite**, **Tailwind CSS**, **Framer Motion**, **Lucide React**, dan **Three.js / React Three Fiber** (elemen visual 3D).
+Frontend dibangun dengan **React 19 + Vite**, **Tailwind CSS v4**, **Framer Motion**, dan **Lucide React** menggunakan sistem desain **Light-First Geometris Bauhaus** (dengan Deep Navy Dark Mode opsional) serta **100% font variabel self-hosted `Allo`** (lihat [DESIGN.md](DESIGN.md)).
 
 ### Struktur Direktori
 ```text
-frontend/src/
-├── App.jsx                         # Routing utama (/, /login, /quest, /dashboard)
-├── main.jsx                        # Entrypoint React + ThemeProvider & AuthProvider
-├── context/
-│   ├── AuthContext.jsx             # State login/guest & pemanggilan /api/auth/me
-│   └── ThemeContext.jsx            # Toggle Dark Mode / Light Mode
-├── data/
-│   ├── samples.js                  # Konstanta API_BASE_URL, palet warna 11 taksonomi, preset teks contoh
-│   └── questResearch.js            # Skenario terkontrol lintas budaya, variasi paralinguistik, store telemetri, & ekspor CSV SPSS
-├── pages/
-│   ├── LandingPage.jsx             # Halaman utama: Hero, LiveDemoWidget, TaxonomyExplorer, BentoShowcase
-│   ├── QuestPage.jsx               # Arena Simulasi Quest (Mode Riset/Batch, konteks relasi, opsi+balasan bebas, telemetri, feedback edukatif)
-│   ├── LoginPage.jsx               # Halaman autentikasi (Admin / Researcher / Guest)
-│   └── DashboardPage.jsx           # Workspace peneliti: analisis live/batch, grafik, Chi-Square, kurasi KB, Rekap & Telemetri Quest
-└── components/
-    ├── AsikLogo.tsx                # Logo vektor SVG resmi ASIK! (A Game by Ruang Santun) + public/favicon.svg
-    ├── Navbar.jsx                  # Navigasi global dengan <AsikLogo /> & toggle tema
-    ├── LiveDemoWidget.jsx          # 1 Input Bar publik yang langsung memanggil /api/demo/analyze (IndoBERTweet)
-    ├── TaxonomyExplorer.jsx        # Eksplorasi interaktif 11 kategori kesantunan
-    ├── Hero3DScene.jsx             # Visual 3D landing page
-    └── dashboard/
-        ├── InputCard.jsx           # Input teks multi-baris, upload CSV/Excel, toggle Gabungkan/Timpa hasil
-        ├── ResultCard.jsx          # Kartu hasil per kalimat (kategori 1-11, badge IndoBERTweet ML, highlight, edit label)
-        ├── AnalyticsSection.jsx    # Grafik distribusi kategori & panel uji Chi-Square
-        ├── KpiSummaryRow.jsx       # Ringkasan metrik sesi proyek
-        ├── EditLabelModal.jsx      # Koreksi manual label oleh peneliti
-        ├── AiLearnedMemoryTab.jsx  # Kurasi & verifikasi kamus Knowledge Base
-        ├── QuickCountQuestTab.jsx  # Rekap Telemetri Quest (filter batch/kondisi, grafik varian, ekspor CSV SPSS) & Quick Count Server
-        ├── QuestModerationTab.jsx  # Approve / Reject usulan soal baru (Admin)
-        └── ExportReportModal.jsx   # Ekspor laporan ke CSV / Excel / Print PDF
+frontend/
+├── public/fonts/                   # Font variabel Allo (WOFF2 + lisensi OFL)
+└── src/
+    ├── App.jsx                     # Routing utama (/, /login, /quest, /dashboard)
+    ├── main.jsx                    # Entrypoint React + ThemeProvider (Light default) & AuthProvider
+    ├── context/
+    │   ├── AuthContext.jsx         # State login/guest & pemanggilan /api/auth/me
+    │   └── ThemeContext.jsx        # Toggle Light Mode (default) / Deep Navy Dark Mode
+    ├── data/
+    │   ├── samples.js              # Konstanta API_BASE_URL, palet warna 11 taksonomi WCAG AA, preset teks
+    │   └── questResearch.js        # Skenario terkontrol lintas budaya, variasi paralinguistik, store telemetri, & ekspor CSV SPSS
+    ├── pages/
+    │   ├── LandingPage.jsx         # Halaman utama: Hero Bauhaus, LiveDemoWidget, BentoShowcase, TaxonomyExplorer
+    │   ├── QuestPage.jsx           # Arena Simulasi Quest (Mode Riset/Batch, konteks relasi, opsi+balasan bebas, telemetri, feedback edukatif)
+    │   ├── LoginPage.jsx           # Halaman autentikasi (Admin / Researcher / Guest)
+    │   └── DashboardPage.jsx       # Workspace peneliti: analisis live/batch, grafik, Chi-Square, kurasi KB, Rekap & Telemetri Quest
+    └── components/
+        ├── AsikLogo.tsx            # Logo flat-geometric ASIK! (Cobalt, Mint, Lilac Pink, Deep Navy) + public/favicon.svg
+        ├── Navbar.jsx              # Navigasi global dengan <AsikLogo />, skip-link, tablet-safe & toggle tema
+        ├── HeroGeometricScene.jsx  # Komposisi ubin segitiga Bauhaus + kartu simulasi chat interaktif
+        ├── LiveDemoWidget.jsx      # 1 Input Bar publik yang langsung memanggil /api/demo/analyze (IndoBERTweet)
+        ├── BentoShowcase.jsx       # Ringkasan kapabilitas riset, Chi-Square, Quest, dan audit keamanan
+        ├── TaxonomyExplorer.jsx    # Eksplorasi interaktif 11 kategori kesantunan
+        └── dashboard/              # InputCard, ResultCard, AnalyticsSection, KpiSummaryRow, EditLabelModal, dll.
 ```
 
 ---
