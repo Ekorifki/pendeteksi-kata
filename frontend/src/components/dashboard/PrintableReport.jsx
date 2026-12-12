@@ -42,23 +42,23 @@ export default function PrintableReport({ projectName, results, chiSquare }) {
       {/* 4 KPI Summary */}
       <div className="mt-6 grid grid-cols-4 gap-3">
         <div className="rounded-lg border border-slate-300 p-3">
-          <div className="font-mono text-[10px] text-slate-500 uppercase">Total Data</div>
+          <div className="font-mono text-xs text-slate-500 uppercase">Total Data</div>
           <div className="mt-1 font-mono text-2xl font-bold">{total}</div>
         </div>
         <div className="rounded-lg border border-slate-300 p-3">
-          <div className="font-mono text-[10px] text-slate-500 uppercase">Kesopanan (1–2)</div>
+          <div className="font-mono text-xs text-slate-500 uppercase">Kesopanan (1–2)</div>
           <div className="mt-1 font-mono text-2xl font-bold">
             {total ? Math.round((politeCount / total) * 100) : 0}% ({politeCount})
           </div>
         </div>
         <div className="rounded-lg border border-slate-300 p-3">
-          <div className="font-mono text-[10px] text-slate-500 uppercase">Ketidaksopanan (3–11)</div>
+          <div className="font-mono text-xs text-slate-500 uppercase">Ketidaksopanan (3–11)</div>
           <div className="mt-1 font-mono text-2xl font-bold">
             {total ? Math.round((impoliteCount / total) * 100) : 0}% ({impoliteCount})
           </div>
         </div>
         <div className="rounded-lg border border-slate-300 p-3">
-          <div className="font-mono text-[10px] text-slate-500 uppercase">Dataset / AI</div>
+          <div className="font-mono text-xs text-slate-500 uppercase">Dataset / AI</div>
           <div className="mt-1 font-mono text-2xl font-bold">
             {datasetCount} / {aiCount}
           </div>
@@ -68,7 +68,7 @@ export default function PrintableReport({ projectName, results, chiSquare }) {
       {/* Distribusi 11 Kategori */}
       <div className="mt-6">
         <h2 className="text-base font-bold text-slate-900">
-          1. Distribusi 11 Kategori Resmi &amp; Intensitas
+          1. Distribusi 11 Kategori Resmi
         </h2>
         <table className="mt-2 w-full border-collapse text-xs">
           <thead>
@@ -100,7 +100,7 @@ export default function PrintableReport({ projectName, results, chiSquare }) {
       {chiSquare && (
         <div className="mt-6">
           <h2 className="text-base font-bold text-slate-900">
-            2. Uji Chi-Square Goodness of Fit (Setara SPSS)
+            2. Uji Chi-Square (SPSS)
           </h2>
           <p className="mt-1 font-mono text-xs text-slate-700">
             Chi-Square (χ²) = {chiSquare.chi_square} | df = {chiSquare.df} | Asymp. Sig (p) ={' '}
@@ -138,7 +138,7 @@ export default function PrintableReport({ projectName, results, chiSquare }) {
       {/* Top Keyword Frequencies */}
       <div className="mt-6">
         <h2 className="text-base font-bold text-slate-900">
-          3. Tabel Frekuensi Keyword Terbanyak (Keyword, N, f)
+          3. Frekuensi Keyword Terbanyak
         </h2>
         <table className="mt-2 w-full border-collapse text-xs">
           <thead>

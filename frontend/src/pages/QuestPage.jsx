@@ -433,19 +433,19 @@ export default function QuestPage() {
     <div className="bg-micro-grid flex min-h-screen flex-col text-slate-900 dark:text-slate-100">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 sm:py-12">
+      <main id="main-content" className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 sm:py-12">
         {/* Top Quest Header */}
         <div className="text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-300/70 bg-white/90 px-4 py-1.5 font-mono text-xs font-semibold text-sky-700 shadow-sm dark:border-[#00F0FF]/25 dark:bg-[#0B1120]/80 dark:text-[#00F0FF]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-300/80 bg-white/90 px-4 py-1.5 font-mono text-xs font-semibold text-amber-700 shadow-sm dark:border-amber-400/25 dark:bg-[#111827]/85 dark:text-amber-300">
             <AsikLogo size="xs" showText={false} />
-            ASIK! ARENA SIMULASI • PARALINGUISTIC &amp; LINTAS BUDAYA
+            ASIK! Arena Simulasi • Paralinguistik &amp; Budaya
           </div>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-            Beda Budaya, Tetap Asik — Simulasi Pragmatik Digital
+          <h1 className="type-heading mt-4 text-slate-950 dark:text-white">
+            Simulasi Pragmatik <span className="italic text-amber-600 dark:text-amber-300">Lintas Budaya</span>
           </h1>
-          <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
-            Uji kepekaan kesantunan berbahasa lintas relasi, tanda paralinguistik (emoji, tanda
-            seru, CAPSLOCK), dan norma budaya dengan telemetri riset otomatis.
+          <p className="prose-measure mx-auto mt-2.5 text-base text-slate-600 dark:text-slate-300">
+            Beda Budaya, Tetap Asik — uji kepekaan kesantunan berbahasa lintas relasi, tanda
+            paralinguistik (emoji, tanda seru, CAPSLOCK), dan norma budaya dengan telemetri riset.
           </p>
         </div>
 
@@ -467,8 +467,8 @@ export default function QuestPage() {
                         : 'border-slate-200 bg-white/75 text-slate-500 dark:border-slate-800 dark:bg-[#0B1120]/60 dark:text-slate-500'
                   }`}
                 >
-                  <div className="font-mono text-[10px] font-bold">STEP 0{item.num}</div>
-                  <div className="mt-0.5 truncate text-[11px] font-semibold">{item.label}</div>
+                  <div className="font-mono text-xs font-bold">STEP 0{item.num}</div>
+                  <div className="mt-0.5 truncate text-xs font-semibold">{item.label}</div>
                 </div>
               )
             })}
@@ -490,7 +490,7 @@ export default function QuestPage() {
             <div className="glass-panel rounded-3xl p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4 dark:border-white/10">
                 <div>
-                  <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-sky-700 uppercase dark:text-[#00F0FF]">
+                  <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-sky-700 uppercase dark:text-[#00F0FF]">
                     <FlaskConical className="h-3.5 w-3.5" />
                     Pengaturan Sesi &amp; Kelompok Uji
                   </div>
@@ -532,7 +532,7 @@ export default function QuestPage() {
                 <div className="md:col-span-5">
                   <label
                     htmlFor="batch-code"
-                    className="block font-mono text-[11px] font-semibold text-slate-700 uppercase dark:text-slate-300"
+                    className="block font-mono text-xs font-semibold text-slate-700 uppercase dark:text-slate-300"
                   >
                     {sessionMode === 'riset' ? 'Kode Room / Batch Riset' : 'Tag Sesi (Otomatis)'}
                   </label>
@@ -552,7 +552,7 @@ export default function QuestPage() {
                           key={preset}
                           type="button"
                           onClick={() => setBatchCode(preset)}
-                          className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold transition ${
+                          className={`rounded-md border px-2 py-0.5 font-mono text-xs font-semibold transition ${
                             batchCode === preset
                               ? 'border-sky-500 bg-sky-50 text-sky-700 dark:border-[#00F0FF]/60 dark:bg-[#00F0FF]/15 dark:text-[#00F0FF]'
                               : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400'
@@ -570,7 +570,7 @@ export default function QuestPage() {
                   <div>
                     <label
                       htmlFor="resp-age"
-                      className="block font-mono text-[11px] font-semibold text-slate-700 uppercase dark:text-slate-300"
+                      className="block font-mono text-xs font-semibold text-slate-700 uppercase dark:text-slate-300"
                     >
                       Usia (Anonim)
                     </label>
@@ -593,7 +593,7 @@ export default function QuestPage() {
                   <div>
                     <label
                       htmlFor="resp-culture"
-                      className="block font-mono text-[11px] font-semibold text-slate-700 uppercase dark:text-slate-300"
+                      className="block font-mono text-xs font-semibold text-slate-700 uppercase dark:text-slate-300"
                     >
                       Latar Budaya
                     </label>
@@ -616,7 +616,7 @@ export default function QuestPage() {
                   <div>
                     <label
                       htmlFor="resp-role"
-                      className="block font-mono text-[11px] font-semibold text-slate-700 uppercase dark:text-slate-300"
+                      className="block font-mono text-xs font-semibold text-slate-700 uppercase dark:text-slate-300"
                     >
                       Peran
                     </label>
@@ -654,12 +654,12 @@ export default function QuestPage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-400/40 bg-amber-500/12 text-amber-600 dark:text-amber-300">
                       <Globe2 className="h-6 w-6" />
                     </div>
-                    <span className="rounded-full border border-amber-400/45 bg-amber-50 px-2.5 py-1 font-mono text-[10px] font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+                    <span className="rounded-full border border-amber-400/45 bg-amber-50 px-2.5 py-1 font-mono text-xs font-bold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
                       EKSPERIMEN TERKONTROL
                     </span>
                   </div>
 
-                  <h2 className="mt-5 text-xl font-bold text-slate-900 dark:text-white">
+                  <h2 className="mt-5 text-2xl font-bold text-slate-900 dark:text-white">
                     Simulasi Lintas Budaya &amp; Paralinguistik
                   </h2>
                   <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -668,7 +668,7 @@ export default function QuestPage() {
                     balasan bebas.
                   </p>
 
-                  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[11px] italic text-slate-700 dark:border-slate-800 dark:bg-[#030712]/75 dark:text-slate-300">
+                  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs italic text-slate-700 dark:border-slate-800 dark:bg-[#030712]/75 dark:text-slate-300">
                     &ldquo;Baik, nanti saya kabari lagi ya jadwalnya 🙂&rdquo; — Dosen Pembimbing
                   </div>
                 </div>
@@ -692,12 +692,12 @@ export default function QuestPage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-400/40 bg-sky-500/12 text-sky-600 dark:text-[#00F0FF]">
                       <Smile className="h-6 w-6" />
                     </div>
-                    <span className="rounded-full border border-sky-300 bg-sky-50 px-2.5 py-1 font-mono text-[10px] font-semibold text-sky-700 dark:border-[#00F0FF]/30 dark:bg-[#00F0FF]/10 dark:text-[#00F0FF]">
+                    <span className="rounded-full border border-sky-300 bg-sky-50 px-2.5 py-1 font-mono text-xs font-semibold text-sky-700 dark:border-[#00F0FF]/30 dark:bg-[#00F0FF]/10 dark:text-[#00F0FF]">
                       5 RONDE • EMOJI
                     </span>
                   </div>
 
-                  <h2 className="mt-5 text-xl font-bold text-slate-900 dark:text-white">
+                  <h2 className="mt-5 text-2xl font-bold text-slate-900 dark:text-white">
                     Paralinguistic Quest: Emoji
                   </h2>
                   <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -705,7 +705,7 @@ export default function QuestPage() {
                     sarkastik? Terhubung ke Quick Count live.
                   </p>
 
-                  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[11px] italic text-slate-700 dark:border-slate-800 dark:bg-[#030712]/75 dark:text-slate-300">
+                  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs italic text-slate-700 dark:border-slate-800 dark:bg-[#030712]/75 dark:text-slate-300">
                     &ldquo;Oh gitu ya, bagus deh kalau menurut kamu udah maksimal 🙃&rdquo;
                   </div>
                 </div>
@@ -738,12 +738,12 @@ export default function QuestPage() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-400/40 bg-violet-500/12 text-violet-700 dark:text-violet-300">
                       <Type className="h-6 w-6" />
                     </div>
-                    <span className="rounded-full border border-violet-300 bg-violet-50 px-2.5 py-1 font-mono text-[10px] font-semibold text-violet-700 dark:border-[#7C3AED]/40 dark:bg-[#7C3AED]/15 dark:text-violet-200">
+                    <span className="rounded-full border border-violet-300 bg-violet-50 px-2.5 py-1 font-mono text-xs font-semibold text-violet-700 dark:border-[#7C3AED]/40 dark:bg-[#7C3AED]/15 dark:text-violet-200">
                       5 RONDE • CAPSLOCK
                     </span>
                   </div>
 
-                  <h2 className="mt-5 text-xl font-bold text-slate-900 dark:text-white">
+                  <h2 className="mt-5 text-2xl font-bold text-slate-900 dark:text-white">
                     Paralinguistic Quest: Capslock
                   </h2>
                   <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -751,7 +751,7 @@ export default function QuestPage() {
                     membentak atau bisa bermakna antusiasme.
                   </p>
 
-                  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[11px] italic text-slate-700 dark:border-slate-800 dark:bg-[#030712]/75 dark:text-slate-300">
+                  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs italic text-slate-700 dark:border-slate-800 dark:bg-[#030712]/75 dark:text-slate-300">
                     &ldquo;TOLONG DONG DIBACA LAGI PENGUMUMANNYA SEBELUM NANYA!!!&rdquo;
                   </div>
                 </div>
@@ -781,15 +781,15 @@ export default function QuestPage() {
               {/* Top Progress & Batch Header */}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full border border-sky-300 bg-sky-50 px-3 py-1 font-mono text-[11px] font-semibold text-sky-700 uppercase dark:border-[#00F0FF]/30 dark:bg-[#00F0FF]/10 dark:text-[#00F0FF]">
+                  <span className="rounded-full border border-sky-300 bg-sky-50 px-3 py-1 font-mono text-xs font-semibold text-sky-700 uppercase dark:border-[#00F0FF]/30 dark:bg-[#00F0FF]/10 dark:text-[#00F0FF]">
                     {selectedArena === 'controlled' ? 'Simulasi Terkontrol' : `Quest ${selectedArena}`}
                   </span>
-                  <span className="rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 font-mono text-[10px] font-semibold text-slate-700 dark:border-white/15 dark:bg-slate-800 dark:text-slate-200">
+                  <span className="rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 font-mono text-xs font-semibold text-slate-700 dark:border-white/15 dark:bg-slate-800 dark:text-slate-200">
                     {sessionMode === 'riset' ? `Batch: ${effectiveBatchCode}` : 'Mode Bebas'}
                   </span>
                 </div>
 
-                <span className="font-mono text-sm font-bold text-slate-900 dark:text-white">
+                <span className="font-mono text-base font-bold text-slate-900 dark:text-white">
                   Ronde {currentRound + 1}/{totalRounds}
                 </span>
               </div>
@@ -816,19 +816,19 @@ export default function QuestPage() {
                 >
                   {/* Context Metadata Badges */}
                   <div className="flex flex-wrap gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-sky-800 dark:border-sky-500/30 dark:bg-sky-500/12 dark:text-sky-200">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-800 dark:border-sky-500/30 dark:bg-sky-500/12 dark:text-sky-200">
                       <UserCheck className="h-3.5 w-3.5" />
                       Lawan Bicara: {activeQuestion.interlocutor}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-violet-200 bg-violet-50 px-2.5 py-1 text-[11px] font-semibold text-violet-800 dark:border-violet-500/30 dark:bg-violet-500/12 dark:text-violet-200">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-violet-200 bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-800 dark:border-violet-500/30 dark:bg-violet-500/12 dark:text-violet-200">
                       <MessageSquare className="h-3.5 w-3.5" />
                       {activeQuestion.channel}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/12 dark:text-amber-200">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/12 dark:text-amber-200">
                       <Target className="h-3.5 w-3.5" />
                       {activeQuestion.goal}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/12 dark:text-emerald-200">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/12 dark:text-emerald-200">
                       <Compass className="h-3.5 w-3.5" />
                       {activeQuestion.cultural_nuance}
                     </span>
@@ -843,16 +843,16 @@ export default function QuestPage() {
                   {/* Stimulus Bubble */}
                   <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#0B1120]/90">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-[10px] font-semibold tracking-widest text-slate-500 uppercase dark:text-slate-400">
+                      <span className="font-mono text-xs font-semibold tracking-widest text-slate-500 uppercase dark:text-slate-400">
                         Pesan yang Diterima
                       </span>
-                      <span className="rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-600 dark:border-white/10 dark:bg-slate-800 dark:text-slate-300">
+                      <span className="rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-600 dark:border-white/10 dark:bg-slate-800 dark:text-slate-300">
                         Kondisi:{' '}
                         {VARIANT_CONDITIONS[activeQuestion.variant_condition]?.short ||
                           activeQuestion.variant_condition}
                       </span>
                     </div>
-                    <p className="mt-3 text-lg leading-relaxed font-semibold text-slate-900 sm:text-xl dark:text-white">
+                    <p className="mt-3 text-base leading-relaxed font-semibold text-slate-900 sm:text-2xl dark:text-white">
                       &ldquo;{activeQuestion.question_text}&rdquo;
                     </p>
                   </div>
@@ -864,14 +864,14 @@ export default function QuestPage() {
                 <div className="mt-6 space-y-5">
                   {/* Response Mode Tabs */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-semibold text-slate-600 uppercase dark:text-slate-400">
+                    <span className="font-mono text-xs font-semibold text-slate-600 uppercase dark:text-slate-400">
                       Cara Merespons
                     </span>
                     <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-white/10 dark:bg-[#030712]/80">
                       <button
                         type="button"
                         onClick={() => setInputMode('choice')}
-                        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 font-mono text-[11px] font-semibold transition ${
+                        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 font-mono text-xs font-semibold transition ${
                           inputMode === 'choice'
                             ? 'bg-white text-slate-900 shadow-sm dark:bg-[#00F0FF]/15 dark:text-[#00F0FF]'
                             : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
@@ -883,7 +883,7 @@ export default function QuestPage() {
                       <button
                         type="button"
                         onClick={() => setInputMode('free_text')}
-                        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 font-mono text-[11px] font-semibold transition ${
+                        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 font-mono text-xs font-semibold transition ${
                           inputMode === 'free_text'
                             ? 'bg-white text-slate-900 shadow-sm dark:bg-violet-500/20 dark:text-violet-200'
                             : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
@@ -933,7 +933,7 @@ export default function QuestPage() {
                       {/* Optional Situational Reply Options (for Controlled Scenarios) */}
                       {activeQuestion.reply_options && (
                         <div className="space-y-2">
-                          <div className="font-mono text-[10px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+                          <div className="font-mono text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
                             Atau Pilih Contoh Balasan Kamu (Opsional)
                           </div>
                           <div className="grid gap-2">
@@ -951,10 +951,10 @@ export default function QuestPage() {
                                   }`}
                                 >
                                   <div className="flex items-center justify-between gap-2">
-                                    <span className="font-mono text-[11px] font-bold text-sky-700 dark:text-[#00F0FF]">
+                                    <span className="font-mono text-xs font-bold text-sky-700 dark:text-[#00F0FF]">
                                       {opt.label}
                                     </span>
-                                    <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                                       {opt.perception}
                                     </span>
                                   </div>
@@ -970,7 +970,7 @@ export default function QuestPage() {
                     <div>
                       <label
                         htmlFor="free-text-reply"
-                        className="block font-mono text-[11px] font-semibold text-slate-700 uppercase dark:text-slate-300"
+                        className="block font-mono text-xs font-semibold text-slate-700 uppercase dark:text-slate-300"
                       >
                         Tulis Balasan Kamu Sendiri (Akan Dianalisis Otomatis)
                       </label>
@@ -981,7 +981,7 @@ export default function QuestPage() {
                         value={freeTextReply}
                         onChange={(e) => setFreeTextReply(e.target.value)}
                         placeholder={`Tulis cara kamu membalas ${activeQuestion.interlocutor} di ${activeQuestion.channel}...`}
-                        className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none dark:border-[#00F0FF]/25 dark:bg-[#030712]/80 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#00F0FF]"
+                        className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white p-3.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none dark:border-[#00F0FF]/25 dark:bg-[#030712]/80 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#00F0FF]"
                       />
                     </div>
                   )}
@@ -990,7 +990,7 @@ export default function QuestPage() {
                   <div>
                     <label
                       htmlFor="rationale-note"
-                      className="block font-mono text-[11px] font-semibold text-slate-600 uppercase dark:text-slate-400"
+                      className="block font-mono text-xs font-semibold text-slate-600 uppercase dark:text-slate-400"
                     >
                       Alasan / Interpretasi Singkat (Opsional untuk Riset)
                     </label>
@@ -1010,7 +1010,7 @@ export default function QuestPage() {
                       type="button"
                       disabled={evaluatingRound}
                       onClick={handleSubmitRound}
-                      className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-slate-950 disabled:opacity-50"
+                      className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-6 py-3 text-base font-bold text-slate-950 disabled:opacity-50"
                     >
                       {evaluatingRound ? (
                         <>
@@ -1039,17 +1039,17 @@ export default function QuestPage() {
                       INSIGHT PRAGMATIK (NON-JUDGMENTAL)
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full border border-slate-300 bg-white px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-800 dark:border-white/15 dark:bg-slate-800 dark:text-slate-100">
+                      <span className="rounded-full border border-slate-300 bg-white px-2.5 py-0.5 font-mono text-xs font-semibold text-slate-800 dark:border-white/15 dark:bg-slate-800 dark:text-slate-100">
                         [{roundFeedback.categoryMeta.code}] {roundFeedback.categoryMeta.category_name}
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-white px-2.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700 dark:border-white/15 dark:bg-slate-800 dark:text-slate-300">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-white px-2.5 py-0.5 font-mono text-xs font-semibold text-slate-700 dark:border-white/15 dark:bg-slate-800 dark:text-slate-300">
                         <Clock className="h-3 w-3" />
                         {(roundFeedback.record.response_time_ms / 1000).toFixed(1)} dtk
                       </span>
                     </div>
                   </div>
 
-                  <p className="mt-3 text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+                  <p className="mt-3 text-base leading-relaxed text-slate-800 dark:text-slate-200">
                     {roundFeedback.insight}
                   </p>
 
@@ -1063,14 +1063,14 @@ export default function QuestPage() {
                   )}
 
                   <div className="mt-5 flex items-center justify-between gap-3">
-                    <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                       Confidence: {roundFeedback.record.confidence_score}% • Tercatat ke telemetri
                     </span>
                     <button
                       type="button"
                       disabled={loading}
                       onClick={handleNextRound}
-                      className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-slate-950 disabled:opacity-50"
+                      className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-base font-bold text-slate-950 disabled:opacity-50"
                     >
                       {loading ? (
                         <>
@@ -1105,36 +1105,36 @@ export default function QuestPage() {
                 RINGKASAN SESI • {effectiveBatchCode}
               </div>
 
-              <div className="mt-4 font-mono text-5xl font-bold text-gradient-cyber sm:text-6xl">
+              <div className="mt-4 font-mono type-display font-bold text-gradient-cyber sm:type-display">
                 {submitResult.alignment_rate_percent}%
               </div>
-              <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-200">
+              <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-base dark:text-slate-200">
                 {submitResult.summary_text}
               </p>
 
               {/* Session Telemetry Mini KPIs */}
               <div className="mx-auto mt-6 grid max-w-xl grid-cols-3 gap-3">
                 <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-[#030712]/70">
-                  <div className="font-mono text-[10px] text-slate-500 uppercase dark:text-slate-400">
+                  <div className="font-mono text-xs text-slate-500 uppercase dark:text-slate-400">
                     Rata-rata RT
                   </div>
-                  <div className="mt-1 font-mono text-lg font-bold text-sky-700 dark:text-[#00F0FF]">
+                  <div className="mt-1 font-mono text-base font-bold text-sky-700 dark:text-[#00F0FF]">
                     {(avgSessionRtMs / 1000).toFixed(1)}s
                   </div>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-[#030712]/70">
-                  <div className="font-mono text-[10px] text-slate-500 uppercase dark:text-slate-400">
+                  <div className="font-mono text-xs text-slate-500 uppercase dark:text-slate-400">
                     Ganti Pilihan
                   </div>
-                  <div className="mt-1 font-mono text-lg font-bold text-violet-700 dark:text-violet-300">
+                  <div className="mt-1 font-mono text-base font-bold text-violet-700 dark:text-violet-300">
                     {totalAnswerChanges}x
                   </div>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-white/10 dark:bg-[#030712]/70">
-                  <div className="font-mono text-[10px] text-slate-500 uppercase dark:text-slate-400">
+                  <div className="font-mono text-xs text-slate-500 uppercase dark:text-slate-400">
                     Kode Batch
                   </div>
-                  <div className="mt-1 truncate font-mono text-sm font-bold text-slate-900 dark:text-white">
+                  <div className="mt-1 truncate font-mono text-base font-bold text-slate-900 dark:text-white">
                     {effectiveBatchCode}
                   </div>
                 </div>
@@ -1143,7 +1143,7 @@ export default function QuestPage() {
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   to="/dashboard"
-                  className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-slate-950"
+                  className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-5 py-3 text-base font-bold text-slate-950"
                 >
                   <BarChart3 className="h-4 w-4" />
                   Rekap &amp; Ekspor SPSS di Dashboard
@@ -1155,7 +1155,7 @@ export default function QuestPage() {
                     setError(null)
                     setStep(4)
                   }}
-                  className="glass-panel glass-panel-hover inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-slate-800 dark:text-slate-200"
+                  className="glass-panel glass-panel-hover inline-flex items-center gap-2 rounded-xl px-5 py-3 text-base font-semibold text-slate-800 dark:text-slate-200"
                 >
                   <MessageSquarePlus className="h-4 w-4 text-sky-600 dark:text-[#00F0FF]" />
                   Usulkan Soal Baru
@@ -1164,7 +1164,7 @@ export default function QuestPage() {
                 <button
                   type="button"
                   onClick={handlePlayAgain}
-                  className="glass-panel glass-panel-hover inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-slate-800 dark:text-slate-200"
+                  className="glass-panel glass-panel-hover inline-flex items-center gap-2 rounded-xl px-5 py-3 text-base font-semibold text-slate-800 dark:text-slate-200"
                 >
                   <RotateCcw className="h-4 w-4 text-violet-600 dark:text-violet-300" />
                   Main Arena Lain
@@ -1201,14 +1201,14 @@ export default function QuestPage() {
                         </span>
 
                         {tel && (
-                          <span className="rounded-full border border-slate-300 bg-slate-100 px-3 py-1 font-mono text-[11px] font-semibold text-slate-800 dark:border-[#00F0FF]/25 dark:bg-slate-800 dark:text-slate-100">
+                          <span className="rounded-full border border-slate-300 bg-slate-100 px-3 py-1 font-mono text-xs font-semibold text-slate-800 dark:border-[#00F0FF]/25 dark:bg-slate-800 dark:text-slate-100">
                             [{tel.detected_category_code}] {tel.detected_category_name}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <p className="mt-3 text-sm font-semibold text-slate-900 sm:text-base dark:text-white">
+                    <p className="mt-3 text-base font-semibold text-slate-900 sm:text-base dark:text-white">
                       &ldquo;{comp.question_text}&rdquo;
                     </p>
 
@@ -1256,9 +1256,9 @@ export default function QuestPage() {
                 KONTRIBUSI KORPUS ASIK!
               </div>
               <h2 className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
-                Ajukan Contoh Pesan Baru untuk Riset
+                Ajukan Contoh Pesan Riset
               </h2>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              <p className="mt-2 text-base text-slate-600 dark:text-slate-300">
                 Punya contoh pesan chat dengan emoji, tanda seru, atau CAPSLOCK yang sering memicu
                 salah paham? Usulan Anda akan ditinjau oleh peneliti sebelum masuk bank soal.
               </p>
@@ -1271,7 +1271,7 @@ export default function QuestPage() {
                   <button
                     type="button"
                     onClick={() => setProposeCategory('emoji')}
-                    className={`flex items-center justify-center gap-2 rounded-xl border py-3 text-sm font-semibold transition ${
+                    className={`flex items-center justify-center gap-2 rounded-xl border py-3 text-base font-semibold transition ${
                       proposeCategory === 'emoji'
                         ? 'border-sky-500 bg-sky-50 text-sky-700 dark:border-[#00F0FF]/60 dark:bg-[#00F0FF]/15 dark:text-[#00F0FF]'
                         : 'border-slate-300 bg-white text-slate-600 hover:text-slate-900 dark:border-slate-700 dark:bg-[#030712]/70 dark:text-slate-400 dark:hover:text-slate-200'
@@ -1283,7 +1283,7 @@ export default function QuestPage() {
                   <button
                     type="button"
                     onClick={() => setProposeCategory('capslock')}
-                    className={`flex items-center justify-center gap-2 rounded-xl border py-3 text-sm font-semibold transition ${
+                    className={`flex items-center justify-center gap-2 rounded-xl border py-3 text-base font-semibold transition ${
                       proposeCategory === 'capslock'
                         ? 'border-violet-500 bg-violet-50 text-violet-700 dark:border-[#7C3AED]/65 dark:bg-[#7C3AED]/20 dark:text-violet-200'
                         : 'border-slate-300 bg-white text-slate-600 hover:text-slate-900 dark:border-slate-700 dark:bg-[#030712]/70 dark:text-slate-400 dark:hover:text-slate-200'
@@ -1313,7 +1313,7 @@ export default function QuestPage() {
                       ? 'Contoh: Oke deh terserah kamu aja 🙃🙂'
                       : 'Contoh: KENAPA BARU NGABARIN SEKARANG SIH?!'
                   }
-                  className="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none dark:border-[#00F0FF]/20 dark:bg-[#030712]/80 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#00F0FF]"
+                  className="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none dark:border-[#00F0FF]/20 dark:bg-[#030712]/80 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#00F0FF]"
                 />
               </div>
 
@@ -1330,7 +1330,7 @@ export default function QuestPage() {
                   value={proposeAuthor}
                   onChange={(e) => setProposeAuthor(e.target.value)}
                   placeholder="Contoh: Mahasiswa Ilkom Telkom 2024"
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none dark:border-[#00F0FF]/20 dark:bg-[#030712]/80 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#00F0FF]"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none dark:border-[#00F0FF]/20 dark:bg-[#030712]/80 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#00F0FF]"
                 />
               </div>
 
@@ -1346,7 +1346,7 @@ export default function QuestPage() {
                 <button
                   type="submit"
                   disabled={proposing}
-                  className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-bold text-slate-950 disabled:opacity-50"
+                  className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-base font-bold text-slate-950 disabled:opacity-50"
                 >
                   {proposing ? (
                     <>
@@ -1373,10 +1373,10 @@ export default function QuestPage() {
                 <CheckCircle2 className="h-8 w-8" />
               </div>
 
-              <h2 className="mt-6 text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
+              <h2 className="mt-6 text-2xl font-bold text-slate-900 sm:text-4xl dark:text-white">
                 Terima Kasih atas Partisipasi Anda
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
                 Jawaban, telemetri, dan usulan soal Anda telah tercatat untuk mendukung riset
                 kesantunan bahasa digital ASIK! — Ruang Santun • Telkom University.
               </p>
@@ -1384,7 +1384,7 @@ export default function QuestPage() {
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   to="/"
-                  className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-slate-950"
+                  className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-6 py-3 text-base font-bold text-slate-950"
                 >
                   <Home className="h-4 w-4" />
                   Kembali ke Halaman Awal
@@ -1393,7 +1393,7 @@ export default function QuestPage() {
                 <button
                   type="button"
                   onClick={handlePlayAgain}
-                  className="glass-panel glass-panel-hover inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-slate-800 dark:text-slate-200"
+                  className="glass-panel glass-panel-hover inline-flex items-center gap-2 rounded-xl px-5 py-3 text-base font-semibold text-slate-800 dark:text-slate-200"
                 >
                   <RotateCcw className="h-4 w-4 text-sky-600 dark:text-[#00F0FF]" />
                   Main Lagi

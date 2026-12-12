@@ -75,10 +75,10 @@ export default function LoginPage() {
           <div className="flex items-center gap-3">
             <AsikLogo size="lg" showText={false} />
             <div>
-              <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
                 Login Peneliti &amp; Admin
               </h1>
-              <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
                 ASIK! • A Game by Ruang Santun • Telkom University
               </p>
             </div>
@@ -108,7 +108,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="admin@telkomuniversity.ac.id"
-                  className="w-full rounded-xl border border-[#00F0FF]/20 bg-[#030712]/80 py-2.5 pr-3.5 pl-10 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#00F0FF] focus:outline-none"
+                  className="w-full rounded-xl border border-[#00F0FF]/20 bg-[#030712]/80 py-2.5 pr-3.5 pl-10 text-base text-slate-100 placeholder:text-slate-500 focus:border-[#00F0FF] focus:outline-none"
                 />
               </div>
             </div>
@@ -129,7 +129,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-xl border border-[#00F0FF]/20 bg-[#030712]/80 py-2.5 pr-3.5 pl-10 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#00F0FF] focus:outline-none"
+                  className="w-full rounded-xl border border-[#00F0FF]/20 bg-[#030712]/80 py-2.5 pr-3.5 pl-10 text-base text-slate-100 placeholder:text-slate-500 focus:border-[#00F0FF] focus:outline-none"
                 />
               </div>
             </div>
@@ -137,7 +137,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading || guestLoading}
-              className="btn-gradient-cyber mt-2 flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-slate-950 disabled:opacity-50"
+              className="btn-gradient-cyber mt-2 flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-semibold text-slate-950 disabled:opacity-50"
             >
               {loading ? (
                 <>
@@ -156,7 +156,7 @@ export default function LoginPage() {
           {/* Divider */}
           <div className="my-5 flex items-center gap-3">
             <div className="h-px flex-1 bg-slate-800" />
-            <span className="font-mono text-[10px] tracking-widest text-slate-500 uppercase">
+            <span className="font-mono text-xs tracking-widest text-slate-500 uppercase">
               atau akses publik
             </span>
             <div className="h-px flex-1 bg-slate-800" />
@@ -179,7 +179,7 @@ export default function LoginPage() {
 
           {/* Quick-fill Credentials for Audit/Demo */}
           <div className="mt-5 rounded-xl border border-slate-800 bg-[#030712]/65 p-3">
-            <div className="mb-2 flex items-center gap-1.5 font-mono text-[10px] font-semibold text-slate-400 uppercase">
+            <div className="mb-2 flex items-center gap-1.5 font-mono text-xs font-semibold text-slate-400 uppercase">
               <KeyRound className="h-3 w-3 text-[#00F0FF]" />
               Akun Uji RBAC (Klik untuk isi otomatis)
             </div>
@@ -190,7 +190,7 @@ export default function LoginPage() {
                   setEmail('admin@telkomuniversity.ac.id')
                   setPassword('AdminTelkom2026!')
                 }}
-                className="rounded-lg border border-[#00FFA3]/25 bg-[#00FFA3]/8 px-2.5 py-1.5 font-mono text-[11px] font-medium text-[#00FFA3] hover:bg-[#00FFA3]/15"
+                className="rounded-lg border border-[#00FFA3]/25 bg-[#00FFA3]/8 px-2.5 py-1.5 font-mono text-xs font-medium text-[#00FFA3] hover:bg-[#00FFA3]/15"
               >
                 Admin (Full RBAC)
               </button>
@@ -200,14 +200,14 @@ export default function LoginPage() {
                   setEmail('peneliti@telkomuniversity.ac.id')
                   setPassword('PenelitiTelkom2026!')
                 }}
-                className="rounded-lg border border-[#7C3AED]/35 bg-[#7C3AED]/12 px-2.5 py-1.5 font-mono text-[11px] font-medium text-violet-200 hover:bg-[#7C3AED]/22"
+                className="rounded-lg border border-[#7C3AED]/35 bg-[#7C3AED]/12 px-2.5 py-1.5 font-mono text-xs font-medium text-violet-200 hover:bg-[#7C3AED]/22"
               >
                 Peneliti (Riset)
               </button>
             </div>
           </div>
 
-          <div className="mt-5 flex items-center justify-between border-t border-[#00F0FF]/15 pt-4 font-mono text-[10px] text-slate-400">
+          <div className="mt-5 flex items-center justify-between border-t border-[#00F0FF]/15 pt-4 font-mono text-xs text-slate-400">
             <span className="inline-flex items-center gap-1.5 text-[#00FFA3]">
               <ShieldCheck className="h-3.5 w-3.5" />
               JWT HttpOnly • OWASP Hardened

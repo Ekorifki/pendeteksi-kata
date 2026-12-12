@@ -107,13 +107,13 @@ export function TaxonomyMarqueeStrip() {
                     boxShadow: `0 0 8px ${cat.color}`,
                   }}
                 />
-                <span className="font-mono text-[11px] font-bold text-slate-600 dark:text-slate-400">
+                <span className="font-mono text-xs font-bold text-slate-600 dark:text-slate-400">
                   {String(cat.code).padStart(2, '0')}
                 </span>
                 <span className="text-xs font-semibold whitespace-nowrap text-slate-800 dark:text-slate-100">
                   {cat.category_name}
                 </span>
-                <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[9px] text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-400">
                   {cat.main_category}
                 </span>
               </div>

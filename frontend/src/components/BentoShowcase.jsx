@@ -36,15 +36,15 @@ export default function BentoShowcase() {
           transition={{ duration: 0.45 }}
           className="max-w-2xl"
         >
-          <span className="font-mono text-xs font-semibold tracking-widest text-sky-600 uppercase dark:text-[#00F0FF]">
-            ARSITEKTUR BENTO • AI RESEARCH SUITE
+          <span className="type-label text-amber-700 dark:text-amber-300">
+            Arsitektur Sistem • Research Suite
           </span>
-          <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-            Dirancang untuk Akurasi Riset &amp; Pengalaman Kelas Produksi
+          <h2 className="type-heading mt-2.5 text-slate-950 dark:text-white">
+            Akurasi Riset &amp; Simulasi
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-            Menggabungkan efisiensi korpus lokal Telkom University, model lokal IndoBERTweet ML,
-            simulasi gamifikasi lintas budaya, dan statistik siap publikasi.
+          <p className="prose-measure mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+            Dirancang untuk presisi ilmiah dan pengalaman kelas produksi — memadukan korpus Telkom
+            University, model lokal IndoBERTweet, simulasi lintas budaya, dan statistik siap publikasi.
           </p>
         </motion.div>
 
@@ -55,19 +55,19 @@ export default function BentoShowcase() {
             <div className="flex h-full flex-col justify-between gap-6">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-300 bg-sky-50 px-3 py-1 font-mono text-[11px] font-semibold text-sky-700 dark:border-[#00F0FF]/35 dark:bg-[#00F0FF]/10 dark:text-[#00F0FF]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-300 bg-sky-50 px-3 py-1 font-mono text-xs font-semibold text-sky-700 dark:border-[#00F0FF]/35 dark:bg-[#00F0FF]/10 dark:text-[#00F0FF]">
                     <BrainCircuit className="h-3.5 w-3.5" />
                     HYBRID ENGINE ASIK!
                   </span>
-                  <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                  <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                     Dataset-First → IndoBERTweet ML
                   </span>
                 </div>
 
-                <h3 className="mt-4 text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
-                  Dataset-First Lookup &amp; IndoBERTweet Local ML
+                <h3 className="mt-4 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
+                  Kamus Riset &amp; IndoBERTweet
                 </h3>
-                <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="prose-measure mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-300">
                   Komentar dicocokkan lebih dulu ke 3.441+ pola korpus riset secara instan. Kosakata
                   slang baru otomatis dianalisis model lokal IndoBERTweet lalu disimpan sebagai
                   memori riset baru.
@@ -77,7 +77,7 @@ export default function BentoShowcase() {
               {/* Mini Animated Pipeline Visualization */}
               <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50/90 p-4 dark:border-white/10 dark:bg-[#030712]/75">
                 {/* Path A: Dataset Instant */}
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
                   <span className="inline-flex items-center gap-1.5 rounded-lg border border-sky-300 bg-white px-2.5 py-1.5 font-semibold text-sky-700 dark:border-[#00F0FF]/40 dark:bg-[#00F0FF]/10 dark:text-[#00F0FF]">
                     <Database className="h-3.5 w-3.5" />
                     Dataset (3.441+ pola)
@@ -99,7 +99,7 @@ export default function BentoShowcase() {
                 </div>
 
                 {/* Path B: Slang Baru -> IndoBERTweet ML -> Memory */}
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
                   <span className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                     Slang Baru (&quot;delulu&quot;)
                   </span>
@@ -134,16 +134,16 @@ export default function BentoShowcase() {
             <div className="flex h-full flex-col justify-between gap-5">
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-1 font-mono text-[10px] font-semibold text-emerald-700 dark:border-[#00FFA3]/35 dark:bg-[#00FFA3]/12 dark:text-[#00FFA3]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-700 dark:border-[#00FFA3]/35 dark:bg-[#00FFA3]/12 dark:text-[#00FFA3]">
                     <Sigma className="h-3.5 w-3.5" />
                     SETARA SPSS
                   </span>
-                  <span className="rounded-md border border-emerald-300 bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:border-[#00FFA3]/40 dark:bg-[#00FFA3]/12 dark:text-[#00FFA3]">
+                  <span className="rounded-md border border-emerald-300 bg-emerald-50 px-2 py-0.5 font-mono text-xs font-bold text-emerald-700 dark:border-[#00FFA3]/40 dark:bg-[#00FFA3]/12 dark:text-[#00FFA3]">
                     p &lt; 0.05 (Signifikan)
                   </span>
                 </div>
 
-                <h3 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
+                <h3 className="mt-4 text-2xl font-bold text-slate-900 dark:text-white">
                   Uji Chi-Square Otomatis
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -172,13 +172,13 @@ export default function BentoShowcase() {
                           ease: 'easeInOut',
                         }}
                       />
-                      <span className="font-mono text-[9px] text-slate-500 dark:text-slate-400">
+                      <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                         {bar.label}
                       </span>
                     </div>
                   ))}
                 </div>
-                <div className="mt-3 flex items-center justify-between border-t border-slate-200 pt-2 font-mono text-[10px] text-slate-600 dark:border-white/10 dark:text-slate-400">
+                <div className="mt-3 flex items-center justify-between border-t border-slate-200 pt-2 font-mono text-xs text-slate-600 dark:border-white/10 dark:text-slate-400">
                   <span>χ² = 28.41</span>
                   <span>df = 10</span>
                 </div>
@@ -194,15 +194,15 @@ export default function BentoShowcase() {
           >
             <div className="grid h-full items-center gap-6 md:grid-cols-12">
               <div className="md:col-span-6">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-300 bg-violet-50 px-3 py-1 font-mono text-[11px] font-semibold text-violet-700 dark:border-[#7C3AED]/45 dark:bg-[#7C3AED]/15 dark:text-violet-200">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-300 bg-violet-50 px-3 py-1 font-mono text-xs font-semibold text-violet-700 dark:border-[#7C3AED]/45 dark:bg-[#7C3AED]/15 dark:text-violet-200">
                   <Gamepad2 className="h-3.5 w-3.5" />
                   PARALINGUISTIC QUEST
                 </span>
 
-                <h3 className="mt-4 text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
+                <h3 className="mt-4 text-2xl font-bold text-slate-900 sm:text-2xl dark:text-white">
                   Eksperimen Persepsi Emoji &amp; Capslock
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-300">
                   5 ronde cepat untuk mengukur apakah simbol emoji dan huruf kapital dimaknai Sopan
                   atau Tidak Sopan oleh generasi digital, lengkap dengan Quick Count Admin.
                 </p>
@@ -223,13 +223,13 @@ export default function BentoShowcase() {
                   transition={{ type: 'spring', stiffness: 260, damping: 20 }}
                   className="w-[54%] -rotate-6 rounded-2xl border border-sky-300/80 bg-white/95 p-3.5 shadow-lg dark:border-[#00F0FF]/35 dark:bg-[#0B1120]/95"
                 >
-                  <div className="font-mono text-[10px] font-bold text-sky-700 dark:text-[#00F0FF]">
+                  <div className="font-mono text-xs font-bold text-sky-700 dark:text-[#00F0FF]">
                     QUEST EMOJI
                   </div>
                   <p className="mt-1.5 text-xs font-medium text-slate-800 dark:text-slate-100">
                     &ldquo;Oke terserah kamu aja deh 🙃&rdquo;
                   </p>
-                  <div className="mt-2.5 flex gap-1.5 font-mono text-[9px]">
+                  <div className="mt-2.5 flex gap-1.5 font-mono text-xs">
                     <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-700 dark:bg-[#00FFA3]/15 dark:text-[#00FFA3]">
                       Sopan 18%
                     </span>
@@ -244,13 +244,13 @@ export default function BentoShowcase() {
                   transition={{ type: 'spring', stiffness: 260, damping: 20 }}
                   className="-ml-4 w-[54%] rotate-6 rounded-2xl border border-violet-300/80 bg-white/95 p-3.5 shadow-xl dark:border-[#7C3AED]/45 dark:bg-[#0B1120]/95"
                 >
-                  <div className="font-mono text-[10px] font-bold text-violet-700 dark:text-violet-300">
+                  <div className="font-mono text-xs font-bold text-violet-700 dark:text-violet-300">
                     QUEST CAPSLOCK
                   </div>
                   <p className="mt-1.5 text-xs font-medium text-slate-800 dark:text-slate-100">
                     &ldquo;KEREN BANGET PRESENTASINYA!&rdquo;
                   </p>
-                  <div className="mt-2.5 flex gap-1.5 font-mono text-[9px]">
+                  <div className="mt-2.5 flex gap-1.5 font-mono text-xs">
                     <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-700 dark:bg-[#00FFA3]/15 dark:text-[#00FFA3]">
                       Sopan 74%
                     </span>
@@ -267,12 +267,12 @@ export default function BentoShowcase() {
           <SpotlightCard className="p-6 sm:p-7">
             <div className="flex h-full flex-col justify-between gap-5">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 font-mono text-[10px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 font-mono text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-[#00FFA3]" />
                   OWASP READY
                 </span>
 
-                <h3 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
+                <h3 className="mt-4 text-2xl font-bold text-slate-900 dark:text-white">
                   Siap Audit &amp; Export SPSS
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
@@ -281,7 +281,7 @@ export default function BentoShowcase() {
                 </p>
               </div>
 
-              <div className="space-y-2 font-mono text-[11px]">
+              <div className="space-y-2 font-mono text-xs">
                 <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-slate-700 dark:border-white/10 dark:bg-[#030712]/70 dark:text-slate-200">
                   <span className="inline-flex items-center gap-1.5">
                     <Lock className="h-3.5 w-3.5 text-sky-600 dark:text-[#00F0FF]" />

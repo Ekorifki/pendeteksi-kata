@@ -159,12 +159,12 @@ export default function TaxonomyExplorer() {
           {/* Header + Filter Tabs */}
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-5 dark:border-white/10">
             <div>
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-widest text-sky-600 uppercase dark:text-[#00F0FF]">
+              <span className="type-label inline-flex items-center gap-1.5 text-amber-700 dark:text-amber-300">
                 <Layers className="h-3.5 w-3.5" />
-                INTERACTIVE 11-CATEGORY EXPLORER
+                Ilmu Komunikasi Telkom University
               </span>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-                Taksonomi Resmi Ilmu Komunikasi Telkom University
+              <h2 className="type-heading mt-2 text-slate-950 dark:text-white">
+                Taksonomi 11 Kategori Resmi
               </h2>
             </div>
 
@@ -188,7 +188,7 @@ export default function TaxonomyExplorer() {
                         setActiveCode(nextList[0].code)
                       }
                     }}
-                    className={`rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold transition ${
+                    className={`rounded-lg px-3 py-1.5 font-mono text-xs font-semibold transition ${
                       isSelected
                         ? 'bg-white text-sky-700 shadow-sm dark:bg-[#00F0FF]/15 dark:text-[#00F0FF]'
                         : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
@@ -230,10 +230,10 @@ export default function TaxonomyExplorer() {
                       {String(cat.code).padStart(2, '0')}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+                      <div className="truncate text-base font-semibold text-slate-900 dark:text-white">
                         {cat.name}
                       </div>
-                      <div className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                      <div className="font-mono text-xs text-slate-500 dark:text-slate-400">
                         {cat.main}
                       </div>
                     </div>
@@ -266,7 +266,7 @@ export default function TaxonomyExplorer() {
                         KODE {String(activeItem.code).padStart(2, '0')}
                       </span>
 
-                      <span className="rounded-full border border-slate-300 bg-white px-3 py-1 font-mono text-[11px] font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                      <span className="rounded-full border border-slate-300 bg-white px-3 py-1 font-mono text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
                         {activeItem.main}
                       </span>
                     </div>
@@ -275,7 +275,7 @@ export default function TaxonomyExplorer() {
                       {activeItem.name}
                     </h3>
 
-                    <div className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                    <div className="mt-3 flex items-start gap-2 text-base leading-relaxed text-slate-700 dark:text-slate-300">
                       <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-[#00F0FF]" />
                       <p>{activeItem.description}</p>
                     </div>
@@ -283,10 +283,10 @@ export default function TaxonomyExplorer() {
 
                   {/* Highlighted Real Example */}
                   <div className="mt-6 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700/60 dark:bg-slate-900/75">
-                    <div className="mb-1.5 font-mono text-[10px] font-semibold tracking-wider text-sky-700 uppercase dark:text-[#00F0FF]">
+                    <div className="mb-1.5 font-mono text-xs font-semibold tracking-wider text-sky-700 uppercase dark:text-[#00F0FF]">
                       Contoh Kalimat Nyata
                     </div>
-                    <p className="text-sm leading-relaxed font-medium text-slate-900 dark:text-slate-100">
+                    <p className="text-base leading-relaxed font-medium text-slate-900 dark:text-slate-100">
                       &ldquo;
                       <HighlightTrigger
                         text={activeItem.example}

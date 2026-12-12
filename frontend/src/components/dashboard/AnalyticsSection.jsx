@@ -76,8 +76,8 @@ export default function AnalyticsSection({
               <BarChart3 className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-white sm:text-base">
-                Distribusi 11 Kategori Resmi (Kode 1–11)
+              <h2 className="text-base font-bold text-white">
+                Distribusi 11 Kategori Resmi
               </h2>
               <p className="text-xs text-slate-400">
                 Klik kategori untuk memfilter daftar hasil • Intensitas otomatis (Rendah / Sedang /
@@ -156,7 +156,7 @@ export default function AnalyticsSection({
 
           {/* Intensity Matrix List (Clickable Filter) */}
           <div className="space-y-1.5 xl:col-span-5">
-            <div className="grid grid-cols-12 px-2.5 pb-1 font-mono text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+            <div className="grid grid-cols-12 px-2.5 pb-1 font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase">
               <span className="col-span-6">Kategori</span>
               <span className="col-span-3 text-right">N (%)</span>
               <span className="col-span-3 text-right">Intensitas</span>
@@ -186,14 +186,14 @@ export default function AnalyticsSection({
                       </span>
                     </span>
 
-                    <span className="col-span-3 text-right font-mono text-[11px] text-slate-200">
+                    <span className="col-span-3 text-right font-mono text-xs text-slate-200">
                       {item.count}{' '}
                       <span className="text-slate-500">({item.percent}%)</span>
                     </span>
 
                     <span className="col-span-3 flex justify-end">
                       <span
-                        className="rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold"
+                        className="rounded-md px-2 py-0.5 font-mono text-xs font-semibold"
                         style={{
                           backgroundColor: `${item.intensity.color}1A`,
                           color: item.intensity.color,
@@ -219,7 +219,7 @@ export default function AnalyticsSection({
             <div className="flex items-center gap-2">
               <Hash className="h-4 w-4 text-[#00F0FF]" />
               <div>
-                <h2 className="text-sm font-bold text-white sm:text-base">
+                <h2 className="text-base font-bold text-white sm:text-base">
                   Frekuensi Keyword Terbanyak
                 </h2>
                 <p className="text-xs text-slate-400">
@@ -227,14 +227,14 @@ export default function AnalyticsSection({
                 </p>
               </div>
             </div>
-            <span className="rounded-lg border border-[#00F0FF]/20 bg-[#030712]/70 px-2.5 py-1 font-mono text-[11px] text-[#00F0FF]">
+            <span className="rounded-lg border border-[#00F0FF]/20 bg-[#030712]/70 px-2.5 py-1 font-mono text-xs text-[#00F0FF]">
               Top {keywordRows.length}
             </span>
           </div>
 
           <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 bg-slate-100 font-mono text-[11px] text-slate-700 uppercase dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200">
+              <thead className="border-b border-slate-200 bg-slate-100 font-mono text-xs text-slate-700 uppercase dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200">
                 <tr>
                   <th className="px-3.5 py-2.5">Keyword</th>
                   <th className="px-3.5 py-2.5 text-right">N</th>
@@ -277,8 +277,8 @@ export default function AnalyticsSection({
             <div className="flex items-center gap-2">
               <Sigma className="h-4 w-4 text-[#00F0FF]" />
               <div>
-                <h2 className="text-sm font-bold text-white sm:text-base">
-                  Uji Chi-Square Goodness of Fit (Setara SPSS)
+                <h2 className="text-base font-bold text-white">
+                  Uji Chi-Square (Setara SPSS)
                 </h2>
                 <p className="text-xs text-slate-400">
                   Dihitung real-time via scipy.stats.chisquare (α = 0.05)
@@ -307,25 +307,25 @@ export default function AnalyticsSection({
               {/* SPSS Test Statistics Summary Strip */}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div className="rounded-xl border border-[#00F0FF]/20 bg-[#030712]/75 p-3">
-                  <div className="font-mono text-[10px] text-slate-400 uppercase">Chi-Square (χ²)</div>
-                  <div className="mt-1 font-mono text-lg font-bold text-[#00F0FF]">
+                  <div className="font-mono text-xs text-slate-400 uppercase">Chi-Square (χ²)</div>
+                  <div className="mt-1 font-mono text-base font-bold text-[#00F0FF]">
                     {chiSquare.chi_square}
                   </div>
                 </div>
                 <div className="rounded-xl border border-[#00F0FF]/20 bg-[#030712]/75 p-3">
-                  <div className="font-mono text-[10px] text-slate-400 uppercase">df</div>
-                  <div className="mt-1 font-mono text-lg font-bold text-white">
+                  <div className="font-mono text-xs text-slate-400 uppercase">df</div>
+                  <div className="mt-1 font-mono text-base font-bold text-white">
                     {chiSquare.df}
                   </div>
                 </div>
                 <div className="rounded-xl border border-[#00F0FF]/20 bg-[#030712]/75 p-3">
-                  <div className="font-mono text-[10px] text-slate-400 uppercase">Asymp. Sig (p)</div>
-                  <div className="mt-1 font-mono text-lg font-bold text-white">
+                  <div className="font-mono text-xs text-slate-400 uppercase">Asymp. Sig (p)</div>
+                  <div className="mt-1 font-mono text-base font-bold text-white">
                     {chiSquare.p_value}
                   </div>
                 </div>
                 <div className="rounded-xl border border-[#00F0FF]/20 bg-[#030712]/75 p-3">
-                  <div className="font-mono text-[10px] text-slate-400 uppercase">Signifikansi</div>
+                  <div className="font-mono text-xs text-slate-400 uppercase">Signifikansi</div>
                   <div
                     className={`mt-1 inline-flex items-center gap-1 font-mono text-xs font-bold ${
                       chiSquare.is_significant ? 'text-[#00FFA3]' : 'text-[#FFB800]'
@@ -340,7 +340,7 @@ export default function AnalyticsSection({
               {/* SPSS Observed / Expected / Residual Table */}
               <div className="max-h-[220px] overflow-auto rounded-xl border border-slate-200 dark:border-slate-700">
                 <table className="w-full text-left text-xs">
-                  <thead className="sticky top-0 border-b border-slate-200 bg-slate-100 font-mono text-[11px] text-slate-700 uppercase dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-200">
+                  <thead className="sticky top-0 border-b border-slate-200 bg-slate-100 font-mono text-xs text-slate-700 uppercase dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-200">
                     <tr>
                       <th className="px-3 py-2">Kategori</th>
                       <th className="px-3 py-2 text-right">Observed N</th>

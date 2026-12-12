@@ -68,13 +68,13 @@ export default function QuestModerationTab({
               <ShieldCheck className="h-6 w-6" />
             </div>
             <div>
-              <span className="font-mono text-[10px] font-semibold tracking-widest text-[#FFB800] uppercase">
+              <span className="font-mono text-xs font-semibold tracking-widest text-[#FFB800] uppercase">
                 ADMIN MODERATION QUEUE
               </span>
-              <h2 className="mt-0.5 text-lg font-bold text-white sm:text-xl">
+              <h2 className="mt-0.5 text-base font-bold text-white sm:text-2xl">
                 Moderasi Soal Usulan User ({pendingQuestions.length} Pending)
               </h2>
-              <p className="mt-1 text-xs text-slate-300 sm:text-sm">
+              <p className="mt-1 text-xs text-slate-300 sm:text-base">
                 Tinjau pertanyaan baru kiriman partisipan sebelum masuk ke bank soal aktif
                 Paralinguistic Quest.
               </p>
@@ -137,7 +137,7 @@ export default function QuestModerationTab({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold uppercase ${
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-semibold uppercase ${
                         isEmoji
                           ? 'border-[#00F0FF]/40 bg-[#00F0FF]/12 text-[#00F0FF]'
                           : 'border-[#7C3AED]/45 bg-[#7C3AED]/15 text-violet-200'
@@ -147,7 +147,7 @@ export default function QuestModerationTab({
                       {q.category}
                     </span>
 
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[#FFB800]/35 bg-[#FFB800]/12 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#FFB800]">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#FFB800]/35 bg-[#FFB800]/12 px-2.5 py-1 font-mono text-xs font-semibold text-[#FFB800]">
                       <Clock className="h-3 w-3" />
                       PENDING #{q.id}
                     </span>
@@ -159,7 +159,7 @@ export default function QuestModerationTab({
                   </span>
                 </div>
 
-                <div className="mt-4 rounded-xl border border-slate-800 bg-[#030712]/75 p-4 text-sm font-medium text-white sm:text-base">
+                <div className="mt-4 rounded-xl border border-slate-800 bg-[#030712]/75 p-4 text-base font-medium text-white sm:text-base">
                   &ldquo;{q.question_text}&rdquo;
                 </div>
 

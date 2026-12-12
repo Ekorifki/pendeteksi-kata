@@ -173,13 +173,13 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
               <FlaskConical className="h-6 w-6" />
             </div>
             <div>
-              <span className="font-mono text-[10px] font-semibold tracking-widest text-sky-700 uppercase dark:text-[#00F0FF]">
+              <span className="font-mono text-xs font-semibold tracking-widest text-sky-700 uppercase dark:text-[#00F0FF]">
                 ASIK! RESEARCH TELEMETRY • QUICK COUNT &amp; EKSPOR SPSS
               </span>
-              <h2 className="mt-0.5 text-lg font-bold text-slate-900 sm:text-xl dark:text-white">
-                Rekap Telemetri Quest &amp; Eksperimen Paralinguistik
+              <h2 className="mt-0.5 text-2xl font-bold text-slate-900 dark:text-white">
+                Rekap Telemetri &amp; Eksperimen Quest
               </h2>
-              <p className="mt-1 text-xs text-slate-600 sm:text-sm dark:text-slate-300">
+              <p className="mt-1 text-xs text-slate-600 sm:text-base dark:text-slate-300">
                 Filter data eksperimen berdasarkan Kode Room/Batch, bandingkan efek kondisi
                 paralinguistik, lalu ekspor ke CSV siap olah SPSS.
               </p>
@@ -221,7 +221,7 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
 
         {/* Filter Bar per Batch, Mode, Variant */}
         <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-4 dark:border-white/10">
-          <div className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-slate-600 uppercase dark:text-slate-400">
+          <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-slate-600 uppercase dark:text-slate-400">
             <Filter className="h-3.5 w-3.5" />
             Filter:
           </div>
@@ -269,7 +269,7 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
             <button
               type="button"
               onClick={handleSeedSamples}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-mono text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               <Database className="h-3 w-3" />
               + Sampel Riset
@@ -278,7 +278,7 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
               <button
                 type="button"
                 onClick={handleClearTelemetry}
-                className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-rose-700 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300"
+                className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 font-mono text-xs font-semibold text-rose-700 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300"
               >
                 <Trash2 className="h-3 w-3" />
                 Reset
@@ -292,12 +292,12 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="glass-panel rounded-2xl p-5">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] text-slate-600 uppercase dark:text-slate-400">
+            <span className="font-mono text-xs text-slate-600 uppercase dark:text-slate-400">
               Total Percobaan (N)
             </span>
             <MessageSquare className="h-4 w-4 text-sky-600 dark:text-[#00F0FF]" />
           </div>
-          <div className="mt-2 font-mono text-3xl font-bold text-slate-900 dark:text-white">
+          <div className="mt-2 font-mono text-4xl font-bold text-slate-900 dark:text-white">
             {telemetryKpis.totalTrials}
           </div>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -307,12 +307,12 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
 
         <div className="glass-panel rounded-2xl p-5">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] text-slate-600 uppercase dark:text-slate-400">
+            <span className="font-mono text-xs text-slate-600 uppercase dark:text-slate-400">
               Sesi Unik
             </span>
             <Users className="h-4 w-4 text-emerald-600 dark:text-[#00FFA3]" />
           </div>
-          <div className="mt-2 font-mono text-3xl font-bold text-emerald-700 dark:text-[#00FFA3]">
+          <div className="mt-2 font-mono text-4xl font-bold text-emerald-700 dark:text-[#00FFA3]">
             {telemetryKpis.uniqueSessions}
           </div>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -322,12 +322,12 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
 
         <div className="glass-panel rounded-2xl p-5">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] text-slate-600 uppercase dark:text-slate-400">
+            <span className="font-mono text-xs text-slate-600 uppercase dark:text-slate-400">
               Rata-rata RT
             </span>
             <Clock className="h-4 w-4 text-amber-600 dark:text-amber-300" />
           </div>
-          <div className="mt-2 font-mono text-3xl font-bold text-amber-700 dark:text-amber-300">
+          <div className="mt-2 font-mono text-4xl font-bold text-amber-700 dark:text-amber-300">
             {telemetryKpis.meanRtSec}s
           </div>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -337,12 +337,12 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
 
         <div className="glass-panel rounded-2xl p-5">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] text-slate-600 uppercase dark:text-slate-400">
+            <span className="font-mono text-xs text-slate-600 uppercase dark:text-slate-400">
               Ganti Pilihan
             </span>
             <Shuffle className="h-4 w-4 text-violet-600 dark:text-violet-300" />
           </div>
-          <div className="mt-2 font-mono text-3xl font-bold text-violet-700 dark:text-violet-200">
+          <div className="mt-2 font-mono text-4xl font-bold text-violet-700 dark:text-violet-200">
             {telemetryKpis.meanChanges}
           </div>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -353,7 +353,7 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
 
       {/* Paralinguistic Variant Comparison Chart */}
       <div className="glass-panel rounded-2xl p-5 sm:p-6">
-        <h3 className="text-sm font-bold text-slate-900 sm:text-base dark:text-white">
+        <h3 className="text-base font-bold text-slate-900 sm:text-base dark:text-white">
           Perbandingan Efek Kondisi Paralinguistik (`variant_condition`)
         </h3>
         <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
@@ -363,7 +363,7 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
 
         {variantChartData.length === 0 ? (
           <div className="mt-5 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center dark:border-slate-700 dark:bg-[#030712]/50">
-            <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+            <p className="text-base font-medium text-slate-700 dark:text-slate-300">
               Belum ada data telemetri Quest yang cocok dengan filter saat ini.
             </p>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -403,8 +403,8 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
         <div className="glass-panel rounded-2xl p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-bold text-slate-900 sm:text-base dark:text-white">
-                Log Data Mentah Telemetri (Siap Ekspor SPSS)
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                Log Data Mentah Telemetri
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400">
                 Menampilkan {Math.min(filteredTelemetry.length, 25)} dari {filteredTelemetry.length}{' '}
@@ -415,7 +415,7 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
 
           <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
             <table className="w-full min-w-[780px] border-collapse text-left text-xs">
-              <thead className="border-b border-slate-200 bg-slate-100 font-mono text-[10px] font-bold text-slate-700 uppercase dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200">
+              <thead className="border-b border-slate-200 bg-slate-100 font-mono text-xs font-bold text-slate-700 uppercase dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200">
                 <tr>
                   <th className="px-3 py-2.5">Batch / Sesi</th>
                   <th className="px-3 py-2.5">Skenario &amp; Lawan Bicara</th>
@@ -433,18 +433,18 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
                       <div className="font-bold text-sky-700 dark:text-[#00F0FF]">
                         {row.batch_code || 'BEBAS'}
                       </div>
-                      <div className="text-[10px] text-slate-500 dark:text-slate-400">
+                      <div className="text-xs text-slate-500 dark:text-slate-400">
                         {row.respondent_profile?.cultural_background || '-'} •{' '}
                         {row.respondent_profile?.age_group || '-'}
                       </div>
                     </td>
                     <td className="px-3 py-2.5 align-top">
-                      <div className="font-mono text-[11px] font-semibold">{row.scenario_id}</div>
-                      <div className="text-[11px] text-slate-600 dark:text-slate-400">
+                      <div className="font-mono text-xs font-semibold">{row.scenario_id}</div>
+                      <div className="text-xs text-slate-600 dark:text-slate-400">
                         {row.interlocutor} ({row.channel})
                       </div>
                     </td>
-                    <td className="px-3 py-2.5 align-top font-mono text-[11px]">
+                    <td className="px-3 py-2.5 align-top font-mono text-xs">
                       <span className="rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 font-semibold text-slate-700 dark:border-white/10 dark:bg-slate-800 dark:text-slate-200">
                         {VARIANT_CONDITIONS[row.variant_condition]?.short || row.variant_condition}
                       </span>
@@ -452,16 +452,16 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
                     <td className="max-w-[240px] px-3 py-2.5 align-top">
                       <div className="truncate font-medium">{row.selected_choice_or_input}</div>
                       {row.rationale_note && (
-                        <div className="mt-0.5 truncate text-[11px] italic text-slate-500 dark:text-slate-400">
+                        <div className="mt-0.5 truncate text-xs italic text-slate-500 dark:text-slate-400">
                           &ldquo;{row.rationale_note}&rdquo;
                         </div>
                       )}
                     </td>
-                    <td className="px-3 py-2.5 align-top font-mono text-[11px]">
+                    <td className="px-3 py-2.5 align-top font-mono text-xs">
                       <span className="font-semibold text-violet-700 dark:text-violet-300">
                         [{row.detected_category_code}] {row.detected_category_name}
                       </span>
-                      <div className="text-[10px] text-slate-500 dark:text-slate-400">
+                      <div className="text-xs text-slate-500 dark:text-slate-400">
                         Conf: {row.confidence_score}%
                       </div>
                     </td>
@@ -485,43 +485,43 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
           <div className="flex items-center gap-2">
             <BarChart3 className="h-5 w-5 text-sky-600 dark:text-[#00F0FF]" />
             <h3 className="text-base font-bold text-slate-900 dark:text-white">
-              Quick Count Bank Soal Server (Emoji vs Capslock)
+              Quick Count Bank Soal
             </h3>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="glass-panel rounded-2xl p-5">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] text-slate-600 uppercase dark:text-slate-400">
+                <span className="font-mono text-xs text-slate-600 uppercase dark:text-slate-400">
                   Total Responden Server
                 </span>
                 <Users className="h-4 w-4 text-sky-600 dark:text-[#00F0FF]" />
               </div>
-              <div className="mt-2 font-mono text-3xl font-bold text-slate-900 dark:text-white">
+              <div className="mt-2 font-mono text-4xl font-bold text-slate-900 dark:text-white">
                 {data?.total_participants ?? 0}
               </div>
             </div>
 
             <div className="glass-panel rounded-2xl p-5">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] text-slate-600 uppercase dark:text-slate-400">
+                <span className="font-mono text-xs text-slate-600 uppercase dark:text-slate-400">
                   Total Jawaban Server
                 </span>
                 <MessageSquare className="h-4 w-4 text-emerald-600 dark:text-[#00FFA3]" />
               </div>
-              <div className="mt-2 font-mono text-3xl font-bold text-emerald-700 dark:text-[#00FFA3]">
+              <div className="mt-2 font-mono text-4xl font-bold text-emerald-700 dark:text-[#00FFA3]">
                 {data?.total_responses ?? 0}
               </div>
             </div>
 
             <div className="glass-panel rounded-2xl p-5">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] text-slate-600 uppercase dark:text-slate-400">
+                <span className="font-mono text-xs text-slate-600 uppercase dark:text-slate-400">
                   Bank Soal Aktif
                 </span>
                 <Gamepad2 className="h-4 w-4 text-violet-600 dark:text-violet-300" />
               </div>
-              <div className="mt-2 font-mono text-3xl font-bold text-violet-700 dark:text-violet-200">
+              <div className="mt-2 font-mono text-4xl font-bold text-violet-700 dark:text-violet-200">
                 {data?.by_question?.length ?? 0}
               </div>
             </div>
@@ -529,7 +529,7 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
 
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
             <div className="glass-panel rounded-2xl p-5 xl:col-span-7">
-              <h4 className="text-sm font-bold text-slate-900 sm:text-base dark:text-white">
+              <h4 className="text-base font-bold text-slate-900 sm:text-base dark:text-white">
                 Perbandingan Persepsi: Quest Emoji vs Capslock (%)
               </h4>
               {loading && !data ? (
@@ -576,7 +576,7 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
                         ) : (
                           <Type className="h-5 w-5 text-violet-600 dark:text-violet-300" />
                         )}
-                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                        <h4 className="text-base font-bold text-slate-900 dark:text-white">
                           {cat.name}
                         </h4>
                       </div>
@@ -587,24 +587,24 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
 
                     <div className="mt-4 grid grid-cols-2 gap-3">
                       <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3 dark:border-[#00FFA3]/30 dark:bg-[#00FFA3]/10">
-                        <div className="font-mono text-[10px] font-semibold text-emerald-700 uppercase dark:text-[#00FFA3]">
+                        <div className="font-mono text-xs font-semibold text-emerald-700 uppercase dark:text-[#00FFA3]">
                           Sopan
                         </div>
                         <div className="mt-1 font-mono text-2xl font-bold text-emerald-700 dark:text-[#00FFA3]">
                           {cat.Sopan}%
                         </div>
-                        <div className="font-mono text-[10px] text-slate-600 dark:text-slate-400">
+                        <div className="font-mono text-xs text-slate-600 dark:text-slate-400">
                           {cat.sopanCount} suara
                         </div>
                       </div>
                       <div className="rounded-xl border border-rose-300 bg-rose-50 p-3 dark:border-[#FF2A6D]/30 dark:bg-[#FF2A6D]/10">
-                        <div className="font-mono text-[10px] font-semibold text-rose-700 uppercase dark:text-[#FF2A6D]">
+                        <div className="font-mono text-xs font-semibold text-rose-700 uppercase dark:text-[#FF2A6D]">
                           Tidak Sopan
                         </div>
                         <div className="mt-1 font-mono text-2xl font-bold text-rose-700 dark:text-[#FF2A6D]">
                           {cat['Tidak Sopan']}%
                         </div>
-                        <div className="font-mono text-[10px] text-slate-600 dark:text-slate-400">
+                        <div className="font-mono text-xs text-slate-600 dark:text-slate-400">
                           {cat.tidakSopanCount} suara
                         </div>
                       </div>
@@ -618,7 +618,7 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
           <div className="glass-panel rounded-2xl p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h4 className="text-sm font-bold text-slate-900 sm:text-base dark:text-white">
+                <h4 className="text-base font-bold text-slate-900 sm:text-base dark:text-white">
                   Rincian Persentase per Pertanyaan Bank Soal
                 </h4>
               </div>
@@ -653,7 +653,7 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
-                      className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
+                      className={`rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold uppercase ${
                         q.category === 'emoji'
                           ? 'border-sky-300 bg-sky-50 text-sky-700 dark:border-[#00F0FF]/35 dark:bg-[#00F0FF]/10 dark:text-[#00F0FF]'
                           : 'border-violet-300 bg-violet-50 text-violet-700 dark:border-[#7C3AED]/45 dark:bg-[#7C3AED]/15 dark:text-violet-200'
@@ -666,12 +666,12 @@ export default function QuickCountQuestTab({ data, loading, onRefresh }) {
                     </span>
                   </div>
 
-                  <p className="mt-2.5 text-sm font-medium text-slate-900 dark:text-slate-100">
+                  <p className="mt-2.5 text-base font-medium text-slate-900 dark:text-slate-100">
                     &ldquo;{q.question_text}&rdquo;
                   </p>
 
                   <div className="mt-3">
-                    <div className="mb-1 flex items-center justify-between font-mono text-[11px]">
+                    <div className="mb-1 flex items-center justify-between font-mono text-xs">
                       <span className="text-emerald-700 dark:text-[#00FFA3]">
                         Sopan: {q.sopan_percent}% ({q.sopan_count})
                       </span>

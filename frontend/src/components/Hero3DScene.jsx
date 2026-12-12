@@ -750,12 +750,12 @@ export default function Hero3DScene() {
                 )}
 
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
                     {card.handle}
                   </span>
                   {isActive && (
                     <span
-                      className="inline-flex items-center gap-1 font-mono text-[9px] font-bold uppercase"
+                      className="inline-flex items-center gap-1 font-mono text-xs font-bold uppercase"
                       style={{ color: cardColor }}
                     >
                       <Radio className="h-3 w-3 animate-pulse" />
@@ -776,7 +776,7 @@ export default function Hero3DScene() {
 
                 <div className="mt-2.5">
                   <span
-                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${card.lightBg} ${card.darkBg}`}
+                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold ${card.lightBg} ${card.darkBg}`}
                   >
                     {card.icon === 'dataset' ? (
                       <Database className="h-2.5 w-2.5" />
@@ -823,7 +823,7 @@ export default function Hero3DScene() {
                 &rdquo;
               </p>
               <span
-                className={`mt-2 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${card.lightBg} ${card.darkBg}`}
+                className={`mt-2 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold ${card.lightBg} ${card.darkBg}`}
               >
                 {card.badge}
               </span>
@@ -833,7 +833,7 @@ export default function Hero3DScene() {
       </div>
 
       {/* Telemetry Caption */}
-      <div className="mt-3 flex items-center justify-center gap-2 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+      <div className="mt-3 flex items-center justify-center gap-2 font-mono text-xs text-slate-500 dark:text-slate-400">
         <span
           className="h-2 w-2 rounded-full transition-colors duration-500"
           style={{ backgroundColor: activeColor, boxShadow: `0 0 8px ${activeColor}` }}

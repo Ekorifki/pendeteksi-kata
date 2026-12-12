@@ -9,11 +9,11 @@ export interface AsikLogoProps {
 }
 
 const SIZE_MAP: Record<string, { icon: number; title: string; sub: string }> = {
-  xs: { icon: 16, title: 'text-xs', sub: 'text-[8px]' },
-  sm: { icon: 24, title: 'text-sm', sub: 'text-[9px]' },
-  md: { icon: 34, title: 'text-base sm:text-lg', sub: 'text-[10px]' },
-  lg: { icon: 44, title: 'text-xl sm:text-2xl', sub: 'text-[11px]' },
-  xl: { icon: 56, title: 'text-3xl', sub: 'text-xs' },
+  xs: { icon: 16, title: 'text-xs', sub: 'text-xs' },
+  sm: { icon: 24, title: 'text-base', sub: 'text-xs' },
+  md: { icon: 34, title: 'text-base', sub: 'text-xs' },
+  lg: { icon: 44, title: 'text-2xl', sub: 'text-xs' },
+  xl: { icon: 56, title: 'text-4xl', sub: 'text-xs' },
 }
 
 export default function AsikLogo({
@@ -30,7 +30,7 @@ export default function AsikLogo({
 
   const resolved =
     typeof size === 'number'
-      ? { icon: size, title: 'text-base', sub: 'text-[10px]' }
+      ? { icon: size, title: 'text-base', sub: 'text-xs' }
       : SIZE_MAP[size] ?? SIZE_MAP.md
 
   return (

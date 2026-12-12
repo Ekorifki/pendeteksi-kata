@@ -138,52 +138,48 @@ export default function LiveDemoWidget() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="glass-panel relative overflow-hidden rounded-3xl p-6 sm:p-8"
         >
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
-            style={{ background: 'linear-gradient(90deg, #00F0FF, #7C3AED, #00FFA3)' }}
-          />
-          <div aria-hidden="true" className="card-slow-sheen" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-amber-500/70" />
 
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-widest text-[#00F0FF] uppercase">
+              <span className="type-label inline-flex items-center gap-2 text-amber-700 dark:text-amber-300">
                 <AsikLogo size="xs" showText={false} />
-                SIMULASI LIVE TEXT ASIK! • TANPA LOGIN
+                Simulasi Live Text ASIK! • Tanpa Login
               </span>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Uji Langsung Detektor Kesantunan (IndoBERTweet)
+              <h2 className="type-heading mt-2 text-slate-950 dark:text-white">
+                Uji Kalimat Secara Langsung
               </h2>
-              <p className="mt-1.5 text-sm text-slate-300">
-                Ketik 1 kalimat atau pilih preset di bawah untuk mengecek kategori kesantunan (1–11)
-                menggunakan model lokal{' '}
-                <span className="font-semibold text-violet-300">IndoBERTweet</span> &amp; detektor{' '}
-                <span className="font-semibold text-[#00F0FF]">Paralinguistik</span> secara real-time.
+              <p className="prose-measure mt-2 text-base text-slate-600 dark:text-slate-300">
+                Ketik satu kalimat atau pilih preset untuk mengecek 11 kategori kesantunan dengan
+                model lokal{' '}
+                <span className="font-semibold text-slate-950 dark:text-white">IndoBERTweet</span>{' '}
+                dan detektor paralinguistik.
               </p>
             </div>
 
-            <span className="rounded-lg border border-slate-300 bg-slate-100 px-3 py-1 font-mono text-xs text-slate-700 dark:border-[#00F0FF]/20 dark:bg-[#030712]/80 dark:text-slate-300">
+            <span className="rounded-lg border border-slate-300 bg-slate-100 px-3 py-1 font-mono text-xs tabular-nums text-slate-700 dark:border-slate-700 dark:bg-[#090D16]/80 dark:text-slate-300">
               {text.length}/280 karakter
             </span>
           </div>
 
           {/* Input Form */}
-          <form onSubmit={handleSubmit} className="mt-5">
+          <form onSubmit={handleSubmit} className="mt-6">
             <div className="flex flex-col gap-3 sm:flex-row">
               <input
                 type="text"
                 maxLength={280}
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="Ketik 1 kalimat komentar Bahasa Indonesia untuk diuji..."
-                className="flex-1 rounded-xl border border-[#00F0FF]/25 bg-[#030712]/80 px-4 py-3.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#00F0FF] focus:ring-1 focus:ring-[#00F0FF]/40 focus:outline-none"
+                placeholder="Ketik satu kalimat komentar Bahasa Indonesia untuk diuji..."
+                className="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-base text-slate-900 placeholder:text-slate-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/25 focus:outline-none dark:border-slate-700 dark:bg-[#090D16]/80 dark:text-slate-100"
               />
 
               <motion.button
                 type="submit"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
+                whileHover={{ scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
                 disabled={loading || text.trim().length < 2}
-                className="btn-gradient-cyber inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50"
+                className="btn-gradient-cyber inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base font-semibold disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Send className="h-4 w-4" />
                 Uji Kalimat
@@ -191,25 +187,20 @@ export default function LiveDemoWidget() {
             </div>
 
             {/* 4 Quick Presets */}
-            <div className="mt-3.5 flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[11px] text-slate-400">Quick Preset:</span>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="font-mono text-xs text-slate-500 dark:text-slate-400">Contoh cepat:</span>
               {DEMO_PRESETS.map((preset) => (
                 <motion.button
                   key={preset.label}
                   type="button"
                   whileHover={{ y: -1 }}
-                  whileTap={{ scale: 0.96 }}
+                  whileTap={{ scale: 0.97 }}
                   disabled={loading}
                   onClick={() => {
                     setText(preset.text)
                     runDemoAnalyze(preset.text)
                   }}
-                  className="rounded-lg border px-3 py-1.5 font-mono text-[11px] font-semibold transition"
-                  style={{
-                    borderColor: `${preset.color}45`,
-                    backgroundColor: `${preset.color}14`,
-                    color: preset.color,
-                  }}
+                  className="rounded-lg border border-slate-300 bg-slate-100/80 px-3 py-1.5 font-mono text-xs font-medium text-slate-700 transition hover:border-amber-500/50 hover:text-amber-700 dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-amber-400/50 dark:hover:text-amber-300"
                 >
                   {preset.label}
                 </motion.button>
@@ -296,7 +287,7 @@ export default function LiveDemoWidget() {
                   </div>
 
                   {/* Highlighted Original Text */}
-                  <p className="mt-4 pl-2 text-base leading-relaxed font-medium text-slate-900 dark:text-white sm:text-lg">
+                  <p className="mt-4 pl-2 text-base leading-relaxed font-medium text-slate-900 dark:text-white sm:text-base">
                     &ldquo;
                     <HighlightedPreview
                       text={result.original_text}
@@ -312,11 +303,11 @@ export default function LiveDemoWidget() {
 
                   {/* 1-Sentence Reasoning */}
                   <div className="mt-4 ml-2 rounded-xl border border-slate-200 bg-slate-100 p-3.5 dark:border-slate-700/50 dark:bg-slate-900/70">
-                    <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-sky-700 uppercase dark:text-[#00F0FF]">
+                    <div className="mb-1 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-amber-700 uppercase dark:text-amber-300">
                       <Cpu className="h-3.5 w-3.5" />
                       Analisis Model &amp; Paralinguistik
                     </div>
-                    <p className="text-xs leading-relaxed text-slate-800 dark:text-slate-200">
+                    <p className="prose-measure text-base leading-relaxed text-slate-800 dark:text-slate-200">
                       {result.reasoning}
                     </p>
                   </div>
@@ -325,7 +316,7 @@ export default function LiveDemoWidget() {
                   <div className="mt-4 flex justify-end pl-2">
                     <Link
                       to="/dashboard"
-                      className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#00F0FF] transition hover:text-cyan-300"
+                      className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-amber-700 transition hover:text-amber-600 dark:text-amber-300 dark:hover:text-amber-200"
                     >
                       Buka Analisis Batch &amp; Uji Chi-Square di Dashboard
                       <ArrowRight className="h-4 w-4" />

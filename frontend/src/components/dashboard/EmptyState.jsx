@@ -17,15 +17,15 @@ export default function EmptyState({ onLoadFiveSamples, onFocusInput }) {
           <Radar className="h-8 w-8 text-[#00F0FF]" />
         </div>
 
-        <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#00F0FF]/20 bg-[#030712]/80 px-3.5 py-1 font-mono text-[11px] text-[#00F0FF]">
+        <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#00F0FF]/20 bg-[#030712]/80 px-3.5 py-1 font-mono text-xs text-[#00F0FF]">
           ASIK! • SIAP ANALISIS INDOBERTWEET
         </div>
 
         <h2 className="mt-4 text-2xl font-bold tracking-tight text-white">
-          Belum Ada Data Teks yang Dianalisis
+          Belum Ada Teks Dianalisis
         </h2>
 
-        <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+        <p className="mt-2.5 text-base leading-relaxed text-slate-400">
           Masukkan komentar Bahasa Indonesia pada panel{' '}
           <span className="font-medium text-slate-200">Live Text / Paste</span> di atas, atau muat
           5 sampel komentar acak untuk melihat pemetaan 11 Kategori Resmi, frekuensi keyword, dan
@@ -36,7 +36,7 @@ export default function EmptyState({ onLoadFiveSamples, onFocusInput }) {
           <button
             type="button"
             onClick={onLoadFiveSamples}
-            className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold text-slate-950 sm:text-sm"
+            className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold text-slate-950 sm:text-base"
           >
             <Cpu className="h-4 w-4" />
             Muat 5 Komentar Acak
@@ -45,7 +45,7 @@ export default function EmptyState({ onLoadFiveSamples, onFocusInput }) {
           <button
             type="button"
             onClick={onFocusInput}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#00F0FF]/25 bg-[#030712]/70 px-5 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#00F0FF]/50 hover:text-[#00F0FF] sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#00F0FF]/25 bg-[#030712]/70 px-5 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#00F0FF]/50 hover:text-[#00F0FF] sm:text-base"
           >
             <ArrowUp className="h-4 w-4" />
             Mulai Ketik Manual

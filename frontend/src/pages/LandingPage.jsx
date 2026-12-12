@@ -41,11 +41,11 @@ export default function LandingPage() {
 
       <Navbar />
 
-      <main className="relative z-20 overflow-x-clip">
-        {/* HERO SECTION — Left Editorial Copy + Right 3D Spatial Neural Matrix */}
-        <section className="relative overflow-hidden pt-12 pb-12 sm:pt-16 sm:pb-16">
+      <main id="main-content" className="relative z-20 overflow-x-clip">
+        {/* HERO SECTION — Editorial Display Copy + Right 3D Spatial Matrix */}
+        <section className="relative overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
               {/* Left Editorial Copy */}
               <motion.div
                 variants={staggerContainer}
@@ -55,93 +55,91 @@ export default function LandingPage() {
               >
                 <motion.div
                   variants={fadeUpItem}
-                  className="inline-flex items-center gap-2.5 rounded-full border border-slate-300/90 bg-white/90 px-4 py-1.5 shadow-sm backdrop-blur-md dark:border-[#00F0FF]/25 dark:bg-[#0B1120]/85"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-slate-300/90 bg-white/90 px-4 py-1.5 shadow-sm backdrop-blur-md dark:border-amber-400/25 dark:bg-[#111827]/85"
                 >
                   <AsikLogo size="xs" showText={false} />
-                  <span className="font-mono text-xs font-semibold tracking-wide text-sky-700 dark:text-[#00F0FF]">
-                    A Game by Ruang Santun • Telkom University
+                  <span className="type-label text-amber-700 dark:text-amber-300">
+                    Ruang Santun • Telkom University
                   </span>
                 </motion.div>
 
                 <motion.h1
                   variants={fadeUpItem}
-                  className="mt-6 text-4xl leading-[1.04] font-bold tracking-tight text-slate-950 sm:text-5xl lg:text-[58px] dark:text-white"
+                  className="type-display mt-6 text-slate-950 dark:text-white"
                 >
-                  ASIK<span className="text-[#F59E0B]">!</span>{' '}
-                  <span className="block text-2xl font-semibold tracking-tight text-slate-700 sm:text-3xl dark:text-slate-200">
-                    Arena Simulasi Interaksi &amp; Komunikasi
-                  </span>
-                  <span className="text-gradient-cyber mt-2 block text-3xl sm:text-4xl lg:text-[44px]">
-                    Beda Budaya, Tetap Asik.
-                  </span>
+                  Beda Budaya,{' '}
+                  <span className="italic text-amber-600 dark:text-amber-300">Tetap Asik.</span>
                 </motion.h1>
 
                 <motion.p
                   variants={fadeUpItem}
-                  className="mt-5 max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg dark:text-slate-300"
+                  className="prose-measure mt-5 text-base leading-relaxed text-slate-700 dark:text-slate-300"
                 >
-                  Platform gamifikasi &amp; simulasi komunikasi berbasis AI (
                   <span className="font-semibold text-slate-950 dark:text-white">
-                    IndoBERTweet ML &amp; Detektor Paralinguistik
-                  </span>
-                  ) untuk melatih kepekaan pragmatik dan kesantunan berbahasa di ruang digital
-                  — lengkap dengan analisis 11 kategori resmi siap uji Chi-Square &amp; SPSS.
+                    ASIK! — Arena Simulasi Interaksi &amp; Komunikasi.
+                  </span>{' '}
+                  Platform gamifikasi dan detektor kesantunan berbasis{' '}
+                  <span className="font-semibold text-slate-950 dark:text-white">
+                    IndoBERTweet &amp; Paralinguistik
+                  </span>{' '}
+                  untuk melatih kepekaan pragmatik digital, lengkap dengan klasifikasi 11 kategori
+                  resmi siap uji Chi-Square &amp; SPSS.
                 </motion.p>
 
-                {/* Primary CTAs: Mulai Simulasi / Mainkan Quest & Dashboard */}
+                {/* Primary CTAs */}
                 <motion.div variants={fadeUpItem} className="mt-8 flex flex-wrap items-center gap-3.5">
                   <Link
                     to="/quest"
-                    className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-slate-950 sm:text-base"
+                    className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-base font-semibold"
                   >
                     <Gamepad2 className="h-4 w-4" />
-                    Mulai Simulasi / Mainkan Quest
+                    Mulai Simulasi Quest
                     <ArrowRight className="h-4 w-4" />
                   </Link>
 
                   <a
                     href="#live-demo"
-                    className="glass-panel glass-panel-hover inline-flex items-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold text-slate-900 sm:text-base dark:text-slate-100"
+                    className="glass-panel glass-panel-hover inline-flex items-center gap-2 rounded-xl px-5 py-3.5 text-base font-semibold text-slate-900 active:scale-[0.98] dark:text-slate-100"
                   >
-                    <Play className="h-4 w-4 text-sky-600 dark:text-[#00F0FF]" />
-                    Live Demo
+                    <Play className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                    Uji Kalimat
                   </a>
 
                   <Link
                     to="/dashboard"
-                    className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 font-mono text-xs font-semibold text-slate-700 transition hover:text-sky-600 dark:text-slate-300 dark:hover:text-[#00F0FF]"
+                    className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 font-mono text-xs font-semibold text-slate-700 transition hover:text-amber-700 dark:text-slate-300 dark:hover:text-amber-300"
                   >
                     <LayoutDashboard className="h-4 w-4" />
-                    Dashboard Analisis
+                    Dashboard
                   </Link>
                 </motion.div>
 
                 {/* Research Telemetry Strip */}
                 <motion.div
                   variants={fadeUpItem}
-                  className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-slate-300/80 pt-6 dark:border-white/10"
+                  className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-slate-300/80 pt-6 dark:border-slate-800"
                 >
                   <div>
-                    <div className="font-mono text-xl font-bold text-sky-700 sm:text-2xl dark:text-[#00F0FF]">
+                    <div className="font-mono text-2xl font-semibold tabular-nums text-amber-700 dark:text-amber-300">
                       11 Kode
                     </div>
-                    <div className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+                    <div className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                       Taksonomi Resmi
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-xl font-bold text-emerald-600 sm:text-2xl dark:text-[#00FFA3]">
-                      3.441+
+                    <div className="font-mono text-2xl font-semibold tabular-nums text-teal-700 dark:text-teal-300">
+                      84,7%
                     </div>
-                    <div className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
-                      Pola Knowledge Base
+                    <div className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                      Akurasi IndoBERTweet
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
+                    <div className="font-mono text-2xl font-semibold tabular-nums text-slate-900 dark:text-white">
                       χ² Ready
                     </div>
-                    <div className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+                    <div className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                       Chi-Square &amp; SPSS
                     </div>
                   </div>
@@ -191,17 +189,17 @@ export default function LandingPage() {
             />
 
             <div className="flex items-center gap-6 text-xs font-medium text-slate-600 dark:text-slate-400">
-              <Link to="/quest" className="transition hover:text-sky-600 dark:hover:text-[#00F0FF]">
+              <Link to="/quest" className="transition hover:text-amber-700 dark:hover:text-amber-300">
                 Arena Simulasi Quest
               </Link>
               <Link
                 to="/dashboard"
-                className="transition hover:text-sky-600 dark:hover:text-[#00F0FF]"
+                className="transition hover:text-amber-700 dark:hover:text-amber-300"
               >
                 Dashboard Peneliti
               </Link>
-              <Link to="/login" className="transition hover:text-sky-600 dark:hover:text-[#00F0FF]">
-                Login Admin
+              <Link to="/login" className="transition hover:text-amber-700 dark:hover:text-amber-300">
+                Masuk Admin
               </Link>
             </div>
 

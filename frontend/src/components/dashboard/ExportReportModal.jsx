@@ -23,10 +23,10 @@ export default function ExportReportModal({
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-[#00F0FF]/15 pb-4">
           <div>
-            <span className="font-mono text-[10px] font-semibold tracking-widest text-[#00F0FF] uppercase">
+            <span className="font-mono text-xs font-semibold tracking-widest text-[#00F0FF] uppercase">
               EXPORT DATASET &amp; LAPORAN RISET
             </span>
-            <h2 className="mt-1 text-xl font-bold text-white">{projectName}</h2>
+            <h2 className="mt-1 text-2xl font-bold text-white">{projectName}</h2>
             <p className="mt-0.5 font-mono text-xs text-slate-400">
               {totalResults} data terklasifikasi • Taksonomi Kode 1–11 Telkom University
             </p>
@@ -87,7 +87,7 @@ export default function ExportReportModal({
             Menghasilkan lembar laporan cetak bersih (tema terang siap cetak/simpan PDF) berisi:
           </p>
 
-          <ul className="mt-2.5 grid grid-cols-2 gap-1.5 font-mono text-[11px] text-slate-300">
+          <ul className="mt-2.5 grid grid-cols-2 gap-1.5 font-mono text-xs text-slate-300">
             <li className="flex items-center gap-1.5">
               <CheckCircle2 className="h-3.5 w-3.5 text-[#00FFA3]" />
               Ringkasan 4 KPI Riset
@@ -110,7 +110,7 @@ export default function ExportReportModal({
             type="button"
             disabled={totalResults === 0}
             onClick={onPrintPdf}
-            className="btn-gradient-cyber mt-4 flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-slate-950 disabled:opacity-40"
+            className="btn-gradient-cyber mt-4 flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-semibold text-slate-950 disabled:opacity-40"
           >
             <Printer className="h-4 w-4" />
             Cetak Laporan PDF

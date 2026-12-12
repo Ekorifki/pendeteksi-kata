@@ -577,7 +577,7 @@ export default function DashboardPage() {
                     <section className="space-y-4 pb-10">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <h2 className="text-base font-bold text-white sm:text-lg">
+                          <h2 className="text-base font-bold text-white sm:text-base">
                             Daftar Hasil Analisis (Kode 1–11)
                           </h2>
                           <p className="font-mono text-xs text-slate-400">
@@ -603,7 +603,7 @@ export default function DashboardPage() {
                       {filteredResults.length === 0 ? (
                         <div className="glass-panel rounded-2xl p-8 text-center">
                           <Filter className="mx-auto h-6 w-6 text-slate-400" />
-                          <p className="mt-3 text-sm font-medium text-slate-200">
+                          <p className="mt-3 text-base font-medium text-slate-200">
                             Tidak ada teks pada kategori kode [{selectedCategoryCode}].
                           </p>
                           <button

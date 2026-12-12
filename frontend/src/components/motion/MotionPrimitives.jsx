@@ -88,7 +88,7 @@ export function AiScanningOverlay({ label = 'Mesin Analisis ASIK! sedang meminda
           <span>{label}</span>
         </div>
 
-        <div className="font-mono text-[10px] tracking-wider text-slate-400 uppercase">
+        <div className="font-mono text-xs tracking-wider text-slate-400 uppercase">
           Dataset-First Lookup → IndoBERTweet Local ML Inference
         </div>
       </div>

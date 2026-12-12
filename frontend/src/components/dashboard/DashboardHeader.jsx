@@ -49,10 +49,10 @@ export default function DashboardHeader({
           </button>
 
           <div>
-            <div className="font-mono text-[10px] tracking-widest text-slate-400 uppercase">
+            <div className="font-mono text-xs tracking-widest text-slate-400 uppercase">
               {meta.eyebrow}
             </div>
-            <h1 className="text-base font-bold tracking-tight text-white sm:text-lg">
+            <h1 className="text-base font-bold tracking-tight text-white sm:text-base">
               {activeTab === 'analyzer' ? projectName : meta.fallbackTitle}
             </h1>
           </div>

@@ -106,7 +106,7 @@ export default function HeroScannerWindow() {
         aria-hidden="true"
         animate={prefersReduced ? undefined : { y: [0, -6, 0] }}
         transition={{ duration: 5.2, ease: 'easeInOut', repeat: Infinity }}
-        className="pointer-events-none absolute -top-1 right-4 z-20 hidden items-center gap-1.5 rounded-full border border-sky-300/80 bg-white/95 px-3 py-1 font-mono text-[10px] font-semibold text-sky-700 shadow-lg backdrop-blur-md sm:inline-flex dark:border-[#00F0FF]/40 dark:bg-[#0B1120]/95 dark:text-[#00F0FF]"
+        className="pointer-events-none absolute -top-1 right-4 z-20 hidden items-center gap-1.5 rounded-full border border-sky-300/80 bg-white/95 px-3 py-1 font-mono text-xs font-semibold text-sky-700 shadow-lg backdrop-blur-md sm:inline-flex dark:border-[#00F0FF]/40 dark:bg-[#0B1120]/95 dark:text-[#00F0FF]"
       >
         <Layers className="h-3 w-3" />
         11 Kategori
@@ -116,7 +116,7 @@ export default function HeroScannerWindow() {
         aria-hidden="true"
         animate={prefersReduced ? undefined : { y: [0, 6, 0] }}
         transition={{ duration: 7.4, delay: 0.6, ease: 'easeInOut', repeat: Infinity }}
-        className="pointer-events-none absolute -bottom-1 left-4 z-20 hidden items-center gap-1.5 rounded-full border border-emerald-300/80 bg-white/95 px-3 py-1 font-mono text-[10px] font-semibold text-emerald-700 shadow-lg backdrop-blur-md sm:inline-flex dark:border-[#00FFA3]/40 dark:bg-[#0B1120]/95 dark:text-[#00FFA3]"
+        className="pointer-events-none absolute -bottom-1 left-4 z-20 hidden items-center gap-1.5 rounded-full border border-emerald-300/80 bg-white/95 px-3 py-1 font-mono text-xs font-semibold text-emerald-700 shadow-lg backdrop-blur-md sm:inline-flex dark:border-[#00FFA3]/40 dark:bg-[#0B1120]/95 dark:text-[#00FFA3]"
       >
         <Database className="h-3 w-3" />
         3.441 Pola Dataset
@@ -138,13 +138,13 @@ export default function HeroScannerWindow() {
             <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
-            <span className="ml-2 font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400">
+            <span className="ml-2 font-mono text-xs font-medium text-slate-600 dark:text-slate-400">
               asik://live-scanner.ts
             </span>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 dark:border-[#00FFA3]/35 dark:bg-[#00FFA3]/10 dark:text-[#00FFA3]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-emerald-700 dark:border-[#00FFA3]/35 dark:bg-[#00FFA3]/10 dark:text-[#00FFA3]">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500 dark:bg-[#00FFA3]" />
               {paused ? 'PAUSED' : 'SCANNING'}
             </span>
@@ -166,7 +166,7 @@ export default function HeroScannerWindow() {
               />
             )}
 
-            <div className="mb-2 flex items-center justify-between font-mono text-[11px]">
+            <div className="mb-2 flex items-center justify-between font-mono text-xs">
               <span className="font-semibold text-slate-700 dark:text-slate-300">
                 {sample.handle}
               </span>
@@ -180,7 +180,7 @@ export default function HeroScannerWindow() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.3 }}
-                className="min-h-[64px] text-base leading-relaxed font-medium text-slate-900 sm:text-[17px] dark:text-slate-100"
+                className="min-h-[64px] text-base leading-relaxed font-medium text-slate-900 sm:text-base dark:text-slate-100"
               >
                 &ldquo;
                 {sample.segments.map((seg, i) =>
@@ -237,7 +237,7 @@ export default function HeroScannerWindow() {
                   </span>
 
                   <span
-                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-mono text-[11px] font-semibold ${
+                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-mono text-xs font-semibold ${
                       sample.source === 'dataset'
                         ? 'border-sky-300 bg-sky-50 text-sky-700 dark:border-[#00F0FF]/45 dark:bg-[#00F0FF]/12 dark:text-[#00F0FF]'
                         : 'border-violet-300 bg-violet-50 text-violet-700 dark:border-[#7C3AED]/55 dark:bg-[#7C3AED]/20 dark:text-violet-200'
@@ -264,7 +264,7 @@ export default function HeroScannerWindow() {
 
               {/* Reasoning Box */}
               <div className="rounded-xl border border-slate-200 bg-slate-100 p-3.5 dark:border-slate-700/50 dark:bg-slate-900/70">
-                <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-sky-700 uppercase dark:text-[#00F0FF]">
+                <div className="mb-1 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-sky-700 uppercase dark:text-[#00F0FF]">
                   <Cpu className="h-3.5 w-3.5" />
                   Explainable AI Reasoning
                 </div>
@@ -277,7 +277,7 @@ export default function HeroScannerWindow() {
 
           {/* Footer Sample Switcher Dots */}
           <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-3 dark:border-white/10">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-slate-400">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-[#00FFA3]" />
               Auto-Cycle 4s • Hover untuk jeda
             </span>

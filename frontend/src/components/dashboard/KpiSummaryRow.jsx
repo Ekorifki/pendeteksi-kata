@@ -21,14 +21,14 @@ export default function KpiSummaryRow({ results }) {
       {/* KPI 1: Total Data */}
       <div className="glass-panel glass-panel-hover rounded-2xl p-5">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+          <span className="font-mono text-xs font-medium tracking-wider text-slate-400 uppercase">
             Total Data
           </span>
           <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#00F0FF]/25 bg-[#00F0FF]/10 text-[#00F0FF]">
             <FileText className="h-4 w-4" />
           </div>
         </div>
-        <div className="mt-3 font-mono text-3xl font-bold text-white">
+        <div className="mt-3 font-mono text-4xl font-bold text-white">
           <AnimatedCounter value={total} />
         </div>
         <p className="mt-1 text-xs text-slate-400">
@@ -39,14 +39,14 @@ export default function KpiSummaryRow({ results }) {
       {/* KPI 2: % Kesopanan (Kode 1-2) */}
       <div className="glass-panel glass-panel-hover rounded-2xl p-5">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+          <span className="font-mono text-xs font-medium tracking-wider text-slate-400 uppercase">
             % Kesopanan (1–2)
           </span>
           <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#00FFA3]/25 bg-[#00FFA3]/10 text-[#00FFA3]">
             <ShieldCheck className="h-4 w-4" />
           </div>
         </div>
-        <div className="mt-3 font-mono text-3xl font-bold text-[#00FFA3]">
+        <div className="mt-3 font-mono text-4xl font-bold text-[#00FFA3]">
           <AnimatedCounter value={politePercent} suffix="%" />
         </div>
         <p className="mt-1 font-mono text-xs text-slate-400">
@@ -57,14 +57,14 @@ export default function KpiSummaryRow({ results }) {
       {/* KPI 3: % Ketidaksopanan (Kode 3-11) */}
       <div className="glass-panel glass-panel-hover rounded-2xl p-5">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+          <span className="font-mono text-xs font-medium tracking-wider text-slate-400 uppercase">
             % Ketidaksopanan (3–11)
           </span>
           <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#FF2A6D]/30 bg-[#FF2A6D]/10 text-[#FF2A6D]">
             <AlertTriangle className="h-4 w-4" />
           </div>
         </div>
-        <div className="mt-3 font-mono text-3xl font-bold text-[#FF2A6D]">
+        <div className="mt-3 font-mono text-4xl font-bold text-[#FF2A6D]">
           <AnimatedCounter value={impolitePercent} suffix="%" />
         </div>
         <p className="mt-1 font-mono text-xs text-slate-400">
@@ -75,14 +75,14 @@ export default function KpiSummaryRow({ results }) {
       {/* KPI 4: Rasio Deteksi (Dataset vs AI Learned) */}
       <div className="glass-panel glass-panel-hover rounded-2xl p-5">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+          <span className="font-mono text-xs font-medium tracking-wider text-slate-400 uppercase">
             Dataset vs AI Learned
           </span>
           <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#7C3AED]/35 bg-[#7C3AED]/15 text-violet-300">
             <Cpu className="h-4 w-4" />
           </div>
         </div>
-        <div className="mt-3 flex items-baseline gap-2 font-mono text-3xl font-bold">
+        <div className="mt-3 flex items-baseline gap-2 font-mono text-4xl font-bold">
           <span className="text-[#00F0FF]">
             <AnimatedCounter value={datasetCount} />
           </span>

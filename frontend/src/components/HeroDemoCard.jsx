@@ -91,7 +91,7 @@ export default function HeroDemoCard() {
         aria-hidden="true"
         animate={prefersReduced ? undefined : { y: [0, -7, 0] }}
         transition={{ duration: 5.2, ease: 'easeInOut', repeat: Infinity }}
-        className="pointer-events-none absolute -top-2 right-4 z-20 hidden items-center gap-1.5 rounded-full border border-sky-300/80 bg-white/90 px-3 py-1 font-mono text-[10px] font-semibold text-sky-700 shadow-lg backdrop-blur-md sm:inline-flex dark:border-[#00F0FF]/40 dark:bg-[#0B1120]/90 dark:text-[#00F0FF]"
+        className="pointer-events-none absolute -top-2 right-4 z-20 hidden items-center gap-1.5 rounded-full border border-sky-300/80 bg-white/90 px-3 py-1 font-mono text-xs font-semibold text-sky-700 shadow-lg backdrop-blur-md sm:inline-flex dark:border-[#00F0FF]/40 dark:bg-[#0B1120]/90 dark:text-[#00F0FF]"
       >
         <Layers className="h-3 w-3" />
         11 Kategori
@@ -101,7 +101,7 @@ export default function HeroDemoCard() {
         aria-hidden="true"
         animate={prefersReduced ? undefined : { y: [0, 7, 0] }}
         transition={{ duration: 6.8, delay: 0.6, ease: 'easeInOut', repeat: Infinity }}
-        className="pointer-events-none absolute -bottom-2 left-4 z-20 hidden items-center gap-1.5 rounded-full border border-emerald-300/80 bg-white/90 px-3 py-1 font-mono text-[10px] font-semibold text-emerald-700 shadow-lg backdrop-blur-md sm:inline-flex dark:border-[#00FFA3]/40 dark:bg-[#0B1120]/90 dark:text-[#00FFA3]"
+        className="pointer-events-none absolute -bottom-2 left-4 z-20 hidden items-center gap-1.5 rounded-full border border-emerald-300/80 bg-white/90 px-3 py-1 font-mono text-xs font-semibold text-emerald-700 shadow-lg backdrop-blur-md sm:inline-flex dark:border-[#00FFA3]/40 dark:bg-[#0B1120]/90 dark:text-[#00FFA3]"
       >
         <Database className="h-3 w-3" />
         Dataset-First
@@ -111,7 +111,7 @@ export default function HeroDemoCard() {
         aria-hidden="true"
         animate={prefersReduced ? undefined : { y: [0, -6, 0] }}
         transition={{ duration: 8, delay: 1.1, ease: 'easeInOut', repeat: Infinity }}
-        className="pointer-events-none absolute -bottom-2 right-6 z-20 hidden items-center gap-1.5 rounded-full border border-violet-300/80 bg-white/90 px-3 py-1 font-mono text-[10px] font-semibold text-violet-700 shadow-lg backdrop-blur-md sm:inline-flex dark:border-[#7C3AED]/50 dark:bg-[#0B1120]/90 dark:text-violet-200"
+        className="pointer-events-none absolute -bottom-2 right-6 z-20 hidden items-center gap-1.5 rounded-full border border-violet-300/80 bg-white/90 px-3 py-1 font-mono text-xs font-semibold text-violet-700 shadow-lg backdrop-blur-md sm:inline-flex dark:border-[#7C3AED]/50 dark:bg-[#0B1120]/90 dark:text-violet-200"
       >
         <Cpu className="h-3 w-3" />
         IndoBERTweet ML
@@ -137,12 +137,12 @@ export default function HeroDemoCard() {
         <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#00F0FF]/15 pb-4">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-[#00FFA3] shadow-[0_0_10px_#00FFA3]" />
-            <span className="font-mono text-[11px] font-semibold tracking-wider text-slate-300 uppercase">
+            <span className="font-mono text-xs font-semibold tracking-wider text-slate-300 uppercase">
               11-CATEGORY HYBRID DETECTOR
             </span>
           </div>
 
-          <span className="rounded-md border border-[#00F0FF]/25 bg-[#030712]/80 px-2 py-0.5 font-mono text-[10px] text-[#00F0FF]">
+          <span className="rounded-md border border-[#00F0FF]/25 bg-[#030712]/80 px-2 py-0.5 font-mono text-xs text-[#00F0FF]">
             KODE 1–11 • SPSS READY
           </span>
         </div>
@@ -156,7 +156,7 @@ export default function HeroDemoCard() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveId(item.id)}
-                className={`rounded-lg border px-2.5 py-1.5 font-mono text-[11px] font-medium transition ${
+                className={`rounded-lg border px-2.5 py-1.5 font-mono text-xs font-medium transition ${
                   isActive
                     ? 'border-[#00F0FF]/50 bg-[#00F0FF]/15 text-[#00F0FF]'
                     : 'border-slate-800 bg-[#030712]/70 text-slate-400 hover:border-slate-700 hover:text-slate-200'
@@ -170,11 +170,11 @@ export default function HeroDemoCard() {
 
         {/* Stimulus Text with Highlight */}
         <div className="mt-4 rounded-xl border border-slate-800/90 bg-[#030712]/80 p-4">
-          <div className="mb-2 flex items-center justify-between font-mono text-[10px] tracking-wider text-slate-400 uppercase">
+          <div className="mb-2 flex items-center justify-between font-mono text-xs tracking-wider text-slate-400 uppercase">
             <span>Input Tuturan Digital</span>
             <span className="text-[#00F0FF]">Kode #{sample.code}</span>
           </div>
-          <p className="text-base leading-relaxed font-medium text-slate-100 sm:text-lg">
+          <p className="text-base leading-relaxed font-medium text-slate-100 sm:text-base">
             &ldquo;
             {sample.segments.map((seg, idx) =>
               !seg.highlight ? (
@@ -222,7 +222,7 @@ export default function HeroDemoCard() {
           </span>
 
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] font-semibold ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-xs font-semibold ${
               sample.source === 'dataset'
                 ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-[#00FFA3]/35 dark:bg-[#00FFA3]/10 dark:text-[#00FFA3]'
                 : 'border-violet-300 bg-violet-50 text-violet-700 dark:border-[#7C3AED]/45 dark:bg-[#7C3AED]/15 dark:text-violet-200'
@@ -245,7 +245,7 @@ export default function HeroDemoCard() {
         {/* Confidence & Explainable Reasoning */}
         <div className="mt-4 rounded-xl border border-slate-200 bg-slate-100 p-4 dark:border-slate-700/50 dark:bg-slate-900/70">
           <div className="mb-2 flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-sky-700 uppercase dark:text-[#00F0FF]">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-sky-700 uppercase dark:text-[#00F0FF]">
               <Cpu className="h-3.5 w-3.5" />
               Explainable AI Reasoning
             </span>
@@ -269,7 +269,7 @@ export default function HeroDemoCard() {
           </p>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3 font-mono text-[11px] text-slate-400">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3 font-mono text-xs text-slate-400">
           <span className="inline-flex items-center gap-1.5">
             <CheckCircle2 className="h-3.5 w-3.5 text-[#00FFA3]" />
             Taksonomi Resmi 11 Kategori

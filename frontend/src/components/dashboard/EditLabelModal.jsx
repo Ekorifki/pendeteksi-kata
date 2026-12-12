@@ -28,10 +28,10 @@ export default function EditLabelModal({ item, onClose, onSave, saving }) {
       >
         <div className="flex items-start justify-between gap-4 border-b border-[#00F0FF]/15 pb-4">
           <div>
-            <span className="font-mono text-[10px] font-semibold tracking-widest text-[#00F0FF] uppercase">
+            <span className="font-mono text-xs font-semibold tracking-widest text-[#00F0FF] uppercase">
               Human-in-the-Loop Validation
             </span>
-            <h2 className="mt-1 text-lg font-bold text-white">
+            <h2 className="mt-1 text-base font-bold text-white">
               Koreksi Label Kategori (Kode 1–11)
             </h2>
           </div>
@@ -55,7 +55,7 @@ export default function EditLabelModal({ item, onClose, onSave, saving }) {
         <div className="mt-5">
           <label
             htmlFor="edit-category-code"
-            className="mb-1.5 block font-mono text-[11px] font-semibold text-slate-300 uppercase"
+            className="mb-1.5 block font-mono text-xs font-semibold text-slate-300 uppercase"
           >
             Pilih Kategori Resmi Telkom University (1–11)
           </label>
@@ -86,7 +86,7 @@ export default function EditLabelModal({ item, onClose, onSave, saving }) {
         <div className="mt-4">
           <label
             htmlFor="edit-researcher-note"
-            className="mb-1.5 block font-mono text-[11px] font-semibold text-slate-300 uppercase"
+            className="mb-1.5 block font-mono text-xs font-semibold text-slate-300 uppercase"
           >
             Catatan Validasi Peneliti (Opsional)
           </label>
@@ -104,7 +104,7 @@ export default function EditLabelModal({ item, onClose, onSave, saving }) {
         <div className="mt-4">
           <label
             htmlFor="edit-reasoning"
-            className="mb-1.5 block font-mono text-[11px] font-semibold text-slate-300 uppercase"
+            className="mb-1.5 block font-mono text-xs font-semibold text-slate-300 uppercase"
           >
             Penalaran / Reasoning
           </label>

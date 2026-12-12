@@ -80,13 +80,13 @@ export default function AiLearnedMemoryTab({
               <BrainCircuit className="h-6 w-6" />
             </div>
             <div>
-              <span className="font-mono text-[10px] font-semibold tracking-widest text-[#00F0FF] uppercase">
+              <span className="font-mono text-xs font-semibold tracking-widest text-[#00F0FF] uppercase">
                 SELF-LEARNING KNOWLEDGE BASE
               </span>
-              <h2 className="mt-0.5 text-lg font-bold text-white sm:text-xl">
+              <h2 className="mt-0.5 text-base font-bold text-white sm:text-2xl">
                 Memori Kosakata Baru (AI Learned)
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
+              <p className="mt-1 text-xs leading-relaxed text-slate-300 sm:text-base">
                 Kamus pola dan kosakata yang dikurasi peneliti sebagai rujukan prioritas (Knowledge
                 Base) pendamping model lokal IndoBERTweet. Tinjau kodenya (1–11) lalu verifikasi ke
                 memori riset.
@@ -169,7 +169,7 @@ export default function AiLearnedMemoryTab({
       <div className="glass-panel overflow-hidden rounded-2xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-200 bg-slate-100 font-mono text-[11px] text-slate-700 uppercase dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200">
+            <thead className="border-b border-slate-200 bg-slate-100 font-mono text-xs text-slate-700 uppercase dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200">
               <tr>
                 <th className="px-4 py-3">Kosakata / Pola Baru</th>
                 <th className="px-4 py-3 text-center">Freq</th>
@@ -207,10 +207,10 @@ export default function AiLearnedMemoryTab({
                   return (
                     <tr key={entry.id} className="hover:bg-[#00F0FF]/5">
                       <td className="px-4 py-3">
-                        <div className="font-mono text-sm font-semibold text-cyan-200">
+                        <div className="font-mono text-base font-semibold text-cyan-200">
                           {entry.keyword_or_pattern}
                         </div>
-                        <div className="mt-0.5 font-mono text-[10px] text-slate-500">
+                        <div className="mt-0.5 font-mono text-xs text-slate-500">
                           ID #{entry.id} • {entry.main_category}
                         </div>
                       </td>
@@ -240,12 +240,12 @@ export default function AiLearnedMemoryTab({
 
                       <td className="px-4 py-3">
                         {entry.is_verified ? (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-[#00FFA3]/35 bg-[#00FFA3]/12 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#00FFA3]">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[#00FFA3]/35 bg-[#00FFA3]/12 px-2.5 py-1 font-mono text-xs font-semibold text-[#00FFA3]">
                             <CheckCircle2 className="h-3 w-3" />
                             Terverifikasi
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-[#FFB800]/35 bg-[#FFB800]/12 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#FFB800]">
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[#FFB800]/35 bg-[#FFB800]/12 px-2.5 py-1 font-mono text-xs font-semibold text-[#FFB800]">
                             <Clock className="h-3 w-3" />
                             Belum Diverifikasi
                           </span>
@@ -257,7 +257,7 @@ export default function AiLearnedMemoryTab({
                           type="button"
                           disabled={isSaving}
                           onClick={() => handleVerify(entry)}
-                          className="btn-gradient-cyber inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[11px] font-semibold text-slate-950 disabled:opacity-50"
+                          className="btn-gradient-cyber inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-950 disabled:opacity-50"
                         >
                           {isSaving ? (
                             <>
