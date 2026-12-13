@@ -893,6 +893,29 @@ export default function QuestPage() {
                   const isUnlocked = effectiveUnlockedCodes.includes(member.code)
                   const isSelected = isUnlocked && selectedAvatarId === member.id
                   const isHovered = hoveredAvatarId === member.id
+                  const { primary, deep } = getMascotPersonaPalette(member.code)
+                  const nameHighlightColor = isDark ? member.bodyColor : deep
+
+                  const tileStyle = !isUnlocked
+                    ? undefined
+                    : isSelected
+                      ? {
+                          backgroundColor: isDark ? `${primary}29` : `${primary}21`,
+                          borderColor: isDark ? `${primary}A6` : `${primary}99`,
+                          boxShadow: isDark
+                            ? `inset 0 0 0 0.5px ${primary}80, 0 10px 24px -10px ${primary}55`
+                            : `inset 0 0 0 0.5px ${primary}75, 0 10px 22px -10px ${primary}4A`,
+                        }
+                      : isHovered
+                        ? {
+                            backgroundColor: isDark ? `${primary}24` : `${primary}18`,
+                            borderColor: isDark ? `${primary}66` : `${primary}52`,
+                            boxShadow: isDark
+                              ? `0 10px 24px -10px ${primary}4D`
+                              : `0 10px 22px -10px ${primary}40`,
+                          }
+                        : undefined
+
                   return (
                     <button
                       key={member.id}
@@ -905,12 +928,13 @@ export default function QuestPage() {
                       onFocus={() => setHoveredAvatarId(member.id)}
                       onBlur={() => setHoveredAvatarId(null)}
                       onClick={() => handleSelectAvatar(member)}
-                      className={`asik-mascot-tile relative flex w-[calc((100%-24px)/3)] flex-col items-center overflow-visible rounded-2xl border px-2 pt-6 pb-3 transition sm:w-[calc((100%-36px)/4)] md:w-[calc((100%-60px)/6)] ${
+                      style={tileStyle}
+                      className={`asik-mascot-tile relative flex w-[calc((100%-24px)/3)] flex-col items-center overflow-visible rounded-2xl border px-2 pt-6 pb-3 transition-all duration-200 sm:w-[calc((100%-36px)/4)] md:w-[calc((100%-60px)/6)] ${
                         !isUnlocked
                           ? 'asik-locked-card z-0 cursor-not-allowed border-[#D6E5F2]/80 bg-[#EEF6FB]/60 opacity-80 hover:z-10 dark:border-white/8 dark:bg-[#141B38]/65'
                           : isSelected
-                            ? 'z-10 border-[#3B5BFF] bg-[#3B5BFF]/8 shadow-sm hover:z-40 focus-visible:z-40 dark:border-[#1CE3C8] dark:bg-[#1CE3C8]/12'
-                            : 'z-0 border-transparent bg-transparent hover:z-40 hover:border-[#D6E5F2] hover:bg-[#EEF6FB]/80 focus-visible:z-40 dark:hover:border-white/15 dark:hover:bg-[#141B38]/75'
+                            ? 'z-10 hover:z-40 focus-visible:z-40'
+                            : 'z-0 border-transparent bg-transparent hover:z-40 focus-visible:z-40'
                       }`}
                     >
                       <div
@@ -925,7 +949,7 @@ export default function QuestPage() {
                             mood={member.defaultMood}
                             size="md"
                             isDark={isDark}
-                            selected={isSelected}
+                            selected={false}
                             interactive={isUnlocked}
                             clickable={false}
                             popOutMode={isUnlocked}
@@ -943,11 +967,16 @@ export default function QuestPage() {
                       </div>
 
                       <span
-                        className={`mt-4 text-sm font-bold ${
+                        style={
+                          isUnlocked && (isSelected || isHovered)
+                            ? { color: nameHighlightColor }
+                            : undefined
+                        }
+                        className={`mt-4 text-sm font-bold transition-colors duration-200 ${
                           !isUnlocked
                             ? 'text-[#4B587C] dark:text-[#B8C5E6]/70'
-                            : isSelected
-                              ? 'text-[#3B5BFF] dark:text-[#1CE3C8]'
+                            : isSelected || isHovered
+                              ? ''
                               : 'text-[#1A2347] dark:text-[#F7FCFF]'
                         }`}
                       >
@@ -969,29 +998,61 @@ export default function QuestPage() {
               </div>
 
               {/* Live Personality Greeting Line or Locked Unlock Hint */}
-              <div className="mx-auto mt-5 inline-flex max-w-2xl flex-wrap items-center justify-center gap-2 rounded-2xl border border-[#D6E5F2] bg-[#EEF6FB] px-4 py-2 text-xs font-semibold text-[#1A2347] dark:border-white/12 dark:bg-[#141B38] dark:text-[#F7FCFF]">
-                {!effectiveUnlockedCodes.includes(previewAvatar.code) ? (
-                  <>
-                    <Lock className="h-3.5 w-3.5 text-[#D97706] dark:text-[#FBBF24]" />
-                    <span>
-                      <strong>{previewAvatar.name}</strong> terkunci — Jawab benar soal kategori{' '}
-                      <strong className="text-[#3B5BFF] dark:text-[#1CE3C8]">
-                        {previewAvatar.categoryName}
-                      </strong>{' '}
-                      untuk membuka!
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <span className="font-bold text-[#3B5BFF] dark:text-[#1CE3C8]">
-                      {previewAvatar.name}:
-                    </span>
-                    <span>
-                      &ldquo;{previewAvatar.dialogues?.lobby || previewAvatar.greetings[0]}&rdquo;
-                    </span>
-                  </>
-                )}
-              </div>
+              {(() => {
+                const isPreviewUnlocked = effectiveUnlockedCodes.includes(previewAvatar.code)
+                const previewPalette = getMascotPersonaPalette(previewAvatar.code)
+                const previewNameColor = isDark ? previewAvatar.bodyColor : previewPalette.deep
+                return (
+                  <div
+                    style={
+                      isPreviewUnlocked
+                        ? {
+                            backgroundColor: isDark
+                              ? `${previewPalette.primary}29`
+                              : `${previewPalette.primary}17`,
+                            borderColor: isDark
+                              ? `${previewPalette.primary}59`
+                              : `${previewPalette.primary}47`,
+                          }
+                        : undefined
+                    }
+                    className={`mx-auto mt-5 inline-flex max-w-2xl flex-wrap items-center justify-center gap-2 rounded-2xl border px-4 py-2 text-xs font-semibold text-[#1A2347] transition-colors duration-200 dark:text-[#F7FCFF] ${
+                      isPreviewUnlocked
+                        ? ''
+                        : 'border-[#D6E5F2] bg-[#EEF6FB] dark:border-white/12 dark:bg-[#141B38]'
+                    }`}
+                  >
+                    {!isPreviewUnlocked ? (
+                      <>
+                        <Lock className="h-3.5 w-3.5 text-[#D97706] dark:text-[#FBBF24]" />
+                        <span>
+                          <strong>{previewAvatar.name}</strong> terkunci — Jawab benar soal kategori{' '}
+                          <strong style={{ color: previewNameColor }}>
+                            {previewAvatar.categoryName}
+                          </strong>{' '}
+                          untuk membuka!
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span
+                          style={{ color: previewNameColor }}
+                          className="font-bold transition-colors duration-200"
+                        >
+                          {previewAvatar.name}:
+                        </span>
+                        <span>
+                          &ldquo;
+                          <AppleEmojiText
+                            text={previewAvatar.dialogues?.lobby || previewAvatar.greetings[0]}
+                          />
+                          &rdquo;
+                        </span>
+                      </>
+                    )}
+                  </div>
+                )
+              })()}
 
               {lockedHint && (
                 <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#D97706] dark:text-[#FBBF24]">
