@@ -5,6 +5,25 @@ import AsikLogo from './AsikLogo.tsx'
 import { AppleEmojiText } from './AppleEmoji.jsx'
 import GeoSquadAvatar, { GEO_SQUAD_BY_CODE } from './GeoSquadAvatar.jsx'
 
+// Calibrated 11-Mascot Vivid Palette (Primary + Deep Accent, zero washed-out pastels)
+export const MASCOT_PERSONA_PALETTE = {
+  1: { primary: '#0D9488', deep: '#0F766E' }, // Sapa — Teal Segar
+  2: { primary: '#0284C7', deep: '#0369A1' }, // Rama — Sky Blue Cerah
+  3: { primary: '#2563EB', deep: '#1D4ED8' }, // Sindi — Royal Blue
+  4: { primary: '#E11D48', deep: '#BE123C' }, // Cemo — Crimson Red
+  5: { primary: '#4F46E5', deep: '#4338CA' }, // Roni — Indigo
+  6: { primary: '#DC2626', deep: '#B91C1C' }, // Bara — Fiery Red
+  7: { primary: '#D97706', deep: '#B45309' }, // Tegu — Vivid Amber/Gold
+  8: { primary: '#C026D3', deep: '#A21CAF' }, // Ceci — Fuchsia/Magenta
+  9: { primary: '#EA580C', deep: '#C2410C' }, // Pantik — Vivid Orange
+  10: { primary: '#7C3AED', deep: '#6D28D9' }, // Sambat — Deep Violet
+  11: { primary: '#DB2777', deep: '#BE185D' }, // Gema — Berry/Hot Pink
+}
+
+export function getMascotPersonaPalette(code) {
+  return MASCOT_PERSONA_PALETTE[Number(code)] || MASCOT_PERSONA_PALETTE[3]
+}
+
 export default function QuestPersonaCard({
   persona,
   totalCount,
@@ -22,7 +41,9 @@ export default function QuestPersonaCard({
   const [exportError, setExportError] = useState(null)
 
   const dominantMember = GEO_SQUAD_BY_CODE[persona?.dominantCode] || GEO_SQUAD_BY_CODE[1]
-  const accentHex = dominantMember.bodyColor
+  const palette = getMascotPersonaPalette(dominantMember.code)
+  const accentHex = palette.primary
+  const deepHex = palette.deep
   const lightTint = dominantMember.lightBg
   const newlyUnlockedMembers = newlyUnlockedCodes
     .map((code) => GEO_SQUAD_BY_CODE[Number(code)])
@@ -72,12 +93,12 @@ export default function QuestPersonaCard({
 
   const cardSurfaceStyle = isDark
     ? {
-        backgroundImage: `radial-gradient(circle at 85% 15%, ${accentHex}33 0%, transparent 52%), radial-gradient(circle at 12% 88%, ${accentHex}24 0%, transparent 48%), linear-gradient(150deg, #0F172A 0%, #141B38 52%, #0B1224 100%)`,
-        borderColor: `${accentHex}55`,
+        backgroundImage: `radial-gradient(circle at 85% 15%, ${accentHex}38 0%, transparent 52%), radial-gradient(circle at 12% 88%, ${deepHex}2E 0%, transparent 48%), linear-gradient(150deg, #0F172A 0%, #141B38 52%, #0B1224 100%)`,
+        boxShadow: `0 26px 64px -14px rgba(0, 0, 0, 0.72), 0 12px 32px -10px ${accentHex}55, 0 0 0 1px ${accentHex}45`,
       }
     : {
-        backgroundImage: `radial-gradient(circle at 88% 12%, ${accentHex}2E 0%, transparent 50%), radial-gradient(circle at 10% 90%, ${accentHex}22 0%, transparent 46%), linear-gradient(150deg, #FFFFFF 0%, ${lightTint} 54%, #FFFDF7 100%)`,
-        borderColor: `${accentHex}66`,
+        backgroundImage: `radial-gradient(circle at 88% 12%, ${accentHex}29 0%, transparent 50%), radial-gradient(circle at 10% 90%, ${deepHex}20 0%, transparent 46%), linear-gradient(150deg, #FFFFFF 0%, ${lightTint} 54%, #FFFDF9 100%)`,
+        boxShadow: `0 24px 60px -14px ${deepHex}52, 0 10px 28px -10px rgba(15, 23, 42, 0.22), 0 0 0 1px ${accentHex}40`,
       }
 
   const dotPatternStyle = {
@@ -100,8 +121,8 @@ export default function QuestPersonaCard({
           '--pointer-y': '50%',
           '--foil-opacity': '0',
         }}
-        className={`relative w-full overflow-hidden rounded-3xl border p-6 shadow-xl transition-shadow duration-300 hover:shadow-2xl ${
-          isDark ? 'text-white' : 'text-slate-900'
+        className={`relative w-full overflow-hidden rounded-3xl border-2 p-5 shadow-2xl transition-shadow duration-300 sm:p-6 ${
+          isDark ? 'border-white/20 text-white' : 'border-white/95 text-slate-900'
         }`}
       >
         {/* Interactive Holographic Foil Sheen + Specular Glare (excluded from PNG export) */}
@@ -175,23 +196,23 @@ export default function QuestPersonaCard({
           </div>
           <span
             style={{
-              backgroundColor: isDark ? `${accentHex}22` : `${accentHex}1F`,
-              borderColor: `${accentHex}66`,
-              color: isDark ? '#F8FAFC' : '#1A2347',
+              backgroundColor: accentHex,
+              color: '#FFFFFF',
+              boxShadow: `0 4px 12px -2px ${deepHex}66`,
             }}
-            className="allo-tnum rounded-full border px-2.5 py-0.5 text-[10px] font-bold"
+            className="allo-tnum rounded-full px-3 py-0.5 text-[10px] font-extrabold tracking-wide"
           >
             {batchCode}
           </span>
         </div>
 
         {/* Centerpiece: Dominant Mascot + Persona Title */}
-        <div className="relative z-10 mt-6 text-center">
+        <div className="relative z-10 mt-5 text-center">
           <span
             style={{
-              backgroundColor: isDark ? `${accentHex}26` : '#FFFFFFCC',
-              borderColor: `${accentHex}70`,
-              color: isDark ? '#F8FAFC' : '#1A2347',
+              backgroundColor: isDark ? `${accentHex}30` : '#FFFFFFE6',
+              borderColor: `${accentHex}85`,
+              color: isDark ? '#F8FAFC' : deepHex,
             }}
             className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold shadow-xs backdrop-blur-sm"
           >
@@ -199,39 +220,49 @@ export default function QuestPersonaCard({
             <AppleEmojiText text={`PERSONA KOMUNIKASIMU • ${persona?.badge || 'ASIK!'}`} />
           </span>
 
-          <div className="mt-4 flex justify-center">
+          <div className="mt-3.5 flex justify-center">
             <div
               style={{
-                boxShadow: `0 12px 32px -10px ${accentHex}${isDark ? '55' : '45'}`,
+                borderColor: `${accentHex}75`,
+                boxShadow: `0 12px 32px -10px ${deepHex}${isDark ? '66' : '55'}`,
               }}
-              className={`rounded-2xl border p-4 backdrop-blur-md ${
+              className={`rounded-2xl border p-3.5 backdrop-blur-md ${
                 isDark
-                  ? 'border-white/15 bg-white/8'
-                  : 'border-white/90 bg-white/80'
+                  ? 'bg-white/8'
+                  : 'bg-white/90'
               }`}
             >
-              <GeoSquadAvatar
-                character={dominantMember.id}
-                mood={dominantMember.defaultMood}
-                size="xl"
-                isDark={isDark}
-                interactive={false}
-                clickable={false}
-              />
+              <div
+                style={{
+                  border: `2.5px solid ${accentHex}`,
+                  boxShadow: `0 6px 18px -4px ${accentHex}66`,
+                }}
+                className="inline-flex aspect-square items-center justify-center rounded-full p-1 leading-none"
+              >
+                <GeoSquadAvatar
+                  character={dominantMember.id}
+                  mood={dominantMember.defaultMood}
+                  size="xl"
+                  isDark={isDark}
+                  selected={false}
+                  interactive={false}
+                  clickable={false}
+                />
+              </div>
             </div>
           </div>
 
-          <h3 className={`mt-4 text-2xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+          <h3 className={`mt-3.5 text-2xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
             <AppleEmojiText text={persona?.title || 'Detektif Pragmatik'} />
           </h3>
-          <p className={`mx-auto mt-1.5 max-w-[34ch] text-xs leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+          <p className={`mx-auto mt-1 max-w-[34ch] text-xs leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
             <AppleEmojiText text={persona?.subtitle} />
           </p>
           <div
             className={`mt-2 text-[11px] font-bold ${isDark ? 'text-slate-200' : 'text-slate-700'}`}
           >
             Maskot Dominan:{' '}
-            <span style={{ color: isDark ? accentHex : '#3B5BFF' }}>
+            <span style={{ color: isDark ? dominantMember.bodyColor : deepHex }}>
               {dominantMember.name} ({dominantMember.categoryName})
             </span>
           </div>

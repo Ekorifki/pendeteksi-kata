@@ -36,7 +36,7 @@ import GeoSquadAvatar, {
   getGeoReactionForCode,
   inferLiveTypingMood,
 } from '../components/GeoSquadAvatar.jsx'
-import QuestPersonaCard from '../components/QuestPersonaCard.jsx'
+import QuestPersonaCard, { getMascotPersonaPalette } from '../components/QuestPersonaCard.jsx'
 import AppleEmoji, { AppleEmojiText } from '../components/AppleEmoji.jsx'
 import Navbar from '../components/Navbar.jsx'
 import { useTheme } from '../context/ThemeContext.jsx'
@@ -64,22 +64,68 @@ const STEPS_META = [
   { num: 4, label: 'Usulkan Soal' },
 ]
 
-const MASCOT_STAGE_GLOW = {
-  1: '#1CE3C8',
-  2: '#38BDF8',
-  3: '#3B5BFF',
-  4: '#F43F5E',
-  5: '#6366F1',
-  6: '#EF4444',
-  7: '#F59E0B',
-  8: '#C026D3',
-  9: '#F97316',
-  10: '#9333EA',
-  11: '#EC4899',
+function Step3AmbientViewportBackdrop({ persona, isDark }) {
+  const { primary, deep } = getMascotPersonaPalette(persona?.dominantCode)
+  const dotColor = `${deep}${isDark ? '45' : '38'}`
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden transition-colors duration-500 select-none"
+    >
+      {/* Full-Frame Rich Tinted Wash (Primary + Deep — Anti-Washed-Out) */}
+      <div
+        className="absolute inset-0 transition-all duration-500"
+        style={{
+          backgroundImage: isDark
+            ? `linear-gradient(155deg, ${primary}45 0%, rgba(11, 16, 38, 0.78) 52%, ${deep}3A 100%)`
+            : `linear-gradient(155deg, ${primary}3A 0%, ${deep}1C 52%, ${primary}33 100%)`,
+        }}
+      />
+
+      {/* Top-Left Broad Ambient Orb */}
+      <div
+        className="absolute -top-24 -left-24 h-[480px] w-[480px] rounded-full blur-[120px] transition-all duration-500 sm:h-[640px] sm:w-[640px]"
+        style={{
+          background: `radial-gradient(circle, ${primary} 0%, ${deep}99 42%, transparent 72%)`,
+          opacity: isDark ? 0.4 : 0.36,
+        }}
+      />
+
+      {/* Bottom-Right Broad Ambient Orb */}
+      <div
+        className="absolute -right-24 -bottom-24 h-[500px] w-[500px] rounded-full blur-[120px] transition-all duration-500 sm:h-[660px] sm:w-[660px]"
+        style={{
+          background: `radial-gradient(circle, ${deep} 0%, ${primary}99 42%, transparent 72%)`,
+          opacity: isDark ? 0.38 : 0.34,
+        }}
+      />
+
+      {/* Center Focal Glow Behind Card */}
+      <div
+        className="absolute top-1/2 left-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[120px] transition-all duration-500 sm:h-[740px] sm:w-[740px]"
+        style={{
+          background: `radial-gradient(circle, ${primary} 0%, transparent 70%)`,
+          opacity: isDark ? 0.42 : 0.38,
+        }}
+      />
+
+      {/* Full-Viewport Subtle Tinted Dot-Grid fading smoothly to edges */}
+      <div
+        className="absolute inset-0 transition-all duration-500"
+        style={{
+          backgroundImage: `radial-gradient(${dotColor} 1.3px, transparent 1.3px)`,
+          backgroundSize: '24px 24px',
+          maskImage: 'radial-gradient(ellipse at center, black 40%, transparent 86%)',
+          WebkitMaskImage: 'radial-gradient(ellipse at center, black 40%, transparent 86%)',
+        }}
+      />
+    </div>
+  )
 }
 
 function EditorialKineticBackdrop({ persona, isDark, prefersReducedMotion }) {
-  const accentColor = MASCOT_STAGE_GLOW[persona?.dominantCode] || '#3B5BFF'
+  const { deep } = getMascotPersonaPalette(persona?.dominantCode)
   const dominantMascot = GEO_SQUAD_BY_CODE[persona?.dominantCode]
   const personaTitle = (
     persona?.title ||
@@ -110,21 +156,19 @@ function EditorialKineticBackdrop({ persona, isDark, prefersReducedMotion }) {
     },
   ]
 
-  const dotColor = isDark ? 'rgba(247, 252, 255, 0.16)' : 'rgba(26, 35, 71, 0.12)'
-
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-3xl select-none"
+      className="pointer-events-none absolute inset-y-0 left-1/2 z-0 w-screen -translate-x-1/2 overflow-hidden select-none"
     >
       <style>{`
         @keyframes asikMarqueeLeft {
-          0% { transform: translate3d(0, 0, 0); }
-          100% { transform: translate3d(-50%, 0, 0); }
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
         }
         @keyframes asikMarqueeRight {
-          0% { transform: translate3d(-50%, 0, 0); }
-          100% { transform: translate3d(0, 0, 0); }
+          0% { transform: translateX(-50%); }
+          100% { transform: translateX(0); }
         }
         .asik-marquee-track-left {
           display: flex;
@@ -144,34 +188,14 @@ function EditorialKineticBackdrop({ persona, isDark, prefersReducedMotion }) {
         }
       `}</style>
 
-      {/* Layer 1: Subtle Dot-Grid with Radial Fade Mask */}
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `radial-gradient(${dotColor} 1.25px, transparent 1.25px)`,
-          backgroundSize: '22px 22px',
-          maskImage: 'radial-gradient(ellipse at center, black 35%, transparent 78%)',
-          WebkitMaskImage: 'radial-gradient(ellipse at center, black 35%, transparent 78%)',
-        }}
-      />
-
-      {/* Layer 2: Focal Spotlight Aura matching Dominant Mascot */}
-      <div
-        className="absolute top-1/2 left-1/2 h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl sm:h-[540px] sm:w-[540px]"
-        style={{
-          background: `radial-gradient(circle, ${accentColor} 0%, transparent 68%)`,
-          opacity: isDark ? 0.22 : 0.16,
-        }}
-      />
-
-      {/* Layer 3: Editorial Kinetic Marquee */}
+      {/* Full-Bleed Editorial Kinetic Marquee (fades smoothly at viewport edges & behind center card) */}
       <div
         className="absolute inset-0 flex flex-col justify-center gap-6 sm:gap-9"
         style={{
           maskImage:
-            'linear-gradient(to right, transparent, black 14%, black 86%, transparent)',
+            'linear-gradient(to right, transparent 0%, black 10%, black 28%, rgba(0, 0, 0, 0.3) 50%, black 72%, black 90%, transparent 100%)',
           WebkitMaskImage:
-            'linear-gradient(to right, transparent, black 14%, black 86%, transparent)',
+            'linear-gradient(to right, transparent 0%, black 10%, black 28%, rgba(0, 0, 0, 0.3) 50%, black 72%, black 90%, transparent 100%)',
         }}
       >
         {rows.map((row, idx) => (
@@ -189,19 +213,18 @@ function EditorialKineticBackdrop({ persona, isDark, prefersReducedMotion }) {
               {[0, 1].map((dup) => (
                 <span
                   key={dup}
-                  className={`text-5xl font-black tracking-tight uppercase sm:text-7xl ${
-                    isDark ? 'text-[#F7FCFF]' : 'text-[#1A2347]'
-                  }`}
+                  className="text-5xl font-black tracking-tight uppercase transition-colors duration-500 sm:text-7xl"
                   style={
                     row.outlined
                       ? {
                           color: 'transparent',
                           WebkitTextStroke: isDark
-                            ? '1.5px rgba(247, 252, 255, 0.11)'
-                            : '1.5px rgba(26, 35, 71, 0.085)',
+                            ? `1.5px ${deep}58`
+                            : `1.5px ${deep}45`,
                         }
                       : {
-                          opacity: isDark ? 0.06 : 0.05,
+                          color: deep,
+                          opacity: isDark ? 0.13 : 0.11,
                         }
                   }
                 >
@@ -735,7 +758,12 @@ export default function QuestPage() {
   const previewAvatar = GEO_SQUAD_MAP[hoveredAvatarId] || activeAvatar
 
   return (
-    <div className="bg-micro-grid flex min-h-screen flex-col text-[#1A2347] dark:text-[#F7FCFF]">
+    <div className="bg-micro-grid relative flex min-h-screen flex-col overflow-x-clip text-[#1A2347] dark:text-[#F7FCFF]">
+      {/* Full-Viewport Ambient Color Wash & Glow during STEP 03 (edge-to-edge, no boxed cutoff) */}
+      {step === 3 && submitResult && (
+        <Step3AmbientViewportBackdrop persona={sessionPersona} isDark={isDark} />
+      )}
+
       <Navbar />
 
       {/* Celebratory Mascot Unlock Toast */}
@@ -770,7 +798,12 @@ export default function QuestPage() {
         )}
       </AnimatePresence>
 
-      <main id="main-content" className="relative z-10 mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 sm:py-12">
+      <main
+        id="main-content"
+        className={`relative z-10 mx-auto w-full max-w-5xl flex-1 px-4 sm:px-6 ${
+          step === 3 ? 'py-5 sm:py-6' : 'py-10 sm:py-12'
+        }`}
+      >
         {/* Top Quest Header */}
         <div className="text-center">
           <h1 className="type-heading text-[#1A2347] dark:text-[#F7FCFF]">
@@ -1684,9 +1717,9 @@ export default function QuestPage() {
 
         {/* STEP 3: KARTU PERSONA KOMUNIKASI & RINGKASAN RISET */}
         {step === 3 && submitResult && (
-          <section className="mt-8 space-y-6">
-            {/* Minimalist Stage + Editorial Kinetic Marquee (strictly below Header & Stepper) */}
-            <div className="relative -mx-4 overflow-hidden rounded-3xl px-4 py-10 sm:-mx-6 sm:px-6 lg:-mx-12 lg:px-12">
+          <section className="mt-4 space-y-5">
+            {/* Full-Bleed Editorial Kinetic Marquee Stage (compact vertical spacing to fit 1 desktop viewport) */}
+            <div className="relative py-3">
               <EditorialKineticBackdrop
                 persona={sessionPersona}
                 isDark={isDark}

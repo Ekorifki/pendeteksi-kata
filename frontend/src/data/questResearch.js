@@ -9,8 +9,8 @@ export const UNLOCKED_MASCOTS_STORAGE_KEY = 'asik_unlocked_mascots'
 export const STARTER_UNLOCKED_CODES = [1, 2]
 export const ALL_MASCOT_CODES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
 
-// Feature flag: ubah ke `true` untuk mengaktifkan kembali sistem kunci/buka 11 maskot
-export const ENABLE_MASCOT_LOCK = false
+// Feature flag: aktifkan sistem kunci/buka 11 maskot (starter: Sapa & Rama)
+export const ENABLE_MASCOT_LOCK = true
 
 export function loadUnlockedMascots() {
   try {
