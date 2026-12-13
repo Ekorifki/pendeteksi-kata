@@ -1,42 +1,37 @@
-import { ArrowUp, Cpu, Radar } from 'lucide-react'
+import { ArrowUp, Cpu } from 'lucide-react'
+import { useTheme } from '../../context/ThemeContext.jsx'
+import GeoSquadAvatar from '../GeoSquadAvatar.jsx'
 
 export default function EmptyState({ onLoadFiveSamples, onFocusInput }) {
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
+
   return (
-    <section className="glass-panel relative overflow-hidden rounded-3xl px-6 py-14 text-center sm:px-10 sm:py-16">
-      {/* Ambient radial glow */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-45"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 30%, rgba(0, 240, 255, 0.14), transparent 55%), radial-gradient(circle at 50% 80%, rgba(124, 58, 237, 0.16), transparent 55%)',
-        }}
-      />
-
+    <section className="glass-panel relative overflow-hidden rounded-2xl px-6 py-14 text-center sm:px-10 sm:py-16">
       <div className="relative mx-auto max-w-lg">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#00F0FF]/35 bg-[#030712]/80 shadow-[0_0_32px_rgba(0,240,255,0.2)]">
-          <Radar className="h-8 w-8 text-[#00F0FF]" />
+        {/* Geo-Squad Welcoming Trio */}
+        <div className="flex items-end justify-center gap-3">
+          <GeoSquadAvatar character="sapa" mood="happy" size="md" isDark={isDark} />
+          <GeoSquadAvatar character="rama" mood="calm" size="lg" isDark={isDark} />
+          <GeoSquadAvatar character="sindir" mood="sarcastic" size="md" isDark={isDark} />
         </div>
 
-        <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#00F0FF]/20 bg-[#030712]/80 px-3.5 py-1 font-mono text-[11px] text-[#00F0FF]">
-          ASIK! • SIAP ANALISIS INDOBERTWEET
-        </div>
-
-        <h2 className="mt-4 text-2xl font-bold tracking-tight text-white">
-          Belum Ada Data Teks yang Dianalisis
+        <h2 className="mt-5 text-2xl font-bold tracking-tight text-[#1A2347] dark:text-[#F7FCFF]">
+          Belum Ada Teks Dianalisis
         </h2>
 
-        <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+        <p className="prose-measure mx-auto mt-2.5 text-base leading-relaxed text-[#4B587C] dark:text-[#B8C5E6]">
           Masukkan komentar Bahasa Indonesia pada panel{' '}
-          <span className="font-medium text-slate-200">Live Text / Paste</span> di atas, atau muat
-          5 sampel komentar acak untuk melihat pemetaan 11 Kategori Resmi, frekuensi keyword, dan
-          Uji Chi-Square secara real-time.
+          <span className="font-semibold text-[#1A2347] dark:text-[#F7FCFF]">Live Text / Paste</span>{' '}
+          di atas, atau muat 5 sampel komentar acak untuk melihat pemetaan 11 kategori resmi,
+          reaksi Geo-Squad, frekuensi keyword, dan uji Chi-Square secara real-time.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
             onClick={onLoadFiveSamples}
-            className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-semibold text-slate-950 sm:text-sm"
+            className="btn-gradient-cyber inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-base font-bold"
           >
             <Cpu className="h-4 w-4" />
             Muat 5 Komentar Acak
@@ -45,7 +40,7 @@ export default function EmptyState({ onLoadFiveSamples, onFocusInput }) {
           <button
             type="button"
             onClick={onFocusInput}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#00F0FF]/25 bg-[#030712]/70 px-5 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#00F0FF]/50 hover:text-[#00F0FF] sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#D6E5F2] bg-white px-5 py-2.5 text-base font-semibold text-[#1A2347] transition hover:border-[#3B5BFF] hover:text-[#3B5BFF] active:scale-[0.98] dark:border-white/15 dark:bg-[#141B38] dark:text-[#F7FCFF] dark:hover:border-[#1CE3C8] dark:hover:text-[#1CE3C8]"
           >
             <ArrowUp className="h-4 w-4" />
             Mulai Ketik Manual
